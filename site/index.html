@@ -124,6 +124,21 @@
   .empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line)}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:99;background:#070b16;border:1px solid var(--mag);color:var(--txt);padding:10px 16px;font-weight:600;box-shadow:0 0 22px rgba(255,43,214,.35)}
   .toast.on{opacity:1;transform:translateX(-50%)}
+
+  [data-tip].tipon:after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:50;width:240px;white-space:normal;text-align:left;
+    font:500 14px/1.4 Rajdhani,sans-serif;letter-spacing:.02em;color:var(--txt);background:#070b16;border:1px solid var(--cyan);padding:10px 12px;box-shadow:0 0 20px rgba(0,240,255,.25)}
+  #view{overflow-x:auto}
+  .setup{position:sticky;left:0;width:min(100%,calc(100vw - 40px));white-space:normal}
+  .calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border:1px solid var(--cyan);background:rgba(0,240,255,.05)}
+  .calc label{font-family:Orbitron;font-size:11px;letter-spacing:.16em;color:var(--cyan)}
+  .calc input{background:#03060c;border:1px solid var(--cyan);color:#fff;font:700 18px "JetBrains Mono";width:130px;padding:6px 10px;outline:none}
+  .calc .hint{color:var(--mut);font-size:14px}
+  .t-easy{color:var(--grn);border-color:var(--grn)} .t-med{color:var(--yel);border-color:var(--yel)} .t-hard{color:var(--red);border-color:var(--red)}
+  .gas{color:var(--yel);border-color:#5d5a1a}
+  sup.est{font-family:Rajdhani;font-size:10px;color:var(--mut);margin-left:2px;letter-spacing:.06em}
+  #tipbox{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:120;font:500 15px/1.45 Rajdhani,sans-serif;color:var(--txt);background:#070b16;border:1px solid var(--cyan);padding:12px 14px;box-shadow:0 0 24px rgba(0,240,255,.3)}
+  #tipbox.on{display:block}
+  @media (hover:none){[data-tip]:hover:after,[data-tip].tipon:after{display:none}}
   @media (max-width:900px){.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
 </head>
@@ -146,6 +161,7 @@
     <span id="fBox" style="display:contents">
       <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="1000">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
       <label class="chk" data-tip="Hides farmers who only use stablecoin pools like USDC/USDT. Those are low-risk but low-reward."><input type="checkbox" id="fStable" checked> NO STABLES</label>
+      <label class="chk" data-tip="Only setups with 1-2 pools, the easiest to copy."><input type="checkbox" id="fEasy"> EASY ONLY</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
     </span>
   </div>
@@ -154,6 +170,7 @@
   <footer><span id="updated"></span><span>Data: Metric API + Hyperliquid · not financial advice · built by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a></span></footer>
 </div>
 <div class="toast" id="toast"></div>
+<div id="tipbox"></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -164,9 +181,12 @@ const TIP = {
   profit: 'Dollars made in the last 30 days compared to simply holding the same tokens.',
   money: 'How much money this farmer has in Metric pools right now.',
   pool: 'The pool with the most money. Click the name to open it on Metric.',
-  range: 'How close to the price the liquidity sits. Smaller = tighter = earns more per trade, but needs more care.',
+  range: 'How close to the price the liquidity sits. On the Metric pool page, select the bins between minus and plus this % around the 0% oracle line. Tighter = earns more per trade.',
   hedge: 'YES = the farmer shorts the same tokens on Hyperliquid, so price drops don\'t hurt them. NO = not hedged there (could be hedged elsewhere).',
   rating: 'TOP = 40%+ per year · GOOD = 15%+ · OK = above 0% · LOSING = below 0%.',
+  diff: 'How hard the setup is to copy. EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools.',
+  est: 'Estimate: this wallet was scanned before exact capital-time data was collected, so the % is rough. It gets exact after the next daily scan.',
+  gas: 'Ethereum gas is expensive. With small amounts, fees can eat the profit. BNB Chain and Robinhood are much cheaper.',
 };
 const money = (v, sign=false) => {
   if (v == null || isNaN(v)) return '–';
@@ -183,9 +203,28 @@ const poolUrl = (c, a) => `https://app.metric.xyz/pool/${c}/${a}`;
 const poolA = (p, label) => p && p.pool ? `<a class="pool" href="${poolUrl(p.c, p.pool)}" data-pool="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" title="Open this pool on Metric">${label} ↗</a>` : label;
 const REF = 'https://app.metric.xyz/r/0xspivach';
 const isStablePair = pair => pair.split('/').every(s => STABLE.has(s.toUpperCase()));
-const rangeTxt = p => p.w == null ? '–' : '±' + (p.w/2 < 0.1 ? (p.w/2).toFixed(3) : (p.w/2).toFixed(2)) + '%';
+const fmtR = x => { const a = Math.abs(x); const t = a === 0 ? '0' : a < 0.01 ? a.toFixed(4) : a < 0.1 ? a.toFixed(3) : a.toFixed(2); return t.includes('.') ? t.replace(/0+$/,'').replace(/\.$/,'') : t; };
+const rangeLU = p => (p.r && p.r[0]) ? [p.r[0][0], p.r[0][1]] : (p.w == null ? null : [-p.w/2, p.w/2]);
+const rangeTxt = p => { const r = rangeLU(p); if (!r) return '–'; const [lo, up] = r; const sg = x => x < 0 && fmtR(x) !== '0' ? '−' : '+'; return Math.abs(lo + up) < 1e-6 && up > 0 ? '±' + fmtR(up) + '%' : sg(lo) + fmtR(lo) + '% / ' + sg(up) + fmtR(up) + '%'; };
 const q = k => `<span class="q" data-tip="${esc(TIP[k])}">?</span>`;
 
+
+const STABLE_SYMS = STABLE;
+function tokenName(sym, c){ let t = sym.toUpperCase(); if (['WETH','WSTETH'].includes(t)) return 'ETH'; if (['WBTC','CBBTC','BTCB'].includes(t)) return 'BTC'; if (t==='WBNB') return 'BNB';
+  if (c==56 && t.length>=3 && t.endsWith('B') && t!=='BNCB') t = t.slice(0,-1); if (t.startsWith('W') && t.length>3) t = t.slice(1); return t; }
+// volatile token of a pool and its price, derived from amounts + value
+function volInfo(p){
+  const [s0, s1] = p.pair.split('/'); const st0 = STABLE_SYMS.has(s0.toUpperCase()), st1 = STABLE_SYMS.has(s1.toUpperCase());
+  if (st0 && st1) return null;
+  if (!st0 && !st1) return {sym: tokenName(s0,p.c) + ' + ' + tokenName(s1,p.c), both: true};
+  const volIsT0 = !st0; const aVol = volIsT0 ? p.a0 : p.a1, aSt = volIsT0 ? p.a1 : p.a0;
+  if (!aVol || aVol <= 0) return {sym: tokenName(volIsT0 ? s0 : s1, p.c), price: null, share: 0};
+  const volUsd = Math.max(0, p.v - (aSt || 0));
+  return {sym: tokenName(volIsT0 ? s0 : s1, p.c), price: volUsd / aVol, share: p.v ? volUsd / p.v : 0};
+}
+function difficulty(w){ const n = w.p.length; return n <= 2 ? ['EASY','t-easy'] : n <= 5 ? ['MEDIUM','t-med'] : ['HARD','t-hard']; }
+const fmtTok = x => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(2) : x.toPrecision(2);
+let CAP = 1000;
 let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null;
 
 function yearly(net, capSec, value){
@@ -209,7 +248,7 @@ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add(
 function prep(){
   W = DATA.wallets.map(w => {
     const main = [...w.p].sort((a,b)=>b.v-a.v)[0];
-    return {...w, main, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: yearly(w.n30, w.c30, w.v)};
+    return {...w, main, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: yearly(w.n30, w.c30, w.v), est: !w.c30};
   });
 }
 
@@ -220,12 +259,13 @@ function renderCards(){
     const [ht, hc] = hedgeTxt(w);
     return `<div class="card ${openRow===w.a?'sel':''}" data-open="${w.a}">
       <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:12px">${short(w.a)}</span></div>
-      <div class="apr">${pctTxt(w.apr)}<small>PER YEAR</small>${q('apr')}</div>
+      <div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>PER YEAR</small>${q('apr')}</div>
       <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(w.n30)}</div>
       <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(w.v)}</span></div>
       <div class="kv"><span>Pool${q('pool')}</span><span>${poolA(w.main, esc(w.main.pair))}</span></div>
       <div class="kv"><span>Range${q('range')}</span><span class="mono">${rangeTxt(w.main)}</span></div>
       <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
+      <div class="kv"><span>Setup${q('diff')}</span><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
       <div class="open-hint">▸ OPEN SETUP</div>
     </div>`;
   }).join('');
@@ -233,7 +273,8 @@ function renderCards(){
 
 function filtered(){
   const s = $('#fSearch').value.trim().toLowerCase(), hideStable = $('#fStable').checked;
-  return W.filter(w => w.v >= minV && (!hideStable || !w.stableOnly) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
+  const easy = $('#fEasy').checked;
+  return W.filter(w => w.v >= minV && (!hideStable || !w.stableOnly) && (!easy || w.p.length <= 2) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
     .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
 }
 const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${key}"`:''} data-tip="${esc(TIP[tip])}">${label}${sortKey===key?(sortDir<0?' ▼':' ▲'):''}</th>`;
@@ -242,14 +283,14 @@ function renderFarmers(){
   const rows = filtered();
   $('#sec2').textContent = `ALL FARMERS · ${rows.length}`;
   if (!rows.length) { $('#view').innerHTML = '<div class="empty">NO FARMERS MATCH THESE FILTERS</div>'; return; }
-  let h = `<table><thead><tr><th class="l">#</th><th class="l">FARMER</th>${th('', 'RATING', 'rating', 'l')}${th('apr','RETURN / YR','apr')}${th('n30','PROFIT 30D','profit')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l">#</th><th class="l">FARMER</th>${th('', 'RATING', 'rating', 'l')}${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN / YR','apr')}${th('n30','PROFIT 30D','profit')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
   rows.slice(0,300).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
-    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td>
-      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${pctTxt(w.apr)}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
+    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
+      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${pctTxt(w.apr)}${w.est?'<sup class="est">EST</sup>':''}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
       <td class="l hide-m">${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
-    if (openRow === w.a) h += `<tr class="detail"><td colspan="8">${detail(w)}</td></tr>`;
+    if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
   });
   $('#view').innerHTML = h + '</tbody></table>';
 }
@@ -257,15 +298,25 @@ function renderFarmers(){
 function detail(w){
   const tot = w.v || 1, steps = [];
   steps.push(['', `Click a pool name below: it opens that pool on Metric. Connect your wallet there`]);
-  w.p.slice(0,4).forEach(p => steps.push(['', `Put <b>${Math.round(p.v/tot*100)}%</b> of your money into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span> with range <b class="mono">${rangeTxt(p)}</b>`]));
-  if (w.p.length > 4) steps.push(['', `<span class="mut">+${w.p.length-4} smaller pools, see the table below</span>`]);
+  const shown = [...w.p].sort((a,b)=>b.v-a.v).slice(0,4);
+  const hedgedSet = new Set(w.h && w.h.tok ? Object.entries(w.h.tok).filter(([,t]) => t.ratio >= 0.5).map(([k]) => k) : []);
+  const shorts = {};
+  shown.forEach(p => {
+    const share = p.v / tot, usd = CAP * share;
+    const gas = p.c == 1 ? ` <span class="chip gas" data-tip="${esc(TIP.gas)}">high gas</span>` : '';
+    steps.push(['', `Deposit <b class="mono">${money(usd)}</b> into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${gas} and select bins from <b class="mono">${(rangeLU(p)||[0,0])[0] < 0 && fmtR((rangeLU(p)||[0,0])[0]) !== '0' ? '−' : ''}${fmtR((rangeLU(p)||[0,0])[0])}%</b> to <b class="mono">+${fmtR((rangeLU(p)||[0,0])[1])}%</b> around 0%`]);
+    const vi = volInfo(p);
+    if (vi && !vi.both && vi.price) { const k = vi.sym; shorts[k] = (shorts[k] || 0) + usd * vi.share / vi.price; }
+    else if (vi && vi.both) shorts[vi.sym] = null;
+  });
+  if (w.p.length > 4) steps.push(['', `<span class="mut">+${w.p.length-4} smaller pools in the table below (skip them if you're starting small)</span>`]);
   if (w.stableOnly) steps.push(['ok', 'Only stablecoins, so there is no price to hedge']);
-  else if (w.h && w.h.tok) {
-    const hed = Object.entries(w.h.tok).filter(([,t]) => t.ratio >= 0.5).map(([k]) => k);
-    if (hed.length) steps.push(['ok', `Short the same amount of <b>${hed.join(', ')}</b> on Hyperliquid, so price moves cancel out`]);
-    else steps.push(['warn', 'This farmer is NOT hedged on Hyperliquid. If the price drops, they lose. Safer: short the same amount of the token']);
+  else {
+    const list = Object.entries(shorts).map(([k,v]) => v == null ? `<b>${esc(k)}</b> (both sides, split by value)` : `<b class="mono">${fmtTok(v)} ${esc(k)}</b>`).join(', ');
+    const isHedged = w.h && w.h.s >= 0.3;
+    if (list) steps.push([isHedged ? 'ok' : 'warn', `${isHedged ? 'Hedge like this farmer' : 'This farmer is NOT hedged on Hyperliquid. To farm without price risk'}: short ${list} on Hyperliquid or Variational, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
   }
-  steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range from time to time']);
+  steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range and the short once a day']);
   let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN / YR</th></tr></thead><tbody>`;
   [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
     const apr = yearly(p.n30, p.c30, p.v);
@@ -273,7 +324,8 @@ function detail(w){
   });
   tbl += '</tbody></table>';
   return `<div class="setup">
-    <div class="ttl">▸ SETUP // <span class="mono" style="color:var(--txt);letter-spacing:0">${w.a}</span></div>
+    <div class="ttl">▸ SETUP // <span class="mono" style="color:var(--txt);letter-spacing:0">${short(w.a)}</span> <span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
+    <div class="calc"><label>YOUR CAPITAL $</label><input id="capIn" type="number" min="50" step="50" value="${CAP}" data-stop><span class="hint">Steps below recalculate for your amount</span></div>
     <div class="steps">${steps.map(([cls, t], i) => `<div class="st ${cls}"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
     <div class="pills">
       <a class="neon-btn mag" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener" data-stop>OPEN METRIC ↗</a>
@@ -308,6 +360,12 @@ function openFarmer(a, fromCard){
 }
 
 document.addEventListener('click', e => {
+  const tipEl = e.target.closest('.q, sup.est, .chip.gas');
+  const tb = $('#tipbox');
+  if (tipEl) { e.stopPropagation(); const on = tipEl.classList.contains('tipon'); document.querySelectorAll('.tipon').forEach(x=>x.classList.remove('tipon')); tb.classList.remove('on');
+    if (!on) { tipEl.classList.add('tipon'); if (matchMedia('(hover: none)').matches) { tb.textContent = tipEl.dataset.tip; tb.classList.add('on'); } } return; }
+  document.querySelectorAll('.tipon').forEach(x=>x.classList.remove('tipon')); tb.classList.remove('on');
+  if (e.target.closest('#capIn')) return;
   const pl = e.target.closest('a[data-pool]');
   if (pl) {
     e.preventDefault();
@@ -327,7 +385,10 @@ document.addEventListener('click', e => {
   const r = e.target.closest('tr.row[data-a]'); if (r) { if (openRow === r.dataset.a) { openRow = null; render(); } else openFarmer(r.dataset.a, false); }
 });
 $('#fStable').addEventListener('change', render);
+$('#fEasy').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);
+document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
+document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key === 'Enter') e.target.blur(); });
 
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; prep();
