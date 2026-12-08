@@ -3,6 +3,8 @@ name: Daily scan
 on:
   schedule:
     - cron: "17 2 * * *"   # once a day, 02:17 UTC
+  push:
+    paths: [".github/scan-now"]   # commit this file to start a scan
   workflow_dispatch:
     inputs:
       budget:
