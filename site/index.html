@@ -254,6 +254,7 @@ function renderFarmers(){
 
 function detail(w){
   const tot = w.v || 1, steps = [];
+  steps.push(['', `Open Metric through <a class="pool" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener" data-stop>this link ↗</a> and connect your wallet. Then open the pools below`]);
   w.p.slice(0,4).forEach(p => steps.push(['', `Put <b>${Math.round(p.v/tot*100)}%</b> of your money into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span> with range <b class="mono">${rangeTxt(p)}</b>`]));
   if (w.p.length > 4) steps.push(['', `<span class="mut">+${w.p.length-4} smaller pools, see the table below</span>`]);
   if (w.stableOnly) steps.push(['ok', 'Only stablecoins, so there is no price to hedge']);
