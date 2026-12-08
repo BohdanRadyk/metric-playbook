@@ -171,13 +171,14 @@ export async function scanWallet(addr, chainIds, poolIndex) {
       const perf = {};
       for (const period of ["7d", "30d"]) {
         const pf = await metric(`evm/${chainId}/${poolAddr}/positions/${addr}/performance?contract_version=v1&period=${period}&fiat=USD`);
-        let net = 0, mk = 0, inRange = 0, open = 0;
+        let net = 0, mk = 0, inRange = 0, open = 0, cs = 0;
         for (const pos of pf?.positions || []) {
           net += pos.summary?.netFiat || 0;
           mk += pos.markoutByHorizon?.["5m"]?.markoutFiat || 0;
+          cs += pos.markoutByHorizon?.["5m"]?.capitalSecondsFiat || 0;
           if (pos.isOpen) { open++; if (pos.rangeStatus === "in_range") inRange++; }
         }
-        perf[period] = { net, mk, inRange, open };
+        perf[period] = { net, mk, inRange, open, cs };
       }
       const widths = e.ranges.map(([lo, up]) => (up - lo) * 100);
       result.pools.push({
@@ -191,10 +192,10 @@ export async function scanWallet(addr, chainIds, poolIndex) {
         ranges: e.ranges,
         avgWidthPct: widths.length ? widths.reduce((a, b) => a + b, 0) / widths.length : null,
         inRange: perf["7d"].inRange, open: perf["7d"].open,
-        net7d: perf["7d"].net, net30d: perf["30d"].net, markout30d: perf["30d"].mk,
+        net7d: perf["7d"].net, net30d: perf["30d"].net, markout30d: perf["30d"].mk, capSec30d: perf["30d"].cs,
         lastDeposit: e.lastDeposit,
       });
-      result.value += e.value; result.net7d += perf["7d"].net; result.net30d += perf["30d"].net; result.markout30d += perf["30d"].mk;
+      result.value += e.value; result.net7d += perf["7d"].net; result.net30d += perf["30d"].net; result.markout30d += perf["30d"].mk; result.capSec30d = (result.capSec30d || 0) + perf["30d"].cs;
     }
   }
   result.pools.sort((a, b) => b.value - a.value);

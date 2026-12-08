@@ -3,248 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metric Playbook · how top LPs farm</title>
+<title>Metric Playbook · copy the best Metric farmers</title>
+<meta name="description" content="Every Metric LP scanned daily and ranked by how much their pools earn. See the exact pool, range and hedge of the best farmers and copy it.">
 <style>
   :root{
-    --bg:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --line:#262b33; --text:#e8ebef; --muted:#8a93a0;
-    --green:#3fd68b; --red:#f06a6a; --accent:#7fd4e6; --yellow:#f3c74d;
+    --bg:#0c0e11; --panel:#14171c; --panel2:#1a1e25; --line:#252a32; --text:#eef1f4; --muted:#8b94a1;
+    --green:#3fd68b; --red:#f06a6a; --accent:#7fd4e6; --yellow:#f3c74d; --gold:#f5c451;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-  h1{margin:0;font-size:26px;letter-spacing:-.02em}
-  .sub{color:var(--muted);margin-top:6px;max-width:640px}
-  .cta{background:var(--accent);color:#081014;font-weight:600;padding:9px 14px;border-radius:9px;white-space:nowrap}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 20px 70px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .logo span{color:var(--muted);font-weight:500}
+  .cta{background:var(--accent);color:#071014;font-weight:600;padding:10px 16px;border-radius:10px;white-space:nowrap}
   .cta:hover{text-decoration:none;filter:brightness(1.08)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .stat .k{color:var(--muted);font-size:12px} .stat .v{font-size:20px;font-weight:600;margin-top:2px}
+  h1{font-size:34px;line-height:1.15;letter-spacing:-.025em;margin:34px 0 10px;max-width:760px}
+  .lead{color:var(--muted);font-size:17px;max-width:700px;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 38px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);align-items:center;justify-content:center;font-size:13px;margin-bottom:8px}
+  .step p{margin:0;color:var(--muted);font-size:14px} .step h3{margin:0 0 4px;font-size:15px}
+  h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+  .h2sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .15s}
+  .card:hover{border-color:#3a414c}
+  .card .row1{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .rank{font-weight:700;color:var(--gold)}
+  .big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .big small{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
+  .kv{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+  .kv span:first-child{color:var(--muted)}
+  .card .see{margin-top:12px;font-size:13px;color:var(--accent)}
+  .pos{color:var(--green)} .neg{color:var(--red)} .mut{color:var(--muted)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid}
+  .t-top{color:var(--gold);border-color:#6b5520;background:#2a2311}
+  .t-good{color:var(--green);border-color:#2b5b43;background:#10221a}
+  .t-ok{color:var(--muted);border-color:var(--line);background:var(--panel2)}
+  .t-bad{color:var(--red);border-color:#5e2b2b;background:#241313}
+  .yn{font-weight:600} .yn.y{color:var(--green)} .yn.p{color:var(--yellow)} .yn.n{color:var(--muted)}
   .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-  .tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
-  .tab{padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--muted);user-select:none}
-  .tab.on{background:var(--panel2);color:var(--text)}
-  select,input{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 10px;font:inherit}
-  input[type=search]{min-width:220px}
-  label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+  .seg{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg div{padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--muted);font-size:14px;user-select:none}
+  .seg div.on{background:var(--panel2);color:var(--text)}
+  label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer;font-size:14px}
+  input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px;min-width:200px}
   .spacer{flex:1}
-  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{padding:10px 12px;text-align:right;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:11px 12px;text-align:right;white-space:nowrap}
   th{font-size:12px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
   th.l,td.l{text-align:left}
   tbody tr.row{border-top:1px solid var(--line);cursor:pointer}
   tbody tr.row:hover{background:var(--panel2)}
-  .pos{color:var(--green)} .neg{color:var(--red)} .mut{color:var(--muted)}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
-  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--panel2);border:1px solid var(--line)}
-  .badge.g{color:var(--green);border-color:#2b5b43} .badge.y{color:var(--yellow);border-color:#5d4f22} .badge.n{color:var(--muted)}
-  .chips span{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:3px}
-  tr.detail td{background:#11141a;text-align:left;white-space:normal;padding:16px 18px}
-  .dgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-  .box h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:500}
+  tr.detail td{background:#101318;text-align:left;white-space:normal;padding:18px}
+  .how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .how h3{margin:0 0 10px;font-size:15px}
+  .how ol{margin:0;padding-left:20px} .how li{margin:6px 0}
+  .warn{color:var(--yellow)}
   .mini{width:100%;border:none;background:none}
-  .mini th,.mini td{padding:6px 8px;font-size:13px;white-space:nowrap}
+  .mini th,.mini td{padding:7px 8px;font-size:13px;white-space:nowrap}
   .mini th{cursor:default}
-  .copy{white-space:pre-wrap;font-size:13px;line-height:1.6;background:var(--panel2);border-radius:8px;padding:10px;border:1px solid var(--line)}
-  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px}
-  .links a{margin-right:12px}
-  .rangebar{position:relative;height:6px;width:90px;background:var(--panel2);border-radius:4px;display:inline-block;vertical-align:middle;margin-left:6px}
-  .rangebar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:4px}
-  .rangebar b{position:absolute;top:-2px;bottom:-2px;width:2px;left:50%;background:#fff}
-  footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.6}
+  .links{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px}
+  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}
+  .gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:40px}
+  .gloss div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--muted)}
+  .gloss b{color:var(--text);display:block;margin-bottom:3px}
+  footer{color:var(--muted);font-size:13px;margin-top:26px}
   .empty{padding:40px;text-align:center;color:var(--muted)}
-  @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}.hide-m{display:none}}
+  @media (max-width:900px){.steps,.cards,.gloss{grid-template-columns:1fr}.hide-m{display:none}h1{font-size:27px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Metric Playbook</h1>
-      <div class="sub">How the top Metric LPs actually farm: which pools they use, how tight their ranges are, what they make against simply holding, and whether they hedge on Hyperliquid. Updated daily.</div>
-    </div>
+  <div class="top">
+    <div class="logo">Metric Playbook <span>· by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a></span></div>
     <a class="cta" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener">Start farming on Metric →</a>
-  </header>
+  </div>
 
-  <div class="stats" id="stats"></div>
+  <h1>See how the best Metric farmers set up their pools, and copy them</h1>
+  <p class="lead">Every Metric liquidity provider is scanned once a day and ranked by how much their pools actually earn. Pick a farmer, see their exact pool, range and hedge, and do the same.</p>
 
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Pick a top farmer</h3><p>The higher the return per year, the better their setup works.</p></div>
+    <div class="step"><b>2</b><h3>Open their setup</h3><p>Which pool, how much, what range, and whether they hedge the price.</p></div>
+    <div class="step"><b>3</b><h3>Copy it on Metric</h3><p>Same pool, same range. Hedge with a short if they do.</p></div>
+  </div>
+
+  <h2>Top farmers right now</h2>
+  <p class="h2sub">Best return per year among farmers with at least $10K in pools.</p>
+  <div class="cards" id="cards"></div>
+
+  <h2>All farmers</h2>
+  <p class="h2sub" id="allsub"></p>
   <div class="bar">
-    <div class="tabs"><div class="tab on" data-tab="lps">Top LPs</div><div class="tab" data-tab="pools">Pools they use</div></div>
+    <div class="seg" id="segTab"><div class="on" data-t="farmers">Farmers</div><div data-t="pools">Best pools</div></div>
     <div class="spacer"></div>
-    <span id="lpFilters" style="display:contents">
-      <select id="fChain"><option value="">All chains</option></select>
-      <select id="fMin"><option value="1000">LP value ≥ $1K</option><option value="10000" selected>≥ $10K</option><option value="50000">≥ $50K</option><option value="250000">≥ $250K</option></select>
-      <label class="chk"><input type="checkbox" id="fHedged"> hedged only</label>
+    <span id="fBox" style="display:contents">
+      <div class="seg" id="segMin"><div data-m="1000">All</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
+      <label class="chk"><input type="checkbox" id="fStable" checked> Hide stablecoin-only</label>
       <input type="search" id="fSearch" placeholder="Search wallet or pool">
     </span>
   </div>
-
   <div id="view"></div>
 
-  <footer>
-    <b>How to read this.</b> "vs HODL" is the LP's trading P&amp;L from Metric: what the position earned compared to just holding the same tokens (spread captured minus adverse moves). It does not include Metric points. LP value and ranges are for positions open right now. "Hedge" checks whether the same wallet holds shorts on Hyperliquid (including HIP-3 markets) for the tokens it has in pools; hedges on other venues are not visible.
-    Data from the public Metric API and Hyperliquid. Not financial advice.
-    <br>Built by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a> · <span id="updated"></span>
-  </footer>
+  <div class="gloss">
+    <div><b>Return per year</b>How much every $100 in the pool earns in a year at the last 30 days' pace. It comes from the trades going through the farmer's liquidity. Metric points are extra on top.</div>
+    <div><b>Profit, 30 days</b>Dollars the pools made in the last 30 days compared to just holding the same tokens in a wallet.</div>
+    <div><b>Range</b>How close to the current price the liquidity sits. ±0.05% means very tight: more trades hit it, so it earns more, but it needs more care.</div>
+    <div><b>Hedged</b>The farmer also shorts the same tokens on Hyperliquid, so if the price drops they don't lose. Hedges on other exchanges can't be seen here.</div>
+  </div>
+
+  <footer>Data from the public Metric API and Hyperliquid, updated daily. <span id="updated"></span> Not financial advice.</footer>
 </div>
 
 <script>
-const $ = (s, el=document) => el.querySelector(s);
-const fmt$ = (v, sign=false) => {
+const $ = s => document.querySelector(s);
+const STABLE = new Set(['USDC','USDT','USDG','USDE','SUSDE','DAI','USD1','FDUSD']);
+const YEAR = 31536000, MIN_CAPSEC = 1000 * 86400 * 3;
+const money = (v, sign=false) => {
   if (v == null || isNaN(v)) return '–';
   const a = Math.abs(v), s = v < 0 ? '−' : (sign && v > 0 ? '+' : '');
   const t = a >= 1e6 ? (a/1e6).toFixed(2)+'M' : a >= 1e4 ? (a/1e3).toFixed(1)+'K' : a >= 1e3 ? (a/1e3).toFixed(2)+'K' : a.toFixed(0);
   return s + '$' + t;
 };
-const pnl = v => `<span class="${v>0?'pos':v<0?'neg':'mut'}">${fmt$(v,true)}</span>`;
+const pnl = v => `<span class="${v>0?'pos':v<0?'neg':'mut'}">${money(v,true)}</span>`;
+const pctTxt = v => v == null ? '–' : (v >= 1000 ? '999%+' : Math.round(v) + '%');
 const short = a => a.slice(0,6)+'…'+a.slice(-4);
-const pct = (v, d=2) => v == null ? '–' : (+v).toFixed(d) + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chainName = c => (DATA.chains[c] || c).replace(' Chain','');
+const isStablePair = pair => pair.split('/').every(s => STABLE.has(s.toUpperCase()));
 
-let DATA = null, tab = 'lps', sortKey = 'n30', sortDir = -1, openRow = null, poolSort = 'net30';
+let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null;
 
-function hedgeBadge(h){
-  if (!h || h.s == null) return '<span class="badge n">–</span>';
-  const p = Math.round(h.s*100);
-  const cls = p >= 80 ? 'g' : p >= 30 ? 'y' : 'n';
-  return `<span class="badge ${cls}">${p}%</span>`;
+function yearly(net, capSec, value){
+  if (capSec && capSec >= MIN_CAPSEC) return net / capSec * YEAR * 100;
+  if (!capSec && value > 0) return net / value * (365/30) * 100; // rough fallback for older data
+  return null;
+}
+function rating(apr){
+  if (apr == null) return ['New','t-ok'];
+  if (apr >= 40) return ['Top','t-top'];
+  if (apr >= 15) return ['Good','t-good'];
+  if (apr >= 0) return ['OK','t-ok'];
+  return ['Losing','t-bad'];
+}
+function hedgeTxt(w){
+  if (!w.h || w.h.s == null) return w.stableOnly ? ['Not needed','n'] : ['Not checked','n'];
+  return w.h.s >= 0.8 ? ['Yes','y'] : w.h.s >= 0.3 ? ['Partly','p'] : ['No','n'];
+}
+const rangeTxt = p => p.w == null ? '–' : '±' + (p.w/2 < 0.1 ? (p.w/2).toFixed(3) : (p.w/2).toFixed(2)) + '%';
+
+function prep(){
+  W = DATA.wallets.map(w => {
+    const main = [...w.p].sort((a,b)=>b.v-a.v)[0];
+    const stableOnly = w.p.every(p => isStablePair(p.pair));
+    const apr = yearly(w.n30, w.c30, w.v);
+    return {...w, main, stableOnly, apr, mainPair: main ? main.pair : ''};
+  });
 }
 
-function chainChips(w){
-  const cs = [...new Set(w.p.map(p => p.c))];
-  return '<span class="chips">' + cs.map(c => `<span>${esc((DATA.chains[c]||c).replace(' Chain',''))}</span>`).join('') + '</span>';
-}
-
-function avgWidth(w){
-  const ws = w.p.filter(p => p.w != null);
-  if (!ws.length) return null;
-  const tot = ws.reduce((a,p)=>a+p.v,0) || 1;
-  return ws.reduce((a,p)=>a+p.w*p.v,0)/tot;
+function renderCards(){
+  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,6);
+  if (!best.length) { $('#cards').innerHTML = '<div class="empty">Not enough data yet. Check back tomorrow.</div>'; return; }
+  $('#cards').innerHTML = best.map((w,i) => {
+    const [ht, hc] = hedgeTxt(w);
+    return `<div class="card" data-open="${w.a}">
+      <div class="row1"><span class="rank">#${i+1}</span><span class="mono mut">${short(w.a)}</span></div>
+      <div class="big pos">${pctTxt(w.apr)}<small>per year</small></div>
+      <div class="kv"><span>Profit, 30 days</span>${pnl(w.n30)}</div>
+      <div class="kv"><span>In pools</span><span>${money(w.v)}</span></div>
+      <div class="kv"><span>Main pool</span><span>${esc(w.main.pair)} · ${rangeTxt(w.main)}</span></div>
+      <div class="kv"><span>Hedged</span><span class="yn ${hc}">${ht}</span></div>
+      <div class="see">See setup →</div>
+    </div>`;
+  }).join('');
 }
 
 function filtered(){
-  const min = +$('#fMin').value, ch = $('#fChain').value, hedged = $('#fHedged').checked, q = $('#fSearch').value.trim().toLowerCase();
-  return DATA.wallets.filter(w =>
-    w.v >= min &&
-    (!ch || w.p.some(p => String(p.c) === ch)) &&
-    (!hedged || (w.h && w.h.s >= 0.8)) &&
-    (!q || w.a.includes(q) || w.p.some(p => p.pair.toLowerCase().includes(q)))
-  ).map(w => ({...w, aw: avgWidth(w), hs: w.h ? w.h.s : -1, np: w.p.length}))
-   .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
+  const q = $('#fSearch').value.trim().toLowerCase(), hideStable = $('#fStable').checked;
+  return W.filter(w => w.v >= minV && (!hideStable || !w.stableOnly) &&
+      (!q || w.a.includes(q) || w.p.some(p => p.pair.toLowerCase().includes(q))))
+    .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
 }
 
-function renderStats(){
-  const ws = DATA.wallets;
-  const tot = ws.reduce((a,w)=>a+w.v,0);
-  const hedged = ws.filter(w => w.h && w.h.s >= 0.8).length;
-  const prof = ws.filter(w => w.n30 > 0).length;
-  $('#stats').innerHTML = [
-    ['LPs tracked', ws.length.toLocaleString()],
-    ['Their LP value', fmt$(tot)],
-    ['Beat holding (30d)', ws.length ? Math.round(prof/ws.length*100)+'%' : '–'],
-    ['Fully hedged on HL', hedged.toLocaleString()],
-  ].map(([k,v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
-}
+function th(key, label, cls=''){ return `<th class="${cls}" data-sort="${key}">${label}${sortKey===key?(sortDir<0?' ↓':' ↑'):''}</th>`; }
 
-function th(key, label, cls=''){
-  const arrow = sortKey === key ? (sortDir < 0 ? ' ↓' : ' ↑') : '';
-  return `<th class="${cls}" data-sort="${key}">${label}${arrow}</th>`;
-}
-
-function renderLPs(){
+function renderFarmers(){
   const rows = filtered();
-  if (!rows.length) { $('#view').innerHTML = '<div class="empty">No wallets match these filters.</div>'; return; }
-  let h = `<table><thead><tr><th class="l">#</th><th class="l">Wallet</th>${th('v','LP value')}${th('np','Pools','hide-m')}${th('n7','7d vs HODL')}${th('n30','30d vs HODL')}${th('aw','Avg range','hide-m')}${th('hs','Hedged')}</tr></thead><tbody>`;
-  rows.slice(0, 300).forEach((w, i) => {
-    h += `<tr class="row" data-a="${w.a}"><td class="l mut">${i+1}</td><td class="l"><span class="mono">${short(w.a)}</span>${chainChips(w)}</td><td>${fmt$(w.v)}</td><td class="hide-m">${w.np}</td><td>${pnl(w.n7)}</td><td>${pnl(w.n30)}</td><td class="hide-m">${w.aw==null?'–':'±'+(w.aw/2).toFixed(2)+'%'}</td><td>${hedgeBadge(w.h)}</td></tr>`;
+  $('#allsub').textContent = `${rows.length} farmers shown. Click a row to see the full setup.`;
+  if (!rows.length) { $('#view').innerHTML = '<div class="empty">No farmers match these filters.</div>'; return; }
+  let h = `<table><thead><tr><th class="l">#</th><th class="l">Farmer</th><th class="l">Rating</th>${th('apr','Return / year')}${th('n30','Profit, 30d')}${th('v','In pools')}<th class="l hide-m">Main pool</th><th class="hide-m">Hedged</th></tr></thead><tbody>`;
+  rows.slice(0,300).forEach((w,i) => {
+    const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
+    h += `<tr class="row" data-a="${w.a}"><td class="l mut">${i+1}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td>
+      <td class="${w.apr>0?'pos':w.apr<0?'neg':''}"><b>${pctTxt(w.apr)}</b></td><td>${pnl(w.n30)}</td><td>${money(w.v)}</td>
+      <td class="l hide-m">${esc(w.mainPair)} <span class="mut">${rangeTxt(w.main)}</span>${w.p.length>1?` <span class="mut">+${w.p.length-1}</span>`:''}</td>
+      <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="8">${detail(w)}</td></tr>`;
-  });
-  h += '</tbody></table>';
-  if (rows.length > 300) h += `<div class="mut" style="margin-top:8px">Showing top 300 of ${rows.length}. Use filters to narrow down.</div>`;
-  $('#view').innerHTML = h;
-}
-
-function rangeBar(r){
-  if (!r || !r.length) return '';
-  const [lo, up] = r[0]; const span = 2; // scale: ±1% = full bar
-  const L = 50 + Math.max(-50, lo/span*100), R = 50 + Math.min(50, up/span*100);
-  return `<span class="rangebar" title="${lo}% / +${up}%"><i style="left:${L}%;width:${Math.max(2,R-L)}%"></i><b></b></span>`;
-}
-
-function setupText(w){
-  const tot = w.v || 1;
-  const lines = w.p.slice(0, 6).map(p => {
-    const r = p.r && p.r[0] ? `${p.r[0][0]}% / +${p.r[0][1]}%` : 'default range';
-    return `• ${Math.round(p.v/tot*100)}% in ${p.pair} (${(DATA.chains[p.c]||p.c)}), range ${r}`;
-  });
-  if (w.h && w.h.tok) {
-    const hedged = Object.entries(w.h.tok).filter(([,t]) => t.ratio >= 0.5).map(([k,t]) => `${k} ${Math.round(t.ratio*100)}%`);
-    if (hedged.length) lines.push(`• Shorts on Hyperliquid: ${hedged.join(', ')} of the pool amount`);
-  }
-  return lines.join('\n');
-}
-
-function detail(w){
-  let pos = `<table class="mini"><thead><tr><th class="l">Pool</th><th>Value</th><th>Range</th><th>In range</th><th>7d</th><th>30d</th></tr></thead><tbody>`;
-  w.p.forEach(p => {
-    const r = p.r && p.r[0] ? `${p.r[0][0]}% / +${p.r[0][1]}%` : '–';
-    pos += `<tr><td class="l">${esc(p.pair)} <span class="mut">${esc((DATA.chains[p.c]||'').replace(' Chain',''))}</span></td><td>${fmt$(p.v)}</td><td class="mono">${r}${rangeBar(p.r)}</td><td>${p.o ? p.ir+'/'+p.o : '–'}</td><td>${pnl(p.n7)}</td><td>${pnl(p.n30)}</td></tr>`;
-  });
-  pos += '</tbody></table>';
-  let hedge = '<div class="mut">Not checked (only wallets above $5K are checked).</div>';
-  if (w.h && w.h.tok) {
-    const ents = Object.entries(w.h.tok).sort((a,b)=>b[1].value-a[1].value);
-    hedge = ents.length ? `<table class="mini"><thead><tr><th class="l">Token</th><th>In pools</th><th>Short on HL</th><th>Covered</th></tr></thead><tbody>` +
-      ents.map(([k,t]) => `<tr><td class="l">${esc(k)}</td><td>${(+t.amount).toLocaleString(undefined,{maximumFractionDigits:3})}</td><td>${t.short ? (+t.short).toLocaleString(undefined,{maximumFractionDigits:3}) : '<span class="mut">none</span>'}</td><td>${t.short ? `<span class="${t.ratio>=0.8&&t.ratio<=1.25?'pos':''}">${Math.round(t.ratio*100)}%</span>` : '–'}</td></tr>`).join('') + '</tbody></table>'
-      : '<div class="mut">Only stablecoins in pools.</div>';
-  }
-  return `<div class="dgrid">
-    <div class="box"><h3>Open positions</h3>${pos}</div>
-    <div class="box"><h3>Hedge on Hyperliquid</h3>${hedge}</div>
-  </div>
-  <div class="box" style="margin-top:16px"><h3>Copy this setup</h3><div class="copy" id="copy-${w.a}">${esc(setupText(w))}</div>
-    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap" class="links">
-      <button class="btn" data-copy="${w.a}">Copy text</button>
-      <a href="https://metric.tools/address/${w.a}" target="_blank" rel="noopener">metric.tools ↗</a>
-      <a href="https://hypurrscan.io/address/${w.a}" target="_blank" rel="noopener">Hypurrscan ↗</a>
-      <span class="mono mut">${w.a}</span>
-    </div></div>`;
-}
-
-function renderPools(){
-  const rows = [...DATA.pools].sort((a,b) => ((b[poolSort] ?? -1e18) - (a[poolSort] ?? -1e18)));
-  const pth = (k, l) => `<th data-psort="${k}">${l}${poolSort===k?' ↓':''}</th>`;
-  let h = `<table><thead><tr><th class="l">Pool</th><th class="l">Curator</th>${pth('lps','Tracked LPs')}${pth('lpValue','Their value')}${pth('net30','Their 30d vs HODL')}${pth('medianWidth','Median range')}${pth('vol7','Pool volume 7d')}${pth('mkApr7','Markout APR 7d')}</tr></thead><tbody>`;
-  rows.forEach(p => {
-    h += `<tr class="row"><td class="l">${esc(p.pair)} <span class="chips"><span>${esc((DATA.chains[p.c]||p.c+'').replace(' Chain',''))}</span></span></td><td class="l mut">${esc(p.curator||'–')}</td><td>${p.lps}</td><td>${fmt$(p.lpValue)}</td><td>${pnl(p.net30)}</td><td>${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(2)+'%'}</td><td>${fmt$(p.vol7)}</td><td class="${p.mkApr7>0?'pos':p.mkApr7<0?'neg':''}">${p.mkApr7==null?'–':pct(p.mkApr7,0)}</td></tr>`;
   });
   $('#view').innerHTML = h + '</tbody></table>';
 }
 
-function render(){
-  $('#lpFilters').style.display = tab === 'lps' ? 'contents' : 'none';
-  tab === 'lps' ? renderLPs() : renderPools();
+function copySteps(w){
+  const tot = w.v || 1, out = [];
+  w.p.slice(0,5).forEach(p => {
+    const share = Math.round(p.v/tot*100);
+    out.push(`Put <b>${share}%</b> of your money into <b>${esc(p.pair)}</b> on ${esc(chainName(p.c))}, range <b>${rangeTxt(p)}</b>`);
+  });
+  if (w.p.length > 5) out.push(`<span class="mut">…and ${w.p.length-5} smaller pools</span>`);
+  if (w.stableOnly) out.push('Only stablecoins, so there is no price to hedge');
+  else if (w.h && w.h.tok) {
+    const hed = Object.entries(w.h.tok).filter(([,t]) => t.ratio >= 0.5).map(([k]) => k);
+    if (hed.length) out.push(`Short the same amount of <b>${hed.join(', ')}</b> on Hyperliquid, so price moves cancel out`);
+    else out.push('<span class="warn">This farmer does not hedge on Hyperliquid, so price drops hit them directly. Hedging with a short is safer.</span>');
+  }
+  out.push('Leave it. Don\'t move liquidity or swap, and check the range now and then');
+  return out;
 }
 
+function detail(w){
+  const steps = copySteps(w);
+  let pos = `<table class="mini"><thead><tr><th class="l">Pool</th><th>Money</th><th>Range</th><th>Profit, 30d</th><th>Return / year</th></tr></thead><tbody>`;
+  [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
+    const apr = yearly(p.n30, p.c30, p.v);
+    pos += `<tr><td class="l">${esc(p.pair)} <span class="mut">${esc(chainName(p.c))}</span></td><td>${money(p.v)}</td><td>${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="${apr>0?'pos':apr<0?'neg':''}">${pctTxt(apr)}</td></tr>`;
+  });
+  pos += '</tbody></table>';
+  return `<div class="how"><h3>How to copy this farmer</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="links"><a class="cta" style="padding:7px 12px;font-size:14px" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener">Open Metric →</a>
+    <a href="https://metric.tools/address/${w.a}" target="_blank" rel="noopener">Full wallet on metric.tools ↗</a>
+    <a href="https://hypurrscan.io/address/${w.a}" target="_blank" rel="noopener">Shorts on Hypurrscan ↗</a>
+    <button class="btn" data-copyaddr="${w.a}">Copy address</button></div></div>
+    <div class="how"><h3>All their pools</h3>${pos}</div>`;
+}
+
+function renderPools(){
+  $('#allsub').textContent = 'Pools used by the farmers we track, ranked by how much those farmers earn in them.';
+  const rows = DATA.pools.map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)}))
+    .filter(p => !$('#fStable') || true).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
+  let h = `<table><thead><tr><th class="l">Pool</th><th>Farmers in it</th><th>Their return / year</th><th>Their profit, 30d</th><th>Typical range</th><th class="hide-m">Pool volume, 7d</th></tr></thead><tbody>`;
+  rows.forEach(p => {
+    h += `<tr class="row"><td class="l">${esc(p.pair)} <span class="mut">${esc(chainName(p.c))}</span></td><td>${p.lps}</td><td class="${p.apr>0?'pos':p.apr<0?'neg':''}"><b>${pctTxt(p.apr)}</b></td><td>${pnl(p.net30)}</td><td>${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="hide-m">${money(p.vol7)}</td></tr>`;
+  });
+  $('#view').innerHTML = h + '</tbody></table>';
+}
+
+function render(){ $('#fBox').style.display = tab === 'farmers' ? 'contents' : 'none'; tab === 'farmers' ? renderFarmers() : renderPools(); }
+
 document.addEventListener('click', e => {
-  const t = e.target.closest('.tab'); if (t) { document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t)); tab = t.dataset.tab; render(); return; }
+  const t = e.target.closest('#segTab div'); if (t) { document.querySelectorAll('#segTab div').forEach(x=>x.classList.toggle('on',x===t)); tab = t.dataset.t; render(); return; }
+  const m = e.target.closest('#segMin div'); if (m) { document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on',x===m)); minV = +m.dataset.m; render(); return; }
   const s = e.target.closest('th[data-sort]'); if (s) { const k = s.dataset.sort; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; render(); return; }
-  const ps = e.target.closest('th[data-psort]'); if (ps) { poolSort = ps.dataset.psort; render(); return; }
-  const c = e.target.closest('[data-copy]'); if (c) { const txt = $('#copy-'+c.dataset.copy).innerText; try { navigator.clipboard.writeText(txt); c.textContent = 'Copied'; } catch {} return; }
+  const ca = e.target.closest('[data-copyaddr]'); if (ca) { try { navigator.clipboard.writeText(ca.dataset.copyaddr); ca.textContent = 'Copied'; } catch {} return; }
+  const c = e.target.closest('[data-open]'); if (c) {
+    const a = c.dataset.open; openRow = a; tab = 'farmers';
+    document.querySelectorAll('#segTab div').forEach(x=>x.classList.toggle('on', x.dataset.t==='farmers'));
+    const w = W.find(x => x.a === a); if (w && w.v < minV) { minV = 1000; document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on', x.dataset.m==='1000')); }
+    $('#fSearch').value = ''; render();
+    document.querySelector(`tr.row[data-a="${a}"]`)?.scrollIntoView({behavior:'smooth', block:'start'}); return;
+  }
   if (e.target.closest('tr.detail')) return;
   const r = e.target.closest('tr.row[data-a]'); if (r) { openRow = openRow === r.dataset.a ? null : r.dataset.a; render(); }
 });
-['fChain','fMin','fHedged'].forEach(id => document.getElementById(id).addEventListener('change', render));
+$('#fStable').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);
 
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
-  DATA = d;
-  Object.entries(d.chains).forEach(([id, name]) => $('#fChain').insertAdjacentHTML('beforeend', `<option value="${id}">${esc(name)}</option>`));
-  $('#updated').textContent = 'Updated ' + new Date(d.generatedAt).toUTCString().replace(':00 GMT',' UTC') + ` · ${d.totals.knownWallets.toLocaleString()} LP wallets found, ${d.totals.scanned.toLocaleString()} scanned`;
-  if (!d.wallets.some(w => w.v >= 10000)) $('#fMin').value = '1000';
-  renderStats(); render();
+  DATA = d; prep();
+  $('#updated').textContent = 'Last update: ' + new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC') + `. ${d.totals.knownWallets.toLocaleString()} farmers found, ${d.totals.scanned.toLocaleString()} scanned so far.`;
+  renderCards(); render();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">No data yet. The first scan runs once a day.</div>'; });
 </script>
 </body>

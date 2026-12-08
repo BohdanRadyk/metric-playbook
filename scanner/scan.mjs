@@ -69,20 +69,21 @@ const wallets = Object.values(results)
     n7: Math.round(r.net7d),
     n30: Math.round(r.net30d),
     m30: Math.round(r.markout30d),
+    c30: Math.round(r.capSec30d || 0),
     h: r.hedge ? { s: r.hedge.hedgeShare, tok: r.hedge.tokens } : null,
     p: r.pools.map((p) => ({
       pool: p.pool, c: p.chainId, pair: p.pair, v: Math.round(p.value),
       a0: round(p.amount0, 6), a1: round(p.amount1, 6),
       w: round(p.avgWidthPct, 3), r: p.ranges.slice(0, 4).map(([lo, up]) => [round(lo * 100, 3), round(up * 100, 3)]),
-      ir: p.inRange, o: p.open, n7: Math.round(p.net7d), n30: Math.round(p.net30d),
+      ir: p.inRange, o: p.open, n7: Math.round(p.net7d), n30: Math.round(p.net30d), c30: Math.round(p.capSec30d || 0),
     })),
   }))
   .sort((a, b) => b.n30 - a.n30);
 
 const poolStats = {};
 for (const w of wallets) for (const p of w.p) {
-  const s = (poolStats[p.pool] ||= { lps: 0, value: 0, net30: 0, widths: [] });
-  s.lps++; s.value += p.v; s.net30 += p.n30; if (p.w != null) s.widths.push(p.w);
+  const s = (poolStats[p.pool] ||= { lps: 0, value: 0, net30: 0, cs30: 0, widths: [] });
+  s.lps++; s.value += p.v; s.net30 += p.n30; s.cs30 += p.c30 || 0; if (p.w != null) s.widths.push(p.w);
 }
 const poolsOut = pools
   .filter((p) => poolStats[p.address])
@@ -92,7 +93,7 @@ const poolsOut = pools
     return {
       pool: p.address, c: p.chainId, pair: p.pair, curator: p.curator, tvl: Math.round(p.tvl),
       vol7: p.volume7d != null ? Math.round(p.volume7d) : null, mkApr7: p.markoutApr7d,
-      lps: s.lps, lpValue: Math.round(s.value), net30: Math.round(s.net30),
+      lps: s.lps, lpValue: Math.round(s.value), net30: Math.round(s.net30), c30: Math.round(s.cs30),
       medianWidth: ws.length ? ws[Math.floor(ws.length / 2)] : null,
     };
   })
