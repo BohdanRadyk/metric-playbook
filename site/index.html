@@ -107,6 +107,7 @@
   /* table */
   table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
   th,td{padding:11px 12px;text-align:right;white-space:nowrap}
+  .mp{display:inline-block;max-width:290px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
   th{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--mut);border-bottom:1px solid var(--cyan);user-select:none}
   th[data-sort]{cursor:pointer} th[data-sort]:hover{color:var(--cyan)}
   th.l,td.l{text-align:left}
@@ -283,7 +284,7 @@ function rating(apr){
   return ['LOSING','t-bad'];
 }
 function hedgeTxt(w){
-  if (!w.h || w.h.s == null) return w.stableOnly ? ['NOT NEEDED','n'] : ['—','n'];
+  if (!w.h || w.h.s == null) return w.stableOnly ? ['STABLE','n'] : ['—','n'];
   return w.h.s >= 0.8 ? ['YES','y'] : w.h.s >= 0.3 ? ['PARTLY','p'] : ['NO','n'];
 }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('on'), 2600); }
@@ -318,7 +319,7 @@ function renderFarmers(){
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
     h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
       <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${pctTxt(w.apr)}${w.est?'<sup class="est">EST</sup>':''}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
-      <td class="l hide-m">${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
+      <td class="l hide-m mpc"><span class="mp">${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
   });
