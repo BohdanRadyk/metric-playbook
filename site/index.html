@@ -83,6 +83,18 @@
   .kv{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:5px 0;border-bottom:1px dashed rgba(111,134,166,.18)}
   .kv:last-of-type{border-bottom:0}
   .kv > span:first-child{color:var(--mut)}
+  .card.mini{padding:12px 14px 12px}
+  .card.mini .apr{font-size:28px}
+  .card.mini .apr small{font-size:12px}
+  .mrow{display:flex;justify-content:space-between;align-items:flex-end;margin:2px 0 8px}
+  .mprof{font-family:"JetBrains Mono";font-size:15px;text-align:right}
+  .mprof{font-size:17px}
+  .mprof .lbl{display:block;font-style:normal;font-family:Orbitron;font-size:9px;letter-spacing:.16em;color:var(--mut);margin-top:2px}
+  .mfoot{display:flex;align-items:center;gap:10px;font-size:14px;border-top:1px dashed rgba(111,134,166,.25);padding-top:8px}
+  .mfoot .tg{margin-left:auto;color:var(--cyan);font-size:13px}
+  .mfoot .yn:empty{display:none}
+  .card.mini:before,.card.mini:after{width:10px;height:10px}
+  .cardsetup{margin-top:12px;border:1px solid var(--mag);background:var(--panel2);padding:4px 0;box-shadow:0 0 24px rgba(255,43,214,.18)}
   .open-hint{margin-top:10px;font-family:Orbitron;font-size:11px;letter-spacing:.18em;color:var(--cyan)}
 
   .pos{color:var(--grn)} .neg{color:var(--red)} .mut{color:var(--mut)}
@@ -187,9 +199,11 @@
 
   <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earns per year. Click a card to see their full setup.">?</span><span class="ln"></span></div>
   <div class="cards" id="cards"></div>
+  <div id="cardsSetup"></div>
 
   <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it. Best return per year first. Small samples swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
   <div class="cards" id="lowCards"></div>
+  <div id="lowSetup"></div>
 
   <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric and Hyperliquid, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
   <div class="mine">
@@ -268,7 +282,7 @@ function volInfo(p){
 function difficulty(w){ const n = w.p.length; return n <= 2 ? ['EASY','t-easy'] : n <= 5 ? ['MEDIUM','t-med'] : ['HARD','t-hard']; }
 const fmtTok = x => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(2) : x.toPrecision(2);
 let CAP = 1000;
-let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null;
+let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null, openCard = null;
 
 function yearly(net, capSec, value){
   if (capSec && capSec >= MIN_CAPSEC) return net / capSec * YEAR * 100;
@@ -296,8 +310,9 @@ function prep(){
 }
 
 function renderCards(){
-  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,6);
-  $('#cards').innerHTML = best.length ? best.map(cardHtml).join('') : '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>';
+  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  $('#cards').innerHTML = best.length ? best.map((w,i)=>cardHtml(w,i,'top')).join('') : '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>';
+  $('#cardsSetup').innerHTML = cardSetup(best, 'top');
 }
 
 function filtered(){
@@ -378,23 +393,23 @@ function renderPools(){
 
 
 // ---------- low-depo cards ----------
-function cardHtml(w, i){
-  const [ht, hc] = hedgeTxt(w);
-  return `<div class="card ${openRow===w.a?'sel':''}" data-open="${w.a}">
-      <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:12px">${short(w.a)}</span></div>
-      <div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>PER YEAR</small>${q('apr')}</div>
-      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(w.n30)}</div>
-      <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(w.v)}</span></div>
-      <div class="kv"><span>Pool${q('pool')}</span><span>${poolA(w.main, esc(w.main.pair))}</span></div>
-      <div class="kv"><span>Range${q('range')}</span><span class="mono">${rangeTxt(w.main)}</span></div>
-      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
-      <div class="kv"><span>Setup${q('diff')}</span><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
-      <div class="open-hint">▸ OPEN SETUP</div>
+function cardHtml(w, i, where){
+  const [ht, hc] = hedgeTxt(w), d = difficulty(w), on = openCard && openCard.a === w.a && openCard.where === where;
+  return `<div class="card mini ${on?'sel':''}" data-card="${w.a}" data-where="${where}">
+      <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:11px">${short(w.a)}</span></div>
+      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ YR</small></div><div class="mprof">${pnl(w.n30)}<i class="lbl">PROFIT 30D</i></div></div>
+      <div class="mfoot"><span>${poolA(w.main, esc(w.main.pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? '▴' : '▾'}</span></div>
     </div>`;
+}
+function cardSetup(list, where){
+  if (!openCard || openCard.where !== where) return '';
+  const w = list.find(x => x.a === openCard.a); if (!w) return '';
+  return `<div class="cardsetup">${detail(w)}</div>`;
 }
 function renderLow(){
   const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,3);
-  $('#lowCards').innerHTML = low.length ? low.map(cardHtml).join('') : '<div class="empty">NO SMALL FARMERS SCANNED YET — MORE EVERY NIGHT</div>';
+  $('#lowCards').innerHTML = low.length ? low.map((w,i)=>cardHtml(w,i,'low')).join('') : '<div class="empty">NO SMALL FARMERS SCANNED YET — MORE EVERY NIGHT</div>';
+  $('#lowSetup').innerHTML = cardSetup(low, 'low');
 }
 
 // ---------- your farmer card (live scan) ----------
@@ -590,9 +605,14 @@ document.addEventListener('click', e => {
   const m = e.target.closest('#segMin div'); if (m) { document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on',x===m)); minV = +m.dataset.m; render(); return; }
   const s = e.target.closest('th[data-sort]'); if (s) { const k = s.dataset.sort; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; render(); return; }
   const ca = e.target.closest('[data-copyaddr]'); if (ca) { try { navigator.clipboard.writeText(ca.dataset.copyaddr); toast('Address copied'); } catch {} return; }
-  const c = e.target.closest('[data-open]'); if (c) { openFarmer(c.dataset.open, true); return; }
+  const c = e.target.closest('[data-card]'); if (c) { const a = c.dataset.card, wh = c.dataset.where;
+    openCard = openCard && openCard.a === a && openCard.where === wh ? null : {a, where: wh};
+    const y = c.getBoundingClientRect().top; renderCards(); renderLow();
+    const nc = document.querySelector(`[data-card="${a}"][data-where="${wh}"]`); if (nc) window.scrollBy({top: nc.getBoundingClientRect().top - y, behavior: 'instant'}); return; }
   if (e.target.closest('tr.detail')) return;
-  const r = e.target.closest('tr.row[data-a]'); if (r) { if (openRow === r.dataset.a) { openRow = null; render(); } else openFarmer(r.dataset.a, false); }
+  const r = e.target.closest('tr.row[data-a]'); if (r) { const a = r.dataset.a, y = r.getBoundingClientRect().top;
+    if (openRow === a) { openRow = null; render(); } else openFarmer(a, false);
+    const nr = document.querySelector(`tr.row[data-a="${a}"]`); if (nr) window.scrollBy({top: nr.getBoundingClientRect().top - y, behavior: 'instant'}); }
 });
 $('#fStable').addEventListener('change', render);
 $('#fEasy').addEventListener('change', render);
