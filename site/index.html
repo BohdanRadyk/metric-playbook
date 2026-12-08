@@ -159,9 +159,7 @@
   .mine-in{display:flex;gap:10px;flex-wrap:wrap}
   .mine-in input{flex:1;min-width:240px;background:#03060c;border:1px solid var(--cyan);color:#fff;font:600 15px "JetBrains Mono";padding:10px 12px;outline:none}
   .scanning{margin-top:14px;font-family:"JetBrains Mono";color:var(--cyan)}
-  .mycard{margin-top:16px;display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
-  .cardimg img{width:100%;display:block;border-radius:14px;border:1px solid #2c3238;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 40px rgba(132,224,247,.12)}
-  .mine-in #myHandle{flex:0 0 230px;min-width:0}
+  .mycard{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
   .persona{position:relative;padding:22px;border:1px solid var(--mag);background:linear-gradient(135deg,rgba(255,43,214,.14),rgba(0,240,255,.07));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
   .persona .kind{font-family:Orbitron;font-weight:800;font-size:30px;color:#fff;text-shadow:0 0 18px rgba(255,43,214,.8);letter-spacing:.06em}
   .persona .desc{color:var(--txt);margin:6px 0 16px;font-size:16px}
@@ -195,7 +193,7 @@
 
   <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric and Hyperliquid, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
   <div class="mine">
-    <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><input id="myHandle" placeholder="@your_x (optional)" spellcheck="false" maxlength="16"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
+    <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
     <div id="myOut"></div>
   </div>
 
@@ -486,39 +484,23 @@ function profileCard(m){
   const chains = new Set(m.p.map(p => p.c)).size;
   const ww = wWidth(m);
   const cands = [];
-  if (ww != null) { const x = pctBelow(all.map(wWidth).filter(v => v != null), ww, false); cands.push([x, `${x}%`, 'tighter range than other farmers']); }
-  { const x = pctBelow(all.map(w => new Set(w.p.map(p=>p.c)).size + w.p.length / 100), chains + m.p.length / 100); cands.push([x, `${x}%`, 'more diversified than other farmers']); }
-  if (m.h && m.h.s >= 0.8) { const sh = Math.max(1, Math.round(all.filter(w => w.h && w.h.s >= 0.8).length / (all.length || 1) * 100)); cands.push([100 - sh, `TOP ${sh}%`, 'of farmers who hedge their pools']); }
-  if (m.apr != null && m.apr > 0) { const x = pctBelow(all.filter(w => w.apr != null).map(w => w.apr), m.apr); cands.push([x, `${x}%`, 'of LPs out-farmed this month']); }
+  if (ww != null) cands.push([pctBelow(all.map(wWidth).filter(x => x != null), ww, false), x => `TIGHTER RANGE THAN ${x}% OF FARMERS`]);
+  cands.push([pctBelow(all.map(w => new Set(w.p.map(p=>p.c)).size + w.p.length / 100), chains + m.p.length / 100), x => `MORE DIVERSIFIED THAN ${x}% OF FARMERS`]);
+  if (m.h && m.h.s >= 0.8) cands.push([100 - Math.round(all.filter(w => w.h && w.h.s >= 0.8).length / (all.length || 1) * 100), x => `HEDGED LIKE ONLY ${100 - x}% OF FARMERS`]);
+  if (m.apr != null && m.apr > 0) cands.push([pctBelow(all.filter(w => w.apr != null).map(w => w.apr), m.apr), x => `OUT-FARMING ${x}% OF LPs`]);
+  if (m.since) cands.push([0, () => `FARMING METRIC SINCE ${m.since.toUpperCase()}`]);
   cands.sort((a,b) => (b[0] ?? -1) - (a[0] ?? -1));
   const best = cands.find(c => c[0] != null && c[0] >= 50);
-  let big, label;
-  if (best) [, big, label] = best;
-  else if (m.since) { big = m.since.toUpperCase(); label = 'farming Metric since'; }
-  else { big = 'NEW'; label = 'farmer, just getting started'; }
+  const headline = best ? best[1](best[0]) : (m.since ? `FARMING METRIC SINCE ${m.since.toUpperCase()}` : 'FRESH FARMER · JUST GETTING STARTED');
   const badges = [];
   if (m.h && m.h.s >= 0.8) badges.push('HEDGED');
   if (chains >= 2) badges.push('MULTICHAIN');
-  if (m.p.some(p => p.pair.split('/').some(t => isStockSym(t, p.c)))) badges.push('STOCKS');
-  if (ww != null && ww <= 0.06) badges.push('TIGHT RANGE');
+  if (m.p.some(p => p.pair.split('/').some(t => isStockSym(t, p.c)))) badges.push('STOCK FARMER');
+  if (ww != null && ww <= 0.06) badges.push('SNIPER RANGE');
   if (m.n30 > 0) badges.push('IN PROFIT');
   if (m.p.length >= 3) badges.push(m.p.length + ' POOLS');
   if (!badges.length) badges.push('METRIC FARMER');
-  const headline = /farming Metric since/.test(label) ? `${label} ${big.toLowerCase()}` : /^TOP/.test(big) ? `${big.toLowerCase()} ${label}` : `${big} ${label}`;
-  const sc = x => Math.round(45 + Math.max(0, Math.min(100, x ?? 0)) * .54);
-  const days = m.first && isFinite(m.first) ? (Date.now()/1000 - m.first) / 86400 : null;
-  const st = [
-    ['RNG', ww != null ? sc(pctBelow(all.map(wWidth).filter(v => v != null), ww, false)) : 50],
-    ['DIV', sc(pctBelow(all.map(w => new Set(w.p.map(p=>p.c)).size + w.p.length / 100), chains + m.p.length / 100))],
-    ['HDG', m.h ? Math.max(45, Math.round(Math.min(1, m.h.s) * 99)) : 45],
-    ['SIZ', sc(pctBelow(all.map(w => w.v), m.v))],
-    ['PRO', m.apr != null ? sc(pctBelow(all.filter(w => w.apr != null).map(w => w.apr), m.apr)) : 50],
-    ['EXP', days != null ? Math.min(99, Math.round(50 + days * 2)) : 50],
-  ];
-  const ovr = Math.round(st.map(x => x[1]).sort((a,b) => b-a).slice(0,3).reduce((a,b) => a+b, 0) / 3);
-  const tier = ovr >= 90 ? 'LEGEND' : ovr >= 82 ? 'ELITE' : ovr >= 72 ? 'PRO' : 'ROOKIE';
-  const code = {'THE SNIPER':'SNP','THE WHALE':'WHL','THE HEDGER':'HGR','THE SPREADER':'SPR','THE STOCK FARMER':'STK','THE WIDE NET':'NET','THE DEGEN':'DGN','THE STABLE MONK':'MNK','THE OBSERVER':'OBS'}[cls];
-  return {cls, desc: CLASSES[cls], rarity, big, label, headline, badges: badges.slice(0,4), st, ovr, tier, code};
+  return {cls, desc: CLASSES[cls], rarity, headline, badges: badges.slice(0,4)};
 }
 
 let MY = null;
@@ -532,47 +514,26 @@ async function runMine(){
     m.apr = yearly(m.n30, m.c30, m.v);
     const pool = W.filter(w => w.apr != null).map(w => w.apr);
     if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
-    m.handle = ($('#myHandle').value || '').trim().replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15);
-    try { localStorage.setItem('mp_handle', m.handle); } catch {}
     m.card = profileCard(m); MY = m; renderMine();
   } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
   $('#myGo').disabled = false;
 }
-async function renderMine(){
-  const m = MY;
-  const ch = new Set(m.p.map(p=>p.c)).size;
+function renderMine(){
+  const m = MY, c = m.card;
   $('#myOut').innerHTML = `<div class="mycard">
-    <div class="cardimg"><div class="scanning">▸ drawing your card…</div></div>
+    <div class="persona"><div class="mono mut" style="font-size:12px">${short(m.a)}</div><div class="kind">${c.cls}</div>
+      ${c.rarity ? `<div class="rare">RARITY · ONLY ${c.rarity}% OF FARMERS</div>` : ''}
+      <div class="desc">${c.desc}</div>
+      <div class="beat">${c.headline}</div>
+      <div class="badges">${c.badges.map(b => `<span>${b}</span>`).join('')}</div></div>
     <div class="mystats">
       <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(m.v)}</span></div>
-      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${ch} chain${ch>1?'s':''}</span></div>
+      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${new Set(m.p.map(p=>p.c)).size} chain${new Set(m.p.map(p=>p.c)).size>1?'s':''}</span></div>
       <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
       <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
       <div class="kv"><span>Hedge on Hyperliquid${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NOT ON HL'}</span></div>
       <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button></div>
-      <div class="mut" style="font-size:13px;margin-top:10px;line-height:1.6">RNG range tightness · DIV pools &amp; chains · HDG hedge · SIZ size · PRO profit · EXP days farming. Scores compare you with all scanned farmers.</div>
     </div></div>`;
-  const cv = await cardCanvas(); m.cv = cv;
-  const img = new Image(); img.src = cv.toDataURL('image/png'); img.alt = m.card.cls;
-  $('.cardimg').innerHTML = ''; $('.cardimg').appendChild(img);
-}
-function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
-function emblem(g, cls, cx, cy, r){
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  const L = (pts) => { g.beginPath(); pts.forEach(([x,y],i) => i ? g.lineTo(cx+x*r, cy+y*r) : g.moveTo(cx+x*r, cy+y*r)); g.stroke(); };
-  const C = (x,y,rad,a0=0,a1=Math.PI*2) => { g.beginPath(); g.arc(cx+x*r, cy+y*r, rad*r, a0, a1); g.stroke(); };
-  const D = (x,y,rad) => { g.beginPath(); g.arc(cx+x*r, cy+y*r, rad*r, 0, Math.PI*2); g.fill(); };
-  switch (cls) {
-    case 'THE SNIPER': C(0,0,.95); C(0,0,.62); C(0,0,.28); L([[-1.18,0],[-.38,0]]); L([[.38,0],[1.18,0]]); L([[0,-1.18],[0,-.38]]); L([[0,.38],[0,1.18]]); D(0,0,.07); break;
-    case 'THE WHALE': for (let k=0;k<3;k++){ g.beginPath(); for (let i=0;i<=60;i++){ const x=-1.1+i*2.2/60, y=.15+k*.32+Math.sin(i/60*Math.PI*3+k)*.12; i?g.lineTo(cx+x*r,cy+y*r):g.moveTo(cx+x*r,cy+y*r);} g.stroke(); } C(.35,-.5,.32); break;
-    case 'THE HEDGER': L([[0,-1.05],[.85,-.7],[.78,.25],[0,1.05],[-.78,.25],[-.85,-.7],[0,-1.05]]); L([[-.42,-.12],[.42,-.12]]); L([[-.42,.2],[.42,.2]]); break;
-    case 'THE SPREADER': { const n=[[0,0],[-.8,-.6],[.75,-.7],[.9,.45],[-.2,.95],[-.95,.35],[.15,-1.05]]; n.slice(1).forEach(p=>L([[0,0],p])); L([n[1],n[6],n[2],n[3],n[4],n[5],n[1]]); n.forEach(([x,y])=>D(x,y,.1)); break; }
-    case 'THE STOCK FARMER': [[-.9,.1,.5],[-.45,-.1,.55],[0,-.3,.6],[.45,-.55,.6],[.9,-.75,.55]].forEach(([x,y,h])=>{ L([[x,y-h*.75],[x,y+h*.75]]); g.strokeRect(cx+(x-.14)*r, cy+(y-h*.4)*r, .28*r, h*.8*r); }); L([[-1.1,.85],[1.1,-.95]]); break;
-    case 'THE WIDE NET': for (let i=-8;i<=8;i++){ const x=i*.13, h=Math.exp(-(i*i)/40)*1.6; g.fillRect(cx+(x-.045)*r, cy+(.8-h)*r, .09*r, h*r); } L([[0,-1],[0,.95]]); break;
-    case 'THE DEGEN': L([[.15,-1.1],[-.55,.1],[-.02,.1],[-.2,1.1],[.6,-.25],[.05,-.25],[.15,-1.1]]); break;
-    case 'THE STABLE MONK': C(0,0,.9,-.35,Math.PI*2-.75); L([[-.55,0],[.55,0]]); break;
-    default: L([[-1.05,0],[-.5,-.5],[.5,-.5],[1.05,0],[.5,.5],[-.5,.5],[-1.05,0]]); C(0,0,.32); D(0,0,.12);
-  }
 }
 const TIERS = {
   LEGEND: {foil: ['#ffe08a','#ff9a6b','#ff4fd8','#84e0f7','#ffe08a'], ink: '#ffe9a8', tint: 'rgba(255,170,90,.16)'},
@@ -582,52 +543,23 @@ const TIERS = {
 };
 function cardPath(g, x, y, w, h, k){ g.beginPath(); g.moveTo(x+k,y); g.lineTo(x+w*.38,y); g.lineTo(x+w*.44,y+k*.7); g.lineTo(x+w*.56,y+k*.7); g.lineTo(x+w*.62,y); g.lineTo(x+w-k,y); g.lineTo(x+w,y+k); g.lineTo(x+w,y+h-k*1.6); g.lineTo(x+w*.5,y+h); g.lineTo(x,y+h-k*1.6); g.lineTo(x,y+k); g.closePath(); }
 async function cardCanvas(){
-  const m = MY, c = m.card, W2 = 1200, H2 = 630, T = TIERS[c.tier];
-  try { await Promise.all(['800 80px Inter','700 26px Inter','600 18px Inter'].map(f => document.fonts.load(f))); } catch {}
+  const m = MY, c = m.card, W2 = 1200, H2 = 630;
+  try { await document.fonts.load('800 60px Orbitron'); await document.fonts.load('600 30px Rajdhani'); } catch {}
   const cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
-  // scene
-  g.fillStyle = '#0d1012'; g.fillRect(0,0,W2,H2);
-  let gl = g.createRadialGradient(600,300,40,600,300,520); gl.addColorStop(0,'rgba(132,224,247,.20)'); gl.addColorStop(1,'rgba(132,224,247,0)'); g.fillStyle = gl; g.fillRect(0,0,W2,H2);
-  g.fillStyle = 'rgba(132,224,247,.07)'; for (let x = 13; x < W2; x += 26) for (let y = 13; y < H2; y += 26) g.fillRect(x, y, 2, 2);
-  for (let i = 0; i < 75; i++) { const x = i * 16, d = (i - 37.5) / 9, h = 18 + Math.exp(-d*d/2) * 210 + Math.abs(Math.sin(i * 2.3)) * 14; const inR = Math.abs(i - 37.5) < 11;
-    const gr = g.createLinearGradient(0, H2 - h, 0, H2); gr.addColorStop(0, `rgba(132,224,247,${inR ? .22 : .08})`); gr.addColorStop(1, 'rgba(132,224,247,.01)'); g.fillStyle = gr; g.fillRect(x, H2 - h, 12, h);
-    g.fillStyle = `rgba(174,240,253,${inR ? .45 : .14})`; g.fillRect(x, H2 - h, 12, 2); }
-  g.strokeStyle = 'rgba(174,240,253,.35)'; g.setLineDash([5,7]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(600, 0); g.lineTo(600, H2); g.stroke(); g.setLineDash([]);
-  // card
-  const cw = 370, ch = 560, cx = (W2 - cw) / 2, cy = 32, k = 26;
-  g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 50; g.shadowOffsetY = 20; cardPath(g, cx, cy, cw, ch, k); g.fillStyle = '#000'; g.fill(); g.restore();
-  const foil = g.createLinearGradient(cx, cy, cx + cw, cy + ch); T.foil.forEach((col, i) => foil.addColorStop(i / (T.foil.length - 1), col));
-  cardPath(g, cx, cy, cw, ch, k); g.fillStyle = foil; g.fill();
-  const ix = cx + 9, iy = cy + 9, iw = cw - 18, ih = ch - 18;
-  cardPath(g, ix, iy, iw, ih, k - 4); const body = g.createLinearGradient(0, iy, 0, iy + ih); body.addColorStop(0, '#1c2329'); body.addColorStop(1, '#0e1215'); g.fillStyle = body; g.fill();
-  g.save(); cardPath(g, ix, iy, iw, ih, k - 4); g.clip();
-  g.fillStyle = T.tint; g.fillRect(ix, iy, iw, ih);
-  g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 1; for (let d = -ih; d < iw; d += 9) { g.beginPath(); g.moveTo(ix + d, iy); g.lineTo(ix + d + ih, iy + ih); g.stroke(); }
-  const shine = g.createLinearGradient(ix, iy, ix + iw, iy + ih); shine.addColorStop(.25,'rgba(255,255,255,0)'); shine.addColorStop(.38,'rgba(255,255,255,.10)'); shine.addColorStop(.46,'rgba(255,255,255,0)'); g.fillStyle = shine; g.fillRect(ix, iy, iw, ih);
-  // emblem with glitch
-  const ex = cx + cw / 2 + 52, ey = cy + 150, er = 82;
-  g.lineWidth = 9;
-  [['rgba(255,59,90,.8)', -6, 1], ['rgba(132,224,247,.85)', 6, -1]].forEach(([col, dx, dy]) => { g.strokeStyle = col; g.fillStyle = col; emblem(g, c.cls, ex + dx, ey + dy, er); });
-  g.strokeStyle = '#f2fdff'; g.fillStyle = '#f2fdff'; g.shadowColor = '#84e0f7'; g.shadowBlur = 18; emblem(g, c.cls, ex, ey, er); g.shadowBlur = 0;
-  for (let q = 0; q < 5; q++) { const y = ey - er - 10 + Math.random() * (er * 2 + 20), h = 3 + Math.random() * 9, dx = (Math.random() - .5) * 26; g.drawImage(cv, ex - er - 30, y, er * 2 + 60, h, ex - er - 30 + dx, y, er * 2 + 60, h); }
-  g.restore();
-  // OVR + code
-  g.fillStyle = T.ink; g.font = '800 74px Inter'; g.fillText(String(c.ovr), cx + 34, cy + 112);
-  g.font = '700 24px Inter'; g.fillText(c.code, cx + 38, cy + 146);
-  g.fillStyle = T.ink; g.globalAlpha = .5; g.fillRect(cx + 38, cy + 162, 46, 2); g.globalAlpha = 1;
-  g.font = '700 15px Inter'; g.fillStyle = T.ink; g.fillText(c.tier, cx + 38, cy + 190);
-  // name
-  const name = m.handle ? '@' + m.handle : short(m.a);
-  let fs = 34; g.font = `800 ${fs}px Inter`; while (g.measureText(name).width > iw - 40 && fs > 20) { fs -= 2; g.font = `800 ${fs}px Inter`; }
-  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.fillText(name, cx + cw / 2, cy + 296);
-  g.font = '700 15px Inter'; g.fillStyle = T.ink; const cl = c.cls.split('').join(String.fromCharCode(8202)); g.fillText(cl, cx + cw / 2, cy + 324);
-  const lg = g.createLinearGradient(cx + 40, 0, cx + cw - 40, 0); lg.addColorStop(0,'rgba(255,255,255,0)'); lg.addColorStop(.5, T.ink); lg.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(cx + 40, cy + 342, cw - 80, 1.5);
-  // stats 2 x 3
-  c.st.forEach(([lab, val], i) => { const col = i < 3 ? 0 : 1, row = i % 3; const sx = cx + (col ? cw / 2 + 38 : 70), sy = cy + 392 + row * 44;
-    g.textAlign = 'left'; g.font = '800 30px Inter'; g.fillStyle = '#ffffff'; g.fillText(String(val), sx, sy);
-    g.font = '600 19px Inter'; g.fillStyle = 'rgba(255,255,255,.6)'; g.fillText(lab, sx + 52, sy - 1); });
-  g.fillStyle = lg; g.fillRect(cx + cw / 2 - .75, cy + 362, 1.5, 120);
-  g.textAlign = 'left';
+  const bg = g.createLinearGradient(0,0,W2,H2); bg.addColorStop(0,'#05060c'); bg.addColorStop(1,'#16071a'); g.fillStyle = bg; g.fillRect(0,0,W2,H2);
+  const glow = g.createRadialGradient(950,120,10,950,120,520); glow.addColorStop(0,'rgba(255,43,214,.28)'); glow.addColorStop(1,'rgba(255,43,214,0)'); g.fillStyle = glow; g.fillRect(0,0,W2,H2);
+  g.strokeStyle = 'rgba(0,240,255,.07)'; g.lineWidth = 1; for (let x=0;x<W2;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H2);g.stroke();} for (let y=0;y<H2;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W2,y);g.stroke();}
+  g.strokeStyle = '#ff2bd6'; g.lineWidth = 3; g.shadowColor = '#ff2bd6'; g.shadowBlur = 18; g.strokeRect(30,30,W2-60,H2-60); g.shadowBlur = 0;
+  g.font = '800 26px Orbitron'; g.fillStyle = '#fff'; g.fillText('FARMER', 70, 92); g.fillStyle = '#ff2bd6'; g.fillText('//', 212, 92); g.fillStyle = '#fff'; g.fillText('CARD', 250, 92);
+  g.fillStyle = '#6f86a6'; g.font = '600 24px "JetBrains Mono", monospace'; g.fillText(short(m.a), W2-70-g.measureText(short(m.a)).width, 92);
+  g.fillStyle = '#fff'; g.shadowColor = '#ff2bd6'; g.shadowBlur = 28; g.font = '800 80px Orbitron'; g.fillText(c.cls, 70, 215); g.shadowBlur = 0;
+  if (c.rarity) { g.fillStyle = '#00f0ff'; g.font = '800 24px Orbitron'; g.fillText(`RARITY · ONLY ${c.rarity}% OF FARMERS`, 72, 258); }
+  g.fillStyle = '#d8f6ff'; g.font = '600 30px Rajdhani, sans-serif'; g.fillText(c.desc, 72, 305);
+  g.fillStyle = '#f5ff3b'; g.shadowColor = '#f5ff3b'; g.shadowBlur = 14; g.font = '800 40px Orbitron';
+  let hl = c.headline; while (g.measureText(hl).width > W2 - 150 && hl.length > 10) { g.font = `800 ${parseInt(g.font.split(' ')[1]) - 2}px Orbitron`; }
+  g.fillText(hl, 72, 395); g.shadowBlur = 0;
+  let x = 72; g.font = '800 20px Orbitron';
+  c.badges.forEach(b => { const w = g.measureText(b).width + 36; g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.shadowColor = '#00f0ff'; g.shadowBlur = 10; g.strokeRect(x, 440, w, 48); g.shadowBlur = 0; g.fillStyle = '#00f0ff'; g.fillText(b, x + 18, 472); x += w + 16; });
   return cv;
 }
 
@@ -679,10 +611,9 @@ $('#fEasy').addEventListener('change', render);
 $('#myGo').addEventListener('click', runMine);
 $('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine(); });
 try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
-try { const sh = localStorage.getItem('mp_handle'); if (sh) $('#myHandle').value = '@' + sh; } catch {}
 document.addEventListener('click', async e => {
-  if (e.target.id === 'myDl') { const cv = MY.cv || await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
-  if (e.target.id === 'myShare') { const m = MY; const best = [...m.card.st].sort((a,b) => b[1]-a[1])[0]; const txt = `My @metricxyz farmer card: ${m.card.ovr} OVR 👾\n${m.card.cls} · ${best[0]} ${best[1]}\n\nWhat's yours?`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
+  if (e.target.id === 'myDl') { const cv = await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
+  if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.card.cls} on @metricxyz 👾\n${m.card.headline.toLowerCase()}\n\nWhat kind of farmer are you?`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
 });
 $('#fSearch').addEventListener('input', render);
 document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
