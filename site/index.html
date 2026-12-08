@@ -153,6 +153,9 @@
   .persona .desc{color:var(--txt);margin:6px 0 16px;font-size:16px}
   .persona .beat{font-family:Orbitron;font-size:15px;color:var(--yel);letter-spacing:.08em}
   .mystats .kv{font-size:16px}
+  .persona .rare{font-family:Orbitron;font-size:12px;letter-spacing:.14em;color:var(--cyan);margin-top:4px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badges span{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--cyan);padding:5px 9px;box-shadow:0 0 10px rgba(0,240,255,.25)}
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   @media (max-width:900px){.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
@@ -407,7 +410,7 @@ async function scanMine(addr){
       const v = a0 * e.p0 + a1 * e.p1;
       if (v < 1) continue;
       let net = 0, cs = 0;
-      for (const x of pf?.positions || []) { net += x.summary?.netFiat || 0; cs += x.markoutByHorizon?.['5m']?.capitalSecondsFiat || 0; }
+      for (const x of pf?.positions || []) { net += x.summary?.netFiat || 0; cs += x.markoutByHorizon?.['5m']?.capitalSecondsFiat || 0; for (const ev of x.liquidityEvents || []) if (ev.kind === 'add' && ev.timestamp) out.first = Math.min(out.first || Infinity, ev.timestamp); if (x.openedAt) out.first = Math.min(out.first || Infinity, typeof x.openedAt === 'number' ? x.openedAt : Date.parse(x.openedAt)/1000); }
       const pair = t0 && t1 ? `${t0.symbol}/${t1.symbol}` : (DATA.pools.find(p => p.pool === e.pool)?.pair || '?');
       const widths = e.ranges.map(([lo, up]) => up - lo);
       out.p.push({pool: e.pool, c, pair, v, a0, a1, n30: net, c30: cs, r: e.ranges.slice(0,1), w: widths.length ? widths.reduce((a,b)=>a+b,0)/widths.length : null});
@@ -430,18 +433,58 @@ async function scanMine(addr){
 }
 function setScan(t){ $('#myOut').innerHTML = `<div class="scanning">▸ ${esc(t)}</div>`; }
 
-function persona(m){
+function wWidth(m){ const ps = m.p.filter(p => p.w != null); const tv = ps.reduce((a,p)=>a+p.v,0); return tv ? ps.reduce((a,p)=>a+p.w*p.v,0) / tv : null; }
+function isStockSym(sym, c){ const t = sym.toUpperCase(); if (STABLE.has(t) || ['WETH','WBNB','BTCB','WBTC','CBBTC','BNCB','CAKE','USDG'].includes(t)) return false; return c == 4663 || (c == 56 && t.endsWith('B')); }
+const CLASSES = {
+  'THE OBSERVER': 'No open positions on Metric right now. Pick a setup above and jump in.',
+  'THE STABLE MONK': 'Only stablecoin pools. Calm, low risk, zero drama.',
+  'THE WHALE': 'Big money in the pools. Every swap feels you.',
+  'THE HEDGER': 'Shorts cover the price, so the pool just prints spread.',
+  'THE SPREADER': 'Liquidity everywhere at once. A pool for every mood.',
+  'THE SNIPER': 'Ultra-tight range right at the price. Maximum spread per trade.',
+  'THE STOCK FARMER': 'Farming tokenized stocks while TradFi sleeps.',
+  'THE WIDE NET': 'Wide range, chill setup, catches every move.',
+  'THE DEGEN': 'Volatile pools, no hedge. Price risk on, vibes on.',
+};
+function classOf(m){
+  if (!m.p.length) return 'THE OBSERVER';
   const vol = m.p.filter(p => !isStablePair(p.pair));
-  const tot = m.v || 1;
-  const avgW = m.p.filter(p=>p.w!=null).reduce((a,p)=>a+p.w*p.v,0) / (m.p.filter(p=>p.w!=null).reduce((a,p)=>a+p.v,0) || 1);
-  if (!m.p.length) return ['THE OBSERVER', 'No open positions on Metric right now. Pick a setup above and jump in.'];
-  if (!vol.length) return ['THE STABLE MONK', 'Only stablecoin pools. Calm, low risk, low drama.'];
-  if (m.v >= 100000) return ['THE WHALE', 'Big money in the pools. Every swap feels you.'];
-  if (m.h && m.h.s >= 0.8) return ['THE HEDGER', 'Shorts cover the price, so the pool just prints spread.'];
-  if (m.p.length >= 6) return ['THE SPREADER', 'Liquidity everywhere at once. A pool for every mood.'];
-  if (avgW <= 0.06) return ['THE SNIPER', 'Ultra-tight range right at the price. Maximum spread per trade.'];
-  if (avgW >= 0.4) return ['THE WIDE NET', 'Wide range, chill setup, catches every move.'];
-  return ['THE DEGEN', 'Unhedged volatile pools. Price risk on, vibes on.'];
+  if (!vol.length) return 'THE STABLE MONK';
+  if (m.v >= 100000) return 'THE WHALE';
+  if (m.h && m.h.s >= 0.8) return 'THE HEDGER';
+  if (m.p.length >= 6) return 'THE SPREADER';
+  const ww = wWidth(m);
+  if (ww != null && ww <= 0.06) return 'THE SNIPER';
+  const stockV = m.p.filter(p => p.pair.split('/').some(t => isStockSym(t, p.c))).reduce((a,p)=>a+p.v,0);
+  if (stockV / (m.v || 1) >= 0.5) return 'THE STOCK FARMER';
+  if (ww != null && ww >= 0.4) return 'THE WIDE NET';
+  return 'THE DEGEN';
+}
+const pctBelow = (arr, x, higherBetter = true) => arr.length ? Math.round(arr.filter(v => higherBetter ? v < x : v > x).length / arr.length * 100) : null;
+function profileCard(m){
+  const all = W.filter(w => w.p.length);
+  const cls = classOf(m);
+  const rarity = all.length ? Math.max(1, Math.round(all.filter(w => classOf(w) === cls).length / all.length * 100)) : null;
+  const chains = new Set(m.p.map(p => p.c)).size;
+  const ww = wWidth(m);
+  const cands = [];
+  if (ww != null) cands.push([pctBelow(all.map(wWidth).filter(x => x != null), ww, false), x => `TIGHTER RANGE THAN ${x}% OF FARMERS`]);
+  cands.push([pctBelow(all.map(w => new Set(w.p.map(p=>p.c)).size + w.p.length / 100), chains + m.p.length / 100), x => `MORE DIVERSIFIED THAN ${x}% OF FARMERS`]);
+  if (m.h && m.h.s >= 0.8) cands.push([100 - Math.round(all.filter(w => w.h && w.h.s >= 0.8).length / (all.length || 1) * 100), x => `HEDGED LIKE ONLY ${100 - x}% OF FARMERS`]);
+  if (m.apr != null && m.apr > 0) cands.push([pctBelow(all.filter(w => w.apr != null).map(w => w.apr), m.apr), x => `OUT-FARMING ${x}% OF LPs`]);
+  if (m.since) cands.push([0, () => `FARMING METRIC SINCE ${m.since.toUpperCase()}`]);
+  cands.sort((a,b) => (b[0] ?? -1) - (a[0] ?? -1));
+  const best = cands.find(c => c[0] != null && c[0] >= 50);
+  const headline = best ? best[1](best[0]) : (m.since ? `FARMING METRIC SINCE ${m.since.toUpperCase()}` : 'FRESH FARMER · JUST GETTING STARTED');
+  const badges = [];
+  if (m.h && m.h.s >= 0.8) badges.push('HEDGED');
+  if (chains >= 2) badges.push('MULTICHAIN');
+  if (m.p.some(p => p.pair.split('/').some(t => isStockSym(t, p.c)))) badges.push('STOCK FARMER');
+  if (ww != null && ww <= 0.06) badges.push('SNIPER RANGE');
+  if (m.n30 > 0) badges.push('IN PROFIT');
+  if (m.p.length >= 3) badges.push(m.p.length + ' POOLS');
+  if (!badges.length) badges.push('METRIC FARMER');
+  return {cls, desc: CLASSES[cls], rarity, headline, badges: badges.slice(0,4)};
 }
 
 let MY = null;
@@ -454,41 +497,47 @@ async function runMine(){
     const m = await scanMine(addr);
     m.apr = yearly(m.n30, m.c30, m.v);
     const pool = W.filter(w => w.apr != null).map(w => w.apr);
-    m.beat = m.apr == null || !pool.length ? null : Math.round(pool.filter(x => x < m.apr).length / pool.length * 100);
-    m.kind = persona(m); MY = m; renderMine();
+    if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    m.card = profileCard(m); MY = m; renderMine();
   } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
   $('#myGo').disabled = false;
 }
 function renderMine(){
-  const m = MY; const [kind, desc] = m.kind; const [ht, hc] = hedgeTxt({h: m.h ? {s: m.h.s} : null, stableOnly: m.p.length && m.p.every(p=>isStablePair(p.pair))});
+  const m = MY, c = m.card;
   $('#myOut').innerHTML = `<div class="mycard">
-    <div class="persona"><div class="mono mut" style="font-size:12px">${short(m.a)}</div><div class="kind">${kind}</div><div class="desc">${desc}</div>
-      <div class="beat">${m.beat == null ? 'NOT ENOUGH HISTORY YET' : `BETTER THAN ${m.beat}% OF FARMERS`}</div></div>
+    <div class="persona"><div class="mono mut" style="font-size:12px">${short(m.a)}</div><div class="kind">${c.cls}</div>
+      ${c.rarity ? `<div class="rare">RARITY · ONLY ${c.rarity}% OF FARMERS</div>` : ''}
+      <div class="desc">${c.desc}</div>
+      <div class="beat">${c.headline}</div>
+      <div class="badges">${c.badges.map(b => `<span>${b}</span>`).join('')}</div></div>
     <div class="mystats">
-      <div class="kv"><span>Return / year${q('apr')}</span><span class="mono ${m.apr>0?'pos':m.apr<0?'neg':''}" style="font-weight:700">${pctTxt(m.apr)}</span></div>
-      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
       <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(m.v)}</span></div>
-      <div class="kv"><span>Pools</span><span class="mono">${m.p.length}</span></div>
+      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${new Set(m.p.map(p=>p.c)).size} chain${new Set(m.p.map(p=>p.c)).size>1?'s':''}</span></div>
       <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
-      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
+      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
+      <div class="kv"><span>Hedge on Hyperliquid${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NOT ON HL'}</span></div>
       <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button></div>
     </div></div>`;
 }
 async function cardCanvas(){
-  const m = MY, [kind, desc] = m.kind, W2 = 1200, H2 = 630;
+  const m = MY, c = m.card, W2 = 1200, H2 = 630;
   try { await document.fonts.load('800 60px Orbitron'); await document.fonts.load('600 30px Rajdhani'); } catch {}
   const cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
-  const bg = g.createLinearGradient(0,0,W2,H2); bg.addColorStop(0,'#05060c'); bg.addColorStop(1,'#140818'); g.fillStyle = bg; g.fillRect(0,0,W2,H2);
+  const bg = g.createLinearGradient(0,0,W2,H2); bg.addColorStop(0,'#05060c'); bg.addColorStop(1,'#16071a'); g.fillStyle = bg; g.fillRect(0,0,W2,H2);
+  const glow = g.createRadialGradient(950,120,10,950,120,520); glow.addColorStop(0,'rgba(255,43,214,.28)'); glow.addColorStop(1,'rgba(255,43,214,0)'); g.fillStyle = glow; g.fillRect(0,0,W2,H2);
   g.strokeStyle = 'rgba(0,240,255,.07)'; g.lineWidth = 1; for (let x=0;x<W2;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H2);g.stroke();} for (let y=0;y<H2;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W2,y);g.stroke();}
   g.strokeStyle = '#ff2bd6'; g.lineWidth = 3; g.shadowColor = '#ff2bd6'; g.shadowBlur = 18; g.strokeRect(30,30,W2-60,H2-60); g.shadowBlur = 0;
-  g.fillStyle = '#fff'; g.font = '800 28px Orbitron'; g.fillText('METRIC', 70, 95); g.fillStyle = '#ff2bd6'; g.fillText('//', 205, 95); g.fillStyle = '#fff'; g.fillText('PLAYBOOK', 245, 95);
-  g.fillStyle = '#6f86a6'; g.font = '600 24px "JetBrains Mono", monospace'; g.fillText(short(m.a), W2-70-g.measureText(short(m.a)).width, 95);
-  g.fillStyle = '#fff'; g.shadowColor = '#ff2bd6'; g.shadowBlur = 26; g.font = '800 72px Orbitron'; g.fillText(kind, 70, 220); g.shadowBlur = 0;
-  g.fillStyle = '#d8f6ff'; g.font = '600 30px Rajdhani, sans-serif'; g.fillText(desc, 70, 268);
-  const stats = [['RETURN / YEAR', pctTxt(m.apr), m.apr>=0?'#39ff9a':'#ff3b6b'], ['PROFIT 30D', money(m.n30,true), m.n30>=0?'#39ff9a':'#ff3b6b'], ['IN POOLS', money(m.v), '#00f0ff']];
-  stats.forEach(([k,v,c],i) => { const x = 70 + i*360; g.fillStyle = '#6f86a6'; g.font = '600 22px Orbitron'; g.fillText(k, x, 360); g.fillStyle = c; g.shadowColor = c; g.shadowBlur = 14; g.font = '800 58px Orbitron'; g.fillText(v, x, 430); g.shadowBlur = 0; });
-  g.fillStyle = '#f5ff3b'; g.font = '800 30px Orbitron'; g.fillText(m.beat == null ? 'NEW FARMER' : `BETTER THAN ${m.beat}% OF FARMERS`, 70, 515);
-  g.fillStyle = '#6f86a6'; g.font = '600 22px Rajdhani, sans-serif'; const foot = 'bohdanradyk.github.io/metric-playbook  ·  by @0xSpivach'; g.fillText(foot, 70, 565);
+  g.font = '800 26px Orbitron'; g.fillStyle = '#fff'; g.fillText('METRIC', 70, 92); g.fillStyle = '#ff2bd6'; g.fillText('//', 198, 92); g.fillStyle = '#fff'; g.fillText('PLAYBOOK', 236, 92);
+  g.fillStyle = '#6f86a6'; g.font = '600 24px "JetBrains Mono", monospace'; g.fillText(short(m.a), W2-70-g.measureText(short(m.a)).width, 92);
+  g.fillStyle = '#fff'; g.shadowColor = '#ff2bd6'; g.shadowBlur = 28; g.font = '800 80px Orbitron'; g.fillText(c.cls, 70, 215); g.shadowBlur = 0;
+  if (c.rarity) { g.fillStyle = '#00f0ff'; g.font = '800 24px Orbitron'; g.fillText(`RARITY · ONLY ${c.rarity}% OF FARMERS`, 72, 258); }
+  g.fillStyle = '#d8f6ff'; g.font = '600 30px Rajdhani, sans-serif'; g.fillText(c.desc, 72, 305);
+  g.fillStyle = '#f5ff3b'; g.shadowColor = '#f5ff3b'; g.shadowBlur = 14; g.font = '800 40px Orbitron';
+  let hl = c.headline; while (g.measureText(hl).width > W2 - 150 && hl.length > 10) { g.font = `800 ${parseInt(g.font.split(' ')[1]) - 2}px Orbitron`; }
+  g.fillText(hl, 72, 395); g.shadowBlur = 0;
+  let x = 72; g.font = '800 20px Orbitron';
+  c.badges.forEach(b => { const w = g.measureText(b).width + 36; g.strokeStyle = '#00f0ff'; g.lineWidth = 2; g.shadowColor = '#00f0ff'; g.shadowBlur = 10; g.strokeRect(x, 440, w, 48); g.shadowBlur = 0; g.fillStyle = '#00f0ff'; g.fillText(b, x + 18, 472); x += w + 16; });
+  g.fillStyle = '#6f86a6'; g.font = '600 22px Rajdhani, sans-serif'; g.fillText('get your card → bohdanradyk.github.io/metric-playbook  ·  built by @0xSpivach', 72, 560);
   return cv;
 }
 
@@ -537,7 +586,7 @@ $('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine()
 try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
 document.addEventListener('click', async e => {
   if (e.target.id === 'myDl') { const cv = await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
-  if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.kind[0]} on @metricxyz${m.beat!=null?`, better than ${m.beat}% of farmers`:''} 👾\n\nCheck your farmer card:`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent('https://bohdanradyk.github.io/metric-playbook/'), '_blank'); }
+  if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.card.cls} on @metricxyz 👾\n${m.card.headline.toLowerCase()}\n\nWhat kind of farmer are you?`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent('https://bohdanradyk.github.io/metric-playbook/'), '_blank'); }
 });
 $('#fSearch').addEventListener('input', render);
 document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
