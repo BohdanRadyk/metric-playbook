@@ -134,6 +134,8 @@ const pctTxt = v => v == null ? '–' : (v >= 1000 ? '999%+' : Math.round(v) + '
 const short = a => a.slice(0,6)+'…'+a.slice(-4);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chainName = c => (DATA.chains[c] || c).replace(' Chain','');
+const poolUrl = (c, a) => `https://app.metric.xyz/pool/${c}/${a}`;
+const poolA = (p, label) => p && p.pool ? `<a href="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${label}</a>` : label;
 const isStablePair = pair => pair.split('/').every(s => STABLE.has(s.toUpperCase()));
 
 let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null;
@@ -175,7 +177,7 @@ function renderCards(){
       <div class="big pos">${pctTxt(w.apr)}<small>per year</small></div>
       <div class="kv"><span>Profit, 30 days</span>${pnl(w.n30)}</div>
       <div class="kv"><span>In pools</span><span>${money(w.v)}</span></div>
-      <div class="kv"><span>Main pool</span><span>${esc(w.main.pair)} · ${rangeTxt(w.main)}</span></div>
+      <div class="kv"><span>Main pool</span><span>${poolA(w.main, esc(w.main.pair))} · ${rangeTxt(w.main)}</span></div>
       <div class="kv"><span>Hedged</span><span class="yn ${hc}">${ht}</span></div>
       <div class="see">See setup →</div>
     </div>`;
@@ -200,7 +202,7 @@ function renderFarmers(){
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
     h += `<tr class="row" data-a="${w.a}"><td class="l mut">${i+1}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td>
       <td class="${w.apr>0?'pos':w.apr<0?'neg':''}"><b>${pctTxt(w.apr)}</b></td><td>${pnl(w.n30)}</td><td>${money(w.v)}</td>
-      <td class="l hide-m">${esc(w.mainPair)} <span class="mut">${rangeTxt(w.main)}</span>${w.p.length>1?` <span class="mut">+${w.p.length-1}</span>`:''}</td>
+      <td class="l hide-m">${poolA(w.main, esc(w.mainPair))} <span class="mut">${rangeTxt(w.main)}</span>${w.p.length>1?` <span class="mut">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="8">${detail(w)}</td></tr>`;
   });
@@ -211,7 +213,7 @@ function copySteps(w){
   const tot = w.v || 1, out = [];
   w.p.slice(0,5).forEach(p => {
     const share = Math.round(p.v/tot*100);
-    out.push(`Put <b>${share}%</b> of your money into <b>${esc(p.pair)}</b> on ${esc(chainName(p.c))}, range <b>${rangeTxt(p)}</b>`);
+    out.push(`Put <b>${share}%</b> of your money into <b>${poolA(p, esc(p.pair))}</b> on ${esc(chainName(p.c))}, range <b>${rangeTxt(p)}</b>`);
   });
   if (w.p.length > 5) out.push(`<span class="mut">…and ${w.p.length-5} smaller pools</span>`);
   if (w.stableOnly) out.push('Only stablecoins, so there is no price to hedge');
@@ -229,7 +231,7 @@ function detail(w){
   let pos = `<table class="mini"><thead><tr><th class="l">Pool</th><th>Money</th><th>Range</th><th>Profit, 30d</th><th>Return / year</th></tr></thead><tbody>`;
   [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
     const apr = yearly(p.n30, p.c30, p.v);
-    pos += `<tr><td class="l">${esc(p.pair)} <span class="mut">${esc(chainName(p.c))}</span></td><td>${money(p.v)}</td><td>${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="${apr>0?'pos':apr<0?'neg':''}">${pctTxt(apr)}</td></tr>`;
+    pos += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="mut">${esc(chainName(p.c))}</span></td><td>${money(p.v)}</td><td>${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="${apr>0?'pos':apr<0?'neg':''}">${pctTxt(apr)}</td></tr>`;
   });
   pos += '</tbody></table>';
   return `<div class="how"><h3>How to copy this farmer</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
@@ -246,7 +248,7 @@ function renderPools(){
     .filter(p => !$('#fStable') || true).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
   let h = `<table><thead><tr><th class="l">Pool</th><th>Farmers in it</th><th>Their return / year</th><th>Their profit, 30d</th><th>Typical range</th><th class="hide-m">Pool volume, 7d</th></tr></thead><tbody>`;
   rows.forEach(p => {
-    h += `<tr class="row"><td class="l">${esc(p.pair)} <span class="mut">${esc(chainName(p.c))}</span></td><td>${p.lps}</td><td class="${p.apr>0?'pos':p.apr<0?'neg':''}"><b>${pctTxt(p.apr)}</b></td><td>${pnl(p.net30)}</td><td>${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="hide-m">${money(p.vol7)}</td></tr>`;
+    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))} <span class="mut">${esc(chainName(p.c))}</span></td><td>${p.lps}</td><td class="${p.apr>0?'pos':p.apr<0?'neg':''}"><b>${pctTxt(p.apr)}</b></td><td>${pnl(p.net30)}</td><td>${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="hide-m">${money(p.vol7)}</td></tr>`;
   });
   $('#view').innerHTML = h + '</tbody></table>';
 }
