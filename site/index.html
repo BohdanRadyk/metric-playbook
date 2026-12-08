@@ -179,7 +179,8 @@ const short = a => a.slice(0,6)+'…'+a.slice(-4);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chainName = c => (DATA.chains[c] || c).replace(' Chain','');
 const poolUrl = (c, a) => `https://app.metric.xyz/pool/${c}/${a}`;
-const poolA = (p, label) => p && p.pool ? `<a class="pool" href="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" data-stop title="Open this pool on Metric">${label} ↗</a>` : label;
+const poolA = (p, label) => p && p.pool ? `<a class="pool" href="${poolUrl(p.c, p.pool)}" data-pool="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" title="Open this pool on Metric">${label} ↗</a>` : label;
+const REF = 'https://app.metric.xyz/r/0xspivach';
 const isStablePair = pair => pair.split('/').every(s => STABLE.has(s.toUpperCase()));
 const rangeTxt = p => p.w == null ? '–' : '±' + (p.w/2 < 0.1 ? (p.w/2).toFixed(3) : (p.w/2).toFixed(2)) + '%';
 const q = k => `<span class="q" data-tip="${esc(TIP[k])}">?</span>`;
@@ -254,7 +255,7 @@ function renderFarmers(){
 
 function detail(w){
   const tot = w.v || 1, steps = [];
-  steps.push(['', `Open Metric through <a class="pool" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener" data-stop>this link ↗</a> and connect your wallet. Then open the pools below`]);
+  steps.push(['', `Click a pool name below: it opens that pool on Metric. Connect your wallet there`]);
   w.p.slice(0,4).forEach(p => steps.push(['', `Put <b>${Math.round(p.v/tot*100)}%</b> of your money into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span> with range <b class="mono">${rangeTxt(p)}</b>`]));
   if (w.p.length > 4) steps.push(['', `<span class="mut">+${w.p.length-4} smaller pools, see the table below</span>`]);
   if (w.stableOnly) steps.push(['ok', 'Only stablecoins, so there is no price to hedge']);
@@ -306,6 +307,15 @@ function openFarmer(a, fromCard){
 }
 
 document.addEventListener('click', e => {
+  const pl = e.target.closest('a[data-pool]');
+  if (pl) {
+    e.preventDefault();
+    const url = pl.dataset.pool;
+    const win = window.open(REF, '_blank');
+    if (win) { setTimeout(() => { try { win.location.href = url; } catch { } }, 2500); toast('Opening Metric… the pool will load in a second'); }
+    else window.open(url, '_blank');
+    return;
+  }
   if (e.target.closest('[data-stop]')) return;
   const t = e.target.closest('#segTab div'); if (t) { document.querySelectorAll('#segTab div').forEach(x=>x.classList.toggle('on',x===t)); tab = t.dataset.t; render(); return; }
   const m = e.target.closest('#segMin div'); if (m) { document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on',x===m)); minV = +m.dataset.m; render(); return; }
