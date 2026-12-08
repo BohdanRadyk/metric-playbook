@@ -5,7 +5,7 @@ import { loadPools, discover, scanWallet, hedgeCheck, log, CHAIN_BY_ID } from ".
 
 const BUDGET_MIN = Number(process.env.BUDGET_MINUTES || 300); // stay under the 6h Actions limit
 const HEDGE_MIN_VALUE = Number(process.env.HEDGE_MIN_VALUE || 5000);
-const SITE_MIN_VALUE = Number(process.env.SITE_MIN_VALUE || 1000);
+const SITE_MIN_VALUE = Number(process.env.SITE_MIN_VALUE || 50);
 const RESCAN_HOURS = Number(process.env.RESCAN_HOURS || 20);
 const started = Date.now();
 const timeLeft = () => BUDGET_MIN * 60000 - (Date.now() - started);
@@ -19,6 +19,7 @@ const results = await readJson("data/results.json", {});
 
 const pools = await loadPools();
 const poolIndex = Object.fromEntries(pools.map((p) => [p.address, p]));
+await writeFile("data/pools.json", JSON.stringify(pools));
 log(`pools: ${pools.length}`);
 
 await discover(pools, state);

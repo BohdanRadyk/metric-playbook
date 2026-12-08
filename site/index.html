@@ -139,7 +139,22 @@
   #tipbox{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:120;font:500 15px/1.45 Rajdhani,sans-serif;color:var(--txt);background:#070b16;border:1px solid var(--cyan);padding:12px 14px;box-shadow:0 0 24px rgba(0,240,255,.3)}
   #tipbox.on{display:block}
   @media (hover:none){[data-tip]:hover:after,[data-tip].tipon:after{display:none}}
-  @media (max-width:900px){.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
+
+  .built{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.1em;font-size:13px;color:var(--txt);border:1px solid var(--mag);padding:9px 12px;box-shadow:0 0 14px rgba(255,43,214,.3)}
+  .built b{color:var(--mag)} .built span{font-size:15px}
+  .built:hover{text-decoration:none;background:rgba(255,43,214,.12)}
+  .mine{border:1px solid var(--line);background:var(--panel);padding:16px}
+  .mine-in{display:flex;gap:10px;flex-wrap:wrap}
+  .mine-in input{flex:1;min-width:240px;background:#03060c;border:1px solid var(--cyan);color:#fff;font:600 15px "JetBrains Mono";padding:10px 12px;outline:none}
+  .scanning{margin-top:14px;font-family:"JetBrains Mono";color:var(--cyan)}
+  .mycard{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  .persona{position:relative;padding:22px;border:1px solid var(--mag);background:linear-gradient(135deg,rgba(255,43,214,.14),rgba(0,240,255,.07));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+  .persona .kind{font-family:Orbitron;font-weight:800;font-size:30px;color:#fff;text-shadow:0 0 18px rgba(255,43,214,.8);letter-spacing:.06em}
+  .persona .desc{color:var(--txt);margin:6px 0 16px;font-size:16px}
+  .persona .beat{font-family:Orbitron;font-size:15px;color:var(--yel);letter-spacing:.08em}
+  .mystats .kv{font-size:16px}
+  .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  @media (max-width:900px){.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
 </head>
 <body>
@@ -148,18 +163,28 @@
     <div class="logo">METRIC<i>//</i>PLAYBOOK</div>
     <div class="live"><span class="dot"></span><span id="live">syncing…</span></div>
     <div class="spacer"></div>
+    <a class="built" href="https://x.com/0xSpivach" target="_blank" rel="noopener" data-tip="Built by Spivach. Follow for Metric farming updates.">BUILT BY <b>@0xSpivach</b> <span>𝕏</span></a>
     <a class="neon-btn" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener" data-tip="Opens Metric with a referral. This is where you add liquidity to a pool.">START FARMING ↗</a>
   </div>
 
   <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earns per year. Click a card to see their full setup.">?</span><span class="ln"></span></div>
   <div class="cards" id="cards"></div>
 
-  <div class="sec"><span class="idx">02</span><h2 id="sec2">ALL FARMERS</h2><span class="ln"></span></div>
+  <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it. Best return per year first. Small samples swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
+  <div class="cards" id="lowCards"></div>
+
+  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric and Hyperliquid, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
+  <div class="mine">
+    <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
+    <div id="myOut"></div>
+  </div>
+
+  <div class="sec"><span class="idx">04</span><h2 id="sec2">ALL FARMERS</h2><span class="ln"></span></div>
   <div class="bar">
     <div class="seg" id="segTab"><div class="on" data-t="farmers">FARMERS</div><div data-t="pools">BEST POOLS</div></div>
     <div class="spacer"></div>
     <span id="fBox" style="display:contents">
-      <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="1000">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
+      <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="50">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
       <label class="chk" data-tip="Hides farmers who only use stablecoin pools like USDC/USDT. Those are low-risk but low-reward."><input type="checkbox" id="fStable" checked> NO STABLES</label>
       <label class="chk" data-tip="Only setups with 1-2 pools, the easiest to copy."><input type="checkbox" id="fEasy"> EASY ONLY</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
@@ -254,21 +279,7 @@ function prep(){
 
 function renderCards(){
   const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,6);
-  if (!best.length) { $('#cards').innerHTML = '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>'; return; }
-  $('#cards').innerHTML = best.map((w,i) => {
-    const [ht, hc] = hedgeTxt(w);
-    return `<div class="card ${openRow===w.a?'sel':''}" data-open="${w.a}">
-      <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:12px">${short(w.a)}</span></div>
-      <div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>PER YEAR</small>${q('apr')}</div>
-      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(w.n30)}</div>
-      <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(w.v)}</span></div>
-      <div class="kv"><span>Pool${q('pool')}</span><span>${poolA(w.main, esc(w.main.pair))}</span></div>
-      <div class="kv"><span>Range${q('range')}</span><span class="mono">${rangeTxt(w.main)}</span></div>
-      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
-      <div class="kv"><span>Setup${q('diff')}</span><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
-      <div class="open-hint">▸ OPEN SETUP</div>
-    </div>`;
-  }).join('');
+  $('#cards').innerHTML = best.length ? best.map(cardHtml).join('') : '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>';
 }
 
 function filtered(){
@@ -347,13 +358,148 @@ function renderPools(){
   $('#view').innerHTML = h + '</tbody></table>';
 }
 
-function render(){ $('#fBox').style.display = tab === 'farmers' ? 'contents' : 'none'; renderCards(); tab === 'farmers' ? renderFarmers() : renderPools(); }
+
+// ---------- low-depo cards ----------
+function cardHtml(w, i){
+  const [ht, hc] = hedgeTxt(w);
+  return `<div class="card ${openRow===w.a?'sel':''}" data-open="${w.a}">
+      <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:12px">${short(w.a)}</span></div>
+      <div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>PER YEAR</small>${q('apr')}</div>
+      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(w.n30)}</div>
+      <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(w.v)}</span></div>
+      <div class="kv"><span>Pool${q('pool')}</span><span>${poolA(w.main, esc(w.main.pair))}</span></div>
+      <div class="kv"><span>Range${q('range')}</span><span class="mono">${rangeTxt(w.main)}</span></div>
+      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
+      <div class="kv"><span>Setup${q('diff')}</span><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
+      <div class="open-hint">▸ OPEN SETUP</div>
+    </div>`;
+}
+function renderLow(){
+  const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  $('#lowCards').innerHTML = low.length ? low.map(cardHtml).join('') : '<div class="empty">NO SMALL FARMERS SCANNED YET — MORE EVERY NIGHT</div>';
+}
+
+// ---------- your farmer card (live scan) ----------
+const MAPI = 'https://api.metric.xyz/public/v1/';
+const mget = async path => { const r = await fetch(MAPI + path); if (r.status === 404) return null; if (!r.ok) throw new Error(r.status === 429 ? 'Metric rate limit, try again in a few minutes' : 'Metric API error ' + r.status); return r.json(); };
+const hlPost = body => fetch('https://api.hyperliquid.xyz/info', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}).then(r => r.ok ? r.json() : null).catch(() => null);
+const POOLMETA = {};
+async function scanMine(addr){
+  const out = {a: addr, v: 0, n30: 0, c30: 0, p: []};
+  for (const c of [1, 56, 4663]) {
+    setScan(`scanning ${DATA.chains[c]}…`);
+    const pos = await mget(`evm/${c}/positions/${addr}`);
+    if (!Array.isArray(pos)) continue;
+    const by = {};
+    for (const x of pos) {
+      const k = x.poolAddress.toLowerCase();
+      const e = by[k] ||= {pool: k, c, r0: 0n, r1: 0n, p0: x.token0FiatPrice || 0, p1: x.token1FiatPrice || 0, ranges: []};
+      const r0 = BigInt(x.token0Amount || '0'), r1 = BigInt(x.token1Amount || '0');
+      e.r0 += r0; e.r1 += r1;
+      if ((r0 > 0n || r1 > 0n) && x.range) e.ranges.push([x.range.lowerOffsetRatio * 100, x.range.upperOffsetRatio * 100]);
+    }
+    for (const e of Object.values(by)) {
+      if (e.r0 === 0n && e.r1 === 0n) continue;
+      setScan(`scanning a pool on ${DATA.chains[c]}…`);
+      const pf = await mget(`evm/${c}/${e.pool}/positions/${addr}/performance?contract_version=v1&period=30d&fiat=USD`);
+      const t0 = pf?.tokens?.token0, t1 = pf?.tokens?.token1;
+      const a0 = Number(e.r0) / 10 ** (t0?.decimals ?? 18), a1 = Number(e.r1) / 10 ** (t1?.decimals ?? 18);
+      const v = a0 * e.p0 + a1 * e.p1;
+      if (v < 1) continue;
+      let net = 0, cs = 0;
+      for (const x of pf?.positions || []) { net += x.summary?.netFiat || 0; cs += x.markoutByHorizon?.['5m']?.capitalSecondsFiat || 0; }
+      const pair = t0 && t1 ? `${t0.symbol}/${t1.symbol}` : (DATA.pools.find(p => p.pool === e.pool)?.pair || '?');
+      const widths = e.ranges.map(([lo, up]) => up - lo);
+      out.p.push({pool: e.pool, c, pair, v, a0, a1, n30: net, c30: cs, r: e.ranges.slice(0,1), w: widths.length ? widths.reduce((a,b)=>a+b,0)/widths.length : null});
+      out.v += v; out.n30 += net; out.c30 += cs;
+    }
+  }
+  setScan('checking hedges on Hyperliquid…');
+  const dx = await hlPost({type: 'perpDexs'});
+  const dexes = [''].concat((dx || []).filter(Boolean).map(d => d.name));
+  const shorts = {};
+  for (const d of dexes) {
+    const st = await hlPost(d ? {type: 'clearinghouseState', user: addr, dex: d} : {type: 'clearinghouseState', user: addr});
+    for (const ap of st?.assetPositions || []) { const sz = Number(ap.position.szi); if (sz < 0) { const n = (ap.position.coin.split(':').pop()).toUpperCase(); shorts[n] = (shorts[n] || 0) - sz; } }
+  }
+  let vv = 0, hv = 0;
+  for (const p of out.p) { const vi = volInfo(p); if (!vi || vi.both || !vi.price) continue; const held = p.v * vi.share / vi.price; const sh = shorts[vi.sym] || 0; vv += p.v * vi.share; hv += Math.min(1, held ? sh / held : 0) * p.v * vi.share; }
+  out.h = vv ? {s: hv / vv} : null;
+  out.p.sort((a,b) => b.v - a.v);
+  return out;
+}
+function setScan(t){ $('#myOut').innerHTML = `<div class="scanning">▸ ${esc(t)}</div>`; }
+
+function persona(m){
+  const vol = m.p.filter(p => !isStablePair(p.pair));
+  const tot = m.v || 1;
+  const avgW = m.p.filter(p=>p.w!=null).reduce((a,p)=>a+p.w*p.v,0) / (m.p.filter(p=>p.w!=null).reduce((a,p)=>a+p.v,0) || 1);
+  if (!m.p.length) return ['THE OBSERVER', 'No open positions on Metric right now. Pick a setup above and jump in.'];
+  if (!vol.length) return ['THE STABLE MONK', 'Only stablecoin pools. Calm, low risk, low drama.'];
+  if (m.v >= 100000) return ['THE WHALE', 'Big money in the pools. Every swap feels you.'];
+  if (m.h && m.h.s >= 0.8) return ['THE HEDGER', 'Shorts cover the price, so the pool just prints spread.'];
+  if (m.p.length >= 6) return ['THE SPREADER', 'Liquidity everywhere at once. A pool for every mood.'];
+  if (avgW <= 0.06) return ['THE SNIPER', 'Ultra-tight range right at the price. Maximum spread per trade.'];
+  if (avgW >= 0.4) return ['THE WIDE NET', 'Wide range, chill setup, catches every move.'];
+  return ['THE DEGEN', 'Unhedged volatile pools. Price risk on, vibes on.'];
+}
+
+let MY = null;
+async function runMine(){
+  const addr = $('#myAddr').value.trim().toLowerCase();
+  if (!/^0x[0-9a-f]{40}$/.test(addr)) { toast('Paste a valid 0x wallet address'); return; }
+  try { localStorage.setItem('mp_addr', addr); } catch {}
+  $('#myGo').disabled = true;
+  try {
+    const m = await scanMine(addr);
+    m.apr = yearly(m.n30, m.c30, m.v);
+    const pool = W.filter(w => w.apr != null).map(w => w.apr);
+    m.beat = m.apr == null || !pool.length ? null : Math.round(pool.filter(x => x < m.apr).length / pool.length * 100);
+    m.kind = persona(m); MY = m; renderMine();
+  } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
+  $('#myGo').disabled = false;
+}
+function renderMine(){
+  const m = MY; const [kind, desc] = m.kind; const [ht, hc] = hedgeTxt({h: m.h ? {s: m.h.s} : null, stableOnly: m.p.length && m.p.every(p=>isStablePair(p.pair))});
+  $('#myOut').innerHTML = `<div class="mycard">
+    <div class="persona"><div class="mono mut" style="font-size:12px">${short(m.a)}</div><div class="kind">${kind}</div><div class="desc">${desc}</div>
+      <div class="beat">${m.beat == null ? 'NOT ENOUGH HISTORY YET' : `BETTER THAN ${m.beat}% OF FARMERS`}</div></div>
+    <div class="mystats">
+      <div class="kv"><span>Return / year${q('apr')}</span><span class="mono ${m.apr>0?'pos':m.apr<0?'neg':''}" style="font-weight:700">${pctTxt(m.apr)}</span></div>
+      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
+      <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(m.v)}</span></div>
+      <div class="kv"><span>Pools</span><span class="mono">${m.p.length}</span></div>
+      <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
+      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${hc}">${ht}</span></div>
+      <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button></div>
+    </div></div>`;
+}
+async function cardCanvas(){
+  const m = MY, [kind, desc] = m.kind, W2 = 1200, H2 = 630;
+  try { await document.fonts.load('800 60px Orbitron'); await document.fonts.load('600 30px Rajdhani'); } catch {}
+  const cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
+  const bg = g.createLinearGradient(0,0,W2,H2); bg.addColorStop(0,'#05060c'); bg.addColorStop(1,'#140818'); g.fillStyle = bg; g.fillRect(0,0,W2,H2);
+  g.strokeStyle = 'rgba(0,240,255,.07)'; g.lineWidth = 1; for (let x=0;x<W2;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H2);g.stroke();} for (let y=0;y<H2;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W2,y);g.stroke();}
+  g.strokeStyle = '#ff2bd6'; g.lineWidth = 3; g.shadowColor = '#ff2bd6'; g.shadowBlur = 18; g.strokeRect(30,30,W2-60,H2-60); g.shadowBlur = 0;
+  g.fillStyle = '#fff'; g.font = '800 28px Orbitron'; g.fillText('METRIC', 70, 95); g.fillStyle = '#ff2bd6'; g.fillText('//', 205, 95); g.fillStyle = '#fff'; g.fillText('PLAYBOOK', 245, 95);
+  g.fillStyle = '#6f86a6'; g.font = '600 24px "JetBrains Mono", monospace'; g.fillText(short(m.a), W2-70-g.measureText(short(m.a)).width, 95);
+  g.fillStyle = '#fff'; g.shadowColor = '#ff2bd6'; g.shadowBlur = 26; g.font = '800 72px Orbitron'; g.fillText(kind, 70, 220); g.shadowBlur = 0;
+  g.fillStyle = '#d8f6ff'; g.font = '600 30px Rajdhani, sans-serif'; g.fillText(desc, 70, 268);
+  const stats = [['RETURN / YEAR', pctTxt(m.apr), m.apr>=0?'#39ff9a':'#ff3b6b'], ['PROFIT 30D', money(m.n30,true), m.n30>=0?'#39ff9a':'#ff3b6b'], ['IN POOLS', money(m.v), '#00f0ff']];
+  stats.forEach(([k,v,c],i) => { const x = 70 + i*360; g.fillStyle = '#6f86a6'; g.font = '600 22px Orbitron'; g.fillText(k, x, 360); g.fillStyle = c; g.shadowColor = c; g.shadowBlur = 14; g.font = '800 58px Orbitron'; g.fillText(v, x, 430); g.shadowBlur = 0; });
+  g.fillStyle = '#f5ff3b'; g.font = '800 30px Orbitron'; g.fillText(m.beat == null ? 'NEW FARMER' : `BETTER THAN ${m.beat}% OF FARMERS`, 70, 515);
+  g.fillStyle = '#6f86a6'; g.font = '600 22px Rajdhani, sans-serif'; const foot = 'bohdanradyk.github.io/metric-playbook  ·  by @0xSpivach'; g.fillText(foot, 70, 565);
+  return cv;
+}
+
+function render(){ $('#fBox').style.display = tab === 'farmers' ? 'contents' : 'none'; renderCards(); renderLow(); tab === 'farmers' ? renderFarmers() : renderPools(); }
 
 function openFarmer(a, fromCard){
   const w = W.find(x => x.a === a); if (!w) return;
   openRow = a; tab = 'farmers';
   document.querySelectorAll('#segTab div').forEach(x => x.classList.toggle('on', x.dataset.t === 'farmers'));
-  if (w.v < minV || (w.stableOnly && $('#fStable').checked)) { minV = 1000; $('#fStable').checked = false; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '1000')); }
+  if (w.v < minV || (w.stableOnly && $('#fStable').checked)) { minV = 50; $('#fStable').checked = false; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '50')); }
+  if ($('#fEasy').checked && w.p.length > 2) $('#fEasy').checked = false;
   $('#fSearch').value = ''; render();
   toast(`Setup opened for ${short(a)} — follow the steps`);
   if (fromCard) document.querySelector(`tr.row[data-a="${a}"]`)?.scrollIntoView({behavior:'smooth', block:'start'});
@@ -386,6 +532,13 @@ document.addEventListener('click', e => {
 });
 $('#fStable').addEventListener('change', render);
 $('#fEasy').addEventListener('change', render);
+$('#myGo').addEventListener('click', runMine);
+$('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine(); });
+try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
+document.addEventListener('click', async e => {
+  if (e.target.id === 'myDl') { const cv = await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
+  if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.kind[0]} on @metricxyz${m.beat!=null?`, better than ${m.beat}% of farmers`:''} 👾\n\nCheck your farmer card:`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent('https://bohdanradyk.github.io/metric-playbook/'), '_blank'); }
+});
 $('#fSearch').addEventListener('input', render);
 document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
 document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key === 'Enter') e.target.blur(); });
