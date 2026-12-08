@@ -1,0 +1,47 @@
+name: Daily scan
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # once a day, 02:17 UTC
+  workflow_dispatch: {}      # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run scanner
+        env:
+          BUDGET_MINUTES: "320"
+        run: node scanner/scan.mjs
+
+      - name: Save results to the repo
+        run: |
+          git config user.name "metric-playbook-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data site/data.json
+          git commit -m "Daily scan $(date -u +%F)" || echo "nothing to commit"
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
