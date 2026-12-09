@@ -192,7 +192,7 @@
   <div class="cards" id="lowCards"></div>
   <div id="lowSetup"></div>
 
-  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric and Hyperliquid, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
   <div class="mine">
     <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
     <div id="myOut"></div>
@@ -211,7 +211,7 @@
   </div>
   <div id="view"></div>
 
-  <footer><span id="updated"></span><span>Data: Metric API + Hyperliquid · not financial advice · built by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a></span></footer>
+  <footer><span id="updated"></span><span>Data: Metric API + Hyperliquid + Lighter · not financial advice · built by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a></span></footer>
 </div>
 <div class="toast" id="toast"></div>
 <div id="tipbox"></div>
@@ -226,7 +226,7 @@ const TIP = {
   money: 'How much money this farmer has in Metric pools right now.',
   pool: 'The pool with the most money. Click the name to open it on Metric.',
   range: 'How close to the price the liquidity sits. On the Metric pool page, select the bins between minus and plus this % around the 0% oracle line. Tighter = earns more per trade.',
-  hedge: 'YES = the farmer shorts the same tokens on Hyperliquid, so price drops don\'t hurt them. NO = not hedged there (could be hedged elsewhere).',
+  hedge: 'YES = the farmer shorts the same tokens on Hyperliquid or Lighter, so price drops don\'t hurt them. NO = not hedged there (could be hedged on Variational or another wallet).',
   rating: 'TOP = 40%+ per year · GOOD = 15%+ · OK = above 0% · LOSING = below 0%.',
   diff: 'How hard the setup is to copy. EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools.',
   est: 'Estimate: this wallet was scanned before exact capital-time data was collected, so the % is rough. It gets exact after the next daily scan.',
@@ -254,6 +254,7 @@ const q = k => `<span class="q" data-tip="${esc(TIP[k])}">?</span>`;
 
 
 const STABLE_SYMS = STABLE;
+const canonSym = n => { n = String(n).toUpperCase(); return ({ANTH:'ANT', ANTHROPIC:'ANT', ANTX:'ANT', SPACEX:'SPCX'})[n] || n; };
 function tokenName(sym, c){ let t = sym.toUpperCase(); if (['WETH','WSTETH'].includes(t)) return 'ETH'; if (['WBTC','CBBTC','BTCB'].includes(t)) return 'BTC'; if (t==='WBNB') return 'BNB';
   if (c==56 && t.length>=3 && t.endsWith('B') && t!=='BNCB') t = t.slice(0,-1); if (t.startsWith('W') && t.length>3) t = t.slice(1); return t; }
 // volatile token of a pool and its price, derived from amounts + value
@@ -345,7 +346,7 @@ function detail(w){
   else {
     const list = Object.entries(shorts).map(([k,v]) => v == null ? `<b>${esc(k)}</b> (both sides, split by value)` : `<b class="mono">${fmtTok(v)} ${esc(k)}</b>`).join(', ');
     const isHedged = w.h && w.h.s >= 0.3;
-    if (list) steps.push([isHedged ? 'ok' : 'warn', `${isHedged ? 'Hedge like this farmer' : 'This farmer is NOT hedged on Hyperliquid. To farm without price risk'}: short ${list} on Hyperliquid or Variational, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
+    if (list) steps.push([isHedged ? 'ok' : 'warn', `${isHedged ? 'Hedge like this farmer' : 'This farmer is NOT hedged on Hyperliquid or Lighter. To farm without price risk'}: short ${list} on Lighter, Hyperliquid or Variational, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
   }
   steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range and the short once a day']);
   let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN / YR</th></tr></thead><tbody>`;
@@ -434,16 +435,21 @@ async function scanMine(addr){
       out.v += v; out.n30 += net; out.c30 += cs;
     }
   }
-  setScan('checking hedges on Hyperliquid…');
+  setScan('checking hedges on Hyperliquid and Lighter…');
   const dx = await hlPost({type: 'perpDexs'});
   const dexes = [''].concat((dx || []).filter(Boolean).map(d => d.name));
   const shorts = {};
   for (const d of dexes) {
     const st = await hlPost(d ? {type: 'clearinghouseState', user: addr, dex: d} : {type: 'clearinghouseState', user: addr});
-    for (const ap of st?.assetPositions || []) { const sz = Number(ap.position.szi); if (sz < 0) { const n = (ap.position.coin.split(':').pop()).toUpperCase(); shorts[n] = (shorts[n] || 0) - sz; } }
+    for (const ap of st?.assetPositions || []) { const sz = Number(ap.position.szi); if (sz < 0) { const n = canonSym(ap.position.coin.split(':').pop()); shorts[n] = (shorts[n] || 0) - sz; } }
+  }
+  for (const host of ['https://mainnet.zklighter.elliot.ai', 'https://api.rh.lighter.xyz']) {
+    try { const r = await fetch(`${host}/api/v1/account?by=l1_address&value=${addr}`); if (!r.ok) continue; const j = await r.json();
+      for (const acc of j.accounts || []) for (const p of acc.positions || []) { const sz = Number(p.position); if (Number(p.sign) === -1 && sz > 0) { const n = canonSym(p.symbol); shorts[n] = (shorts[n] || 0) + sz; } }
+    } catch {}
   }
   let vv = 0, hv = 0;
-  for (const p of out.p) { const vi = volInfo(p); if (!vi || vi.both || !vi.price) continue; const held = p.v * vi.share / vi.price; const sh = shorts[vi.sym] || 0; vv += p.v * vi.share; hv += Math.min(1, held ? sh / held : 0) * p.v * vi.share; }
+  for (const p of out.p) { const vi = volInfo(p); if (!vi || vi.both || !vi.price) continue; const held = p.v * vi.share / vi.price; const sh = shorts[canonSym(vi.sym)] || 0; vv += p.v * vi.share; hv += Math.min(1, held ? sh / held : 0) * p.v * vi.share; }
   out.h = vv ? {s: hv / vv} : null;
   out.p.sort((a,b) => b.v - a.v);
   return out;
@@ -532,7 +538,7 @@ function renderMine(){
       <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${new Set(m.p.map(p=>p.c)).size} chain${new Set(m.p.map(p=>p.c)).size>1?'s':''}</span></div>
       <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
       <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
-      <div class="kv"><span>Hedge on Hyperliquid${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NOT ON HL'}</span></div>
+      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NO'}</span></div>
       <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button></div>
     </div></div>`;
 }

@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { loadPools, discover, scanWallet, hedgeCheck, log, CHAIN_BY_ID } from "./core.mjs";
 
 const BUDGET_MIN = Number(process.env.BUDGET_MINUTES || 300); // stay under the 6h Actions limit
-const HEDGE_MIN_VALUE = Number(process.env.HEDGE_MIN_VALUE || 5000);
+const HEDGE_MIN_VALUE = Number(process.env.HEDGE_MIN_VALUE || 1000);
 const SITE_MIN_VALUE = Number(process.env.SITE_MIN_VALUE || 50);
 const RESCAN_HOURS = Number(process.env.RESCAN_HOURS || 20);
 const started = Date.now();
@@ -38,12 +38,29 @@ const queue = Object.entries(state.wallets)
   });
 log(`queue: ${queue.length}`);
 
+// Refresh hedges (Hyperliquid + Lighter) for already-scanned wallets with money in pools.
+// Cheap compared to a full position scan, so every run keeps hedge data fresh.
+{
+  const hq = Object.entries(results).filter(([, r]) => r.value >= HEDGE_MIN_VALUE && Date.now() - (r.hedge?.checkedAt || 0) > RESCAN_HOURS * 3600000 && !(r.hedge?.venuesVersion >= 2));
+  log(`hedge refresh: ${hq.length}`);
+  let i = 0;
+  const worker = async () => {
+    while (i < hq.length && timeLeft() > 60 * 60000) {
+      const [addr, r] = hq[i++];
+      try { r.hedge = { ...(await hedgeCheck(addr, r)), venuesVersion: 2 }; } catch (e) { log("hedge failed", addr, e.message); }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  await writeFile("data/results.json", JSON.stringify(results));
+  log(`hedge refresh done: ${Math.min(i, hq.length)}`);
+}
+
 let done = 0;
 for (const [addr, w] of queue) {
   if (timeLeft() < 10 * 60000) { log("time budget reached"); break; }
   try {
     const r = await scanWallet(addr, w.chains, poolIndex);
-    if (r.value >= HEDGE_MIN_VALUE) r.hedge = await hedgeCheck(addr, r);
+    if (r.value >= HEDGE_MIN_VALUE) r.hedge = { ...(await hedgeCheck(addr, r)), venuesVersion: 2 };
     results[addr] = r;
     w.lastScanned = Date.now();
     done++;

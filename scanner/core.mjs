@@ -215,6 +215,27 @@ export function hlNames(symbol, chainId) {
   return ALIASES[s] || [s];
 }
 
+const LIGHTER = [["https://mainnet.zklighter.elliot.ai", "lighter"], ["https://api.rh.lighter.xyz", "lighter-rh"]];
+export async function lighterShorts(addr) {
+  const out = [];
+  for (const [host, venue] of LIGHTER) {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(`${host}/api/v1/account?by=l1_address&value=${addr}`);
+        if (r.status === 429) { await sleep(3000 * (i + 1)); continue; }
+        if (!r.ok) break; // no account on this venue
+        const j = await r.json();
+        for (const acc of j.accounts || []) for (const p of acc.positions || []) {
+          const size = Number(p.position);
+          if (Number(p.sign) === -1 && size > 0) out.push({ name: String(p.symbol).toUpperCase(), size, venue });
+        }
+        break;
+      } catch { await sleep(2000 * (i + 1)); }
+    }
+  }
+  return out;
+}
+
 let dexCache = null;
 export async function hedgeCheck(addr, walletResult) {
   if (!dexCache) {
@@ -233,6 +254,11 @@ export async function hedgeCheck(addr, walletResult) {
       e.size += -szi;
       e.venues.push(dex || "hyperliquid");
     }
+  }
+  for (const x of await lighterShorts(addr)) {
+    const e = (shorts[x.name] ||= { size: 0, venues: [] });
+    e.size += x.size;
+    e.venues.push(x.venue);
   }
   // volatile tokens held in pools (amount + USD value)
   const tokens = {};
