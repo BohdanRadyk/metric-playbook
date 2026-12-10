@@ -1,0 +1,150 @@
+/* metric.meta theme: Luna, cleaner (preview) */
+
+html.th-lunaplus{--bg:#245edb;--panel:#ece9d8;--panel2:#ece9d8;--line:#8c8a7c;--cyan:#316ac5;--mag:#0a246a;--yel:#a06400;--grn:#1f7a12;--red:#c01b1b;--txt:#000;--mut:#555;scroll-behavior:smooth}
+html.th-lunaplus *,html.th-lunaplus *:before,html.th-lunaplus *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-lunaplus body{font:14px/1.45 Tahoma,Verdana,"DejaVu Sans",sans-serif;color:#000;background:#3a8ee6;text-transform:none}
+html.th-lunaplus body:before{background:radial-gradient(ellipse 90% 45% at 22% 108%,#5fae32 0 60%,#3f8f1f 61%,transparent 62%),radial-gradient(ellipse 110% 50% at 85% 112%,#6cbf3a 0 58%,transparent 59%),radial-gradient(ellipse 30% 9% at 70% 22%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 22% 7% at 30% 14%,rgba(255,255,255,.75),transparent 70%),linear-gradient(180deg,#2a6fdc 0%,#5aa6f0 40%,#a8d5fa 70%,#d6ecfd 100%);}
+html.th-lunaplus body:after{background:none}
+html.th-lunaplus input{text-transform:none}
+html.th-lunaplus a{color:#0033cc}
+html.th-lunaplus .mono,html.th-lunaplus .chip,html.th-lunaplus .mprof,html.th-lunaplus .scanning,html.th-lunaplus .mine-in input,html.th-lunaplus .calc input,html.th-lunaplus td{font-family:Tahoma,Verdana,sans-serif!important}
+html.th-lunaplus .logo,html.th-lunaplus .sec h2,html.th-lunaplus .rk,html.th-lunaplus .apr,html.th-lunaplus th,html.th-lunaplus td.big,html.th-lunaplus .setup .ttl,html.th-lunaplus .tag,html.th-lunaplus .neon-btn,html.th-lunaplus .card.mini .tg,html.th-lunaplus .calc label,html.th-lunaplus .seg div,html.th-lunaplus .pill,html.th-lunaplus .built,html.th-lunaplus .mprof .lbl,html.th-lunaplus .chip.risk,html.th-lunaplus .st .n,html.th-lunaplus label.chk,html.th-lunaplus .apr small,html.th-lunaplus .sec .idx,html.th-lunaplus .how b{font-family:"Trebuchet MS",Tahoma,Verdana,sans-serif!important}
+html.th-lunaplus .tagline,html.th-lunaplus .live,html.th-lunaplus .srcline,html.th-lunaplus .how,html.th-lunaplus footer,html.th-lunaplus .st,html.th-lunaplus input[type=search],html.th-lunaplus #tipbox,html.th-lunaplus .toast,html.th-lunaplus .excap,html.th-lunaplus .hint{font-family:Tahoma,Verdana,"DejaVu Sans",sans-serif!important}
+/* top */
+html.th-lunaplus .top{background:#ece9d8;border:1px solid #8c8a7c;border-radius:3px;box-shadow:none;padding:12px 16px;color:#000}
+html.th-lunaplus .logo{color:#000;font-size:22px;font-weight:800}
+html.th-lunaplus .logo i{color:#0a246a}
+html.th-lunaplus .tagline{color:#555}
+html.th-lunaplus .live,html.th-lunaplus .live .mut{color:#555} html.th-lunaplus .live b{color:#000}
+html.th-lunaplus .dot{background:#1f7a12;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-lunaplus .neon-btn,html.th-lunaplus .card.mini .tg,html.th-lunaplus .pill,html.th-lunaplus .iconbtn,html.th-lunaplus .built{background:linear-gradient(180deg,#fff 0%,#ecebe6 60%,#d6d0c5 100%)!important;color:#000!important;border:1px solid #003c74!important;border-radius:3px!important;box-shadow:none!important;font-weight:700;text-decoration:none!important}
+html.th-lunaplus .neon-btn:hover,html.th-lunaplus .card.mini .tg:hover,html.th-lunaplus .pill:hover,html.th-lunaplus .iconbtn:hover,html.th-lunaplus .built:hover{background:linear-gradient(180deg,#fff,#f8f2d6 60%,#f5c74c 100%)!important;color:#000!important}
+html.th-lunaplus .neon-btn.mag,html.th-lunaplus .top > .neon-btn{background:linear-gradient(180deg,#3c9b3c 0%,#5bbf4a 12%,#3a9d34 55%,#2e8a27 100%)!important;color:#fff!important}
+html.th-lunaplus .built b{color:inherit}
+html.th-lunaplus .card.mini.sel .tg{background:linear-gradient(180deg,#e9b44c,#d98b14)!important;color:#fff!important}
+/* sections */
+html.th-lunaplus .sec{margin:30px 0 12px}
+html.th-lunaplus .sec h2{color:#000;font-size:14px;font-weight:800}
+html.th-lunaplus .sec .idx{color:#0a246a}
+html.th-lunaplus .sec .ln{background:#8c8a7c;height:1px}
+html.th-lunaplus .sec .q{border-color:#555;color:#555}
+/* cards */
+html.th-lunaplus .card{background:#fff;border:1px solid #7f9db9;border-radius:3px;box-shadow:none;}
+html.th-lunaplus .card:before,html.th-lunaplus .card:after{display:none}
+html.th-lunaplus .card:hover{border-color:#316ac5;box-shadow:none;background:#fff}
+html.th-lunaplus .card.sel{border-color:#0a246a;box-shadow:none}
+html.th-lunaplus .rk{color:#0a246a;font-size:13px}
+html.th-lunaplus .apr{color:#1f7a12;font-size:30px;font-weight:800}
+html.th-lunaplus .apr small,html.th-lunaplus .mprof .lbl{color:#555;font-weight:600}
+html.th-lunaplus .mprof{color:#1f7a12}
+html.th-lunaplus .mfoot,html.th-lunaplus .kv{border-color:#8c8a7c}
+html.th-lunaplus .pool{color:#0033cc;border-bottom-color:#0033cc}
+html.th-lunaplus .pool:hover{color:#0a246a;border-bottom-color:#0a246a}
+/* tags */
+html.th-lunaplus .tag,html.th-lunaplus .chip{border-radius:3px;box-shadow:none;font-weight:700}
+html.th-lunaplus .t-easy,html.th-lunaplus .t-good{color:#1f7a12;background:#e6f7df;border-color:#1f7a12}
+html.th-lunaplus .t-med,html.th-lunaplus .t-top{color:#7a5600;background:#fff4cc;border-color:#a06400}
+html.th-lunaplus .t-hard,html.th-lunaplus .t-bad{color:#fff;background:#c01b1b;border-color:#c01b1b}
+html.th-lunaplus .chip{color:#555;border-color:#8c8a7c;background:transparent}
+html.th-lunaplus .pos,html.th-lunaplus .yn.y{color:#1f7a12} html.th-lunaplus .neg{color:#c01b1b} html.th-lunaplus .mut,html.th-lunaplus .yn.n,html.th-lunaplus .dd{color:#555} html.th-lunaplus .yn.p{color:#a06400}
+html.th-lunaplus .rdot{color:#c01b1b}
+/* wallet box */
+html.th-lunaplus .mine{background:#fff;border:1px solid #7f9db9;border-radius:3px;box-shadow:none}
+html.th-lunaplus .mine-in input,html.th-lunaplus input[type=search],html.th-lunaplus .calc input{background:#fff;color:#000;border:1px solid #7f9db9;border-radius:3px;box-shadow:none}
+html.th-lunaplus input::placeholder{color:#555}
+/* filters */
+html.th-lunaplus .seg{background:transparent;border:1px solid #8c8a7c;border-radius:3px;overflow:hidden}
+html.th-lunaplus .seg div{color:#000}
+html.th-lunaplus .seg div.on{background:#316ac5;color:#fff;box-shadow:none}
+html.th-lunaplus label.chk{color:#000} html.th-lunaplus label.chk input{accent-color:#316ac5}
+html.th-lunaplus .srcline{color:#555}
+/* table */
+html.th-lunaplus #view table{background:#fff;border:1px solid #8c8a7c;border-radius:3px;overflow:hidden;box-shadow:none}
+html.th-lunaplus th{color:#000;background:linear-gradient(180deg,#fff,#ebeadb);border-bottom:1px solid #8c8a7c}
+html.th-lunaplus th[data-sort]:hover{color:#316ac5}
+html.th-lunaplus td{color:#000}
+html.th-lunaplus tbody tr.row{border-top:1px solid #eeede5}
+html.th-lunaplus tbody tr.row:hover{background:#316ac5}
+html.th-lunaplus tbody tr.row.sel{background:#c1d2ee;outline:none}
+/* setup */
+html.th-lunaplus .setup,html.th-lunaplus .cardsetup{background:#ece9d8;border:1px solid #0a246a;border-radius:3px;box-shadow:none;color:#000}
+html.th-lunaplus .setup .ttl{color:#000}
+html.th-lunaplus .calc{background:#fffbe6;border:1px solid #8c8a7c;border-radius:3px}
+html.th-lunaplus .calc label{color:#000} html.th-lunaplus .calc .hint{color:#555}
+html.th-lunaplus .st{background:#fff;border:1px solid #8c8a7c;border-radius:3px;color:#000}
+html.th-lunaplus .st b{color:#000}
+html.th-lunaplus .st .n{background:#316ac5;color:#fff;border-radius:3px}
+html.th-lunaplus .st.warn{border-color:#a06400} html.th-lunaplus .st.warn .n{background:#a06400}
+html.th-lunaplus .st.ok{border-color:#1f7a12} html.th-lunaplus .st.ok .n{background:#1f7a12}
+html.th-lunaplus .copyaddr{color:#000;border-color:#555}
+html.th-lunaplus table.mini{background:transparent;border:0}
+html.th-lunaplus table.mini th{background:transparent;border-bottom:1px solid #8c8a7c}
+/* how / footer / misc */
+html.th-lunaplus .how{background:#fff;border:1px solid #7f9db9;border-radius:3px;color:#000;box-shadow:none}
+html.th-lunaplus .how b{color:#000}
+html.th-lunaplus footer{color:#555}
+html.th-lunaplus [data-tip]:hover:after,html.th-lunaplus [data-tip].tipon:after,html.th-lunaplus #tipbox{background:#ffffe1!important;color:#000!important;border:1px solid #000!important;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:Tahoma,Verdana,"DejaVu Sans",sans-serif!important;text-transform:none}
+html.th-lunaplus .toast{background:#ffffe1;color:#000;border:1px solid #000;border-radius:3px;box-shadow:none}
+html.th-lunaplus .cardframe{border:1px solid #7f9db9;border-radius:3px}
+html.th-lunaplus .scanning{color:#316ac5}
+
+html.th-lunaplus body{padding-bottom:40px}
+html.th-lunaplus body:before{background-attachment:fixed}
+html.th-lunaplus .top{position:relative;padding:38px 14px 12px;border:3px solid #0052e5;border-top:0;border-radius:8px 8px 3px 3px;background:#ece9d8}
+html.th-lunaplus .top:before{content:"metric.meta — farmer explorer";position:absolute;left:-3px;right:-3px;top:0;height:28px;padding:5px 12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%);color:#fff;font:bold 13px/18px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 0 #0a1e6e!important}
+html.th-lunaplus .top:after{content:"";position:absolute;right:6px;top:4px;width:66px;height:21px;background:linear-gradient(90deg,transparent 0 0),radial-gradient(circle at 55px 10px,#e45a3c 0 9px,transparent 10px),radial-gradient(circle at 33px 10px,#2b6ff0 0 9px,transparent 10px),radial-gradient(circle at 11px 10px,#2b6ff0 0 9px,transparent 10px)}
+html.th-lunaplus .sec{margin:26px 0 0;padding:6px 12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%);border:0;gap:8px}
+html.th-lunaplus .sec h2{color:#fff;font:bold 14px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 0 #0a1e6e!important}
+html.th-lunaplus .sec .idx{display:none}
+html.th-lunaplus .sec .ln{background:none;height:auto;display:flex;justify-content:flex-end}
+html.th-lunaplus .sec .ln:after{content:"";width:66px;height:21px;background:radial-gradient(circle at 55px 10px,#e45a3c 0 9px,#fff 9px 10px,transparent 10px),radial-gradient(circle at 33px 10px,#2b6ff0 0 9px,#fff 9px 10px,transparent 10px),radial-gradient(circle at 11px 10px,#2b6ff0 0 9px,#fff 9px 10px,transparent 10px)}
+html.th-lunaplus .sec .q{color:#fff;border-color:#fff}
+html.th-lunaplus .cards,html.th-lunaplus .mine,html.th-lunaplus .srcline,html.th-lunaplus .bar,html.th-lunaplus #view,html.th-lunaplus .how{background:#ece9d8;border:3px solid #0052e5;border-top:0;margin:0;border-radius:0}
+html.th-lunaplus .cards{padding:12px;border-radius:0 0 3px 3px}
+html.th-lunaplus #cardsSetup,html.th-lunaplus #lowSetup{background:#ece9d8;border:3px solid #0052e5;border-top:0;padding:0 12px}
+html.th-lunaplus #cardsSetup:empty,html.th-lunaplus #lowSetup:empty{display:none}
+html.th-lunaplus .srcline,html.th-lunaplus .bar{padding:8px 12px}
+html.th-lunaplus #view{padding:0 12px 12px;border-radius:0 0 3px 3px}
+html.th-lunaplus .mine{padding:14px;border-radius:0 0 3px 3px}
+html.th-lunaplus .how{padding:14px 14px 14px 34px;border-radius:0 0 3px 3px}
+html.th-lunaplus tbody tr.row:hover td,html.th-lunaplus tbody tr.row:hover td *{color:#fff!important}
+html.th-lunaplus .wrap:after{content:"start";position:fixed;left:0;bottom:0;z-index:201;height:32px;padding:0 26px 0 34px;font:italic bold 19px/32px "Trebuchet MS",Tahoma,sans-serif;color:#fff;text-transform:lowercase;border-radius:0 14px 14px 0;background:radial-gradient(circle at 18px 16px,#fff 0 3px,transparent 4px),linear-gradient(180deg,#3c9b3c 0%,#6cc75a 15%,#3a9d34 60%,#2a7d24 100%);text-shadow:1px 1px 1px #1b4d17!important}
+html.th-lunaplus body:after{content:"";top:auto;bottom:0;height:32px;z-index:200;background:linear-gradient(180deg,#3168d5 0%,#4a8af0 8%,#2457d0 40%,#1e4fc4 90%,#1a43a8 100%)}
+html.th-lunaplus footer{color:#fff} html.th-lunaplus footer a{color:#fff}
+@media (max-width:900px){html.th-lunaplus .top:after,html.th-lunaplus .sec .ln:after{display:none}}
+
+
+html.th-lunaplus tbody tr.row:hover td .tag,html.th-lunaplus tbody tr.row:hover td .chip{color:revert!important}
+html.th-lunaplus tbody tr.row:hover td .t-easy{color:#1f7a12!important}html.th-lunaplus tbody tr.row:hover td .t-med{color:#7a5600!important}html.th-lunaplus tbody tr.row:hover td .t-hard{color:#fff!important}html.th-lunaplus tbody tr.row:hover td .chip{color:#fff!important;border-color:#fff!important}
+html.th-lunaplus{--tabtxt:#fff}
+
+html.th-lunaplus .tabs a,html.th-lunaplus .pin label,html.th-lunaplus .pout span,html.th-lunaplus .sstats span,html.th-lunaplus .shd{font-family:"Trebuchet MS",Tahoma,Verdana,sans-serif!important}
+html.th-lunaplus .pin input,html.th-lunaplus .pout b,html.th-lunaplus .sstats b{font-family:Tahoma,Verdana,sans-serif!important}
+
+html.th-lunaplus .about,html.th-lunaplus .pcalc,html.th-lunaplus #poolView{background:#ece9d8;border:3px solid #0052e5;border-top:0;margin:0;border-radius:0 0 3px 3px;padding:14px}
+html.th-lunaplus #poolView{padding-top:0}
+
+html.th-lunaplus .pin input{background:#fff;color:#000;border:1px solid #7f9db9}
+
+html.th-lunaplus .flbl{font-family:"Trebuchet MS",Tahoma,sans-serif!important}
+html.th-lunaplus .bar2{margin:0}
+
+/* ---- cleaner Luna: same look, easier to read ---- */
+html.th-lunaplus body{font-size:15px}
+html.th-lunaplus .sec .ln:after{display:none}                 /* window buttons only on the main window */
+html.th-lunaplus .sec h2{font-size:15px}
+html.th-lunaplus .card.mini .apr{font-size:40px;letter-spacing:-.5px!important;line-height:1}
+html.th-lunaplus .card.mini .apr small{font-size:12px;color:#444}
+html.th-lunaplus .card.mini .mprof{font-size:22px;font-weight:800}
+html.th-lunaplus .card.mini .mprof .lbl{font-size:10px}
+html.th-lunaplus .card.mini{padding:16px 18px!important;box-shadow:0 2px 6px rgba(0,40,120,.12)!important}
+html.th-lunaplus .card.mini .hd .mono{opacity:.6}
+html.th-lunaplus .srcline{font-size:13px;color:#555!important}
+html.th-lunaplus #fSearch{min-width:230px}
+html.th-lunaplus .flbl{font-size:11px;color:#333!important;font-weight:700}
+html.th-lunaplus table td{padding-top:11px!important;padding-bottom:11px!important;font-size:15px}
+html.th-lunaplus tbody tr:nth-child(even){background:#f4f7fc}
+html.th-lunaplus td.big{font-size:17px!important;font-weight:800}
+html.th-lunaplus th{font-size:12px!important}
+html.th-lunaplus .pout b,html.th-lunaplus .pout strong{font-size:28px}
