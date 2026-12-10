@@ -709,7 +709,9 @@ fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   const hrs = Math.max(0, Math.round((Date.now() - d.generatedAt) / 3600000));
   $('#live').innerHTML = `<b>${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')}</b> farmers <span class="mut">· updated daily</span>`;
   $('#updated').textContent = `Last scan ${new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC')} · ${d.totals.scanned.toLocaleString()} scanned`;
-  render(); renderExample();
+  render();
+  let sv = ''; try { sv = localStorage.getItem('mp_addr') || ''; } catch {}
+  if (/^0x[0-9a-f]{40}$/.test(sv)) { $('#myAddr').value = sv; runMine(); } else renderExample();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">NO DATA YET — FIRST SCAN RUNS DAILY</div>'; });
 
 </script>
