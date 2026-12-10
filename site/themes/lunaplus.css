@@ -175,3 +175,48 @@ html.th-lunaplus .desk i img{position:absolute;inset:0;width:100%;height:100%;bo
 html.th-lunaplus .desk i:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);z-index:1;pointer-events:none}
 html.th-lunaplus .desk i:after{z-index:2}
 html.th-lunaplus .desk .badge{position:absolute;right:-6px;top:-6px;z-index:2;font:bold 9px/1 Tahoma,sans-serif;color:#fff;background:#16a34a;border:1px solid #fff;border-radius:7px;padding:2px 3px}
+
+/* ===== spacing & polish ===== */
+html.th-lunaplus .wrap{padding-top:28px}
+html.th-lunaplus .top{padding:50px 26px 22px!important;gap:22px}
+html.th-lunaplus .top:before{padding-left:34px!important;background:url(../art/logos/metric.webp) 10px 6px/17px 17px no-repeat,linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%)!important}
+html.th-lunaplus .brandbox{display:flex;flex-direction:column;gap:6px}
+html.th-lunaplus .logo{font-size:30px!important;color:#0a246a!important;text-shadow:1px 1px 0 #fff,2px 2px 0 rgba(0,40,120,.15)!important}
+html.th-lunaplus .logo i{color:#e2502c;font-style:normal}
+html.th-lunaplus .tagline{font-size:13.5px;color:#444}
+html.th-lunaplus .live{background:#fff;border:1px solid #7f9db9;border-radius:3px;padding:6px 12px;font-size:13px}
+html.th-lunaplus .built,html.th-lunaplus .top > .neon-btn{padding:10px 18px!important;border-radius:4px!important}
+/* status bar under the main window, like Internet Explorer */
+html.th-lunaplus .xpstatus{display:flex;justify-content:space-between;align-items:center;margin:-1px 0 0;padding:4px 12px 4px 10px;background:linear-gradient(180deg,#f3f1e7,#e3dfcf);border:3px solid #0052e5;border-top:1px solid #b5ae96;border-radius:0 0 8px 8px;font:12px Tahoma,Verdana,sans-serif;color:#222}
+html.th-lunaplus .xpstatus span{display:flex;align-items:center;gap:6px}
+html.th-lunaplus .xpstatus .ok:before{content:"";width:14px;height:14px;border-radius:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect width='14' height='14' rx='2' fill='%23fff' stroke='%237f9db9'/%3E%3Cpath d='M3 7.5l2.5 2.5L11 4' stroke='%231f7a12' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+html.th-lunaplus .xpstatus .zone{border-left:1px solid #b5ae96;padding-left:12px}
+html.th-lunaplus .xpstatus .zone:before{content:"";width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe3ff,#2a7de1 55%,#1a4fa8);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+html.th-lunaplus .top{border-radius:8px 8px 0 0!important}
+/* XP property-sheet tabs */
+html.th-lunaplus .tabs{margin-top:22px;gap:4px;border-bottom:3px solid #0052e5}
+html.th-lunaplus .tabs a{border-radius:6px 6px 0 0!important;border:1px solid #919b9c!important;border-bottom:0!important;background:linear-gradient(180deg,#fff,#ecebe6)!important;color:#0a246a!important;font:bold 13px Tahoma,sans-serif!important;padding:11px 6px!important;box-shadow:none!important}
+html.th-lunaplus .tabs a:hover{border-top:3px solid #e68b2c!important;padding-top:9px!important}
+html.th-lunaplus .tabs a.on{background:#fff!important;border-top:3px solid #e68b2c!important;padding-top:9px!important;color:#000!important}
+/* window titles with an icon, more air inside windows */
+html.th-lunaplus .sec{margin-top:32px!important;padding:7px 12px 7px 34px!important;background:url(../art/logos/metric.webp) 10px center/16px 16px no-repeat,linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%)!important}
+html.th-lunaplus .sec .idx{display:none}
+html.th-lunaplus .cards{padding:20px!important;gap:18px}
+html.th-lunaplus .about,html.th-lunaplus .pcalc{padding:22px 24px!important}
+html.th-lunaplus .how{padding:20px 22px 20px 42px!important}
+html.th-lunaplus .mine{padding:22px!important}
+html.th-lunaplus .srcline,html.th-lunaplus .bar{padding:12px 20px!important}
+html.th-lunaplus #view{padding:0 20px 20px!important}
+html.th-lunaplus #poolView{padding:4px 20px 20px!important}
+html.th-lunaplus .about ul{gap:9px}
+html.th-lunaplus .card.mini{border-radius:4px!important;border:1px solid #9db3d6!important;background:linear-gradient(180deg,#fff 0%,#fff 70%,#f4f7fc 100%)!important}
+html.th-lunaplus .card.mini:hover{border-color:#e68b2c!important;box-shadow:0 0 0 2px rgba(230,139,44,.35)!important}
+/* taskbar: active window + clock */
+@media (min-width:900px){
+html.th-lunaplus .xpbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:32px;z-index:202;pointer-events:none;align-items:center;justify-content:space-between;padding-left:140px}
+html.th-lunaplus .xpbar .task{height:24px;line-height:24px;padding:0 14px 0 30px;min-width:190px;border-radius:3px;color:#fff;font:12px Tahoma,sans-serif;background:url(../art/logos/metric.webp) 8px center/16px no-repeat,linear-gradient(180deg,#1e52b7,#2a65d6 50%,#1d4fb2);box-shadow:inset 1px 1px 2px rgba(0,0,0,.45),inset -1px -1px 0 rgba(255,255,255,.15)}
+html.th-lunaplus .xpbar .tray{height:32px;display:flex;align-items:center;gap:10px;padding:0 16px 0 14px;color:#fff;font:12px Tahoma,sans-serif;background:linear-gradient(180deg,#0c8bec,#16a0f5 10%,#108fe8 50%,#0b77d6);border-left:1px solid #0a5ab4;box-shadow:inset 1px 0 0 #4cb7ff}
+html.th-lunaplus .xpbar .net{width:16px;height:12px;border:1px solid #fff;border-radius:1px;background:linear-gradient(#bfe0ff,#5aa7f0);box-shadow:3px -3px 0 -1px #cfe8ff}
+}
+html.th-lunaplus .top{border-bottom:0!important}
+html.th-lunaplus .xpbar .task{line-height:24px;display:flex;align-items:center}
