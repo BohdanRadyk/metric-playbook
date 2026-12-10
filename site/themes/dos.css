@@ -153,3 +153,10 @@ html.th-dos .about{text-transform:none;font-size:22px}
 html.th-dos .shd{font-size:22px;color:#ffff55}
 html.th-dos .flbl{font-size:18px;color:#a8a8a8}
 html.th-dos .bar2{border:4px double #55ffff;border-top:0;border-bottom:0;margin:0;padding:4px 10px}
+html.th-dos #poolView{border:0;padding:0}
+html.th-dos .pgrp{border:4px double #55ffff;padding:18px 10px 10px;margin-top:-2px}
+html.th-dos .pasof{color:#a8a8a8}
+html.th-dos .chip.r-green{background:#00a800;color:#000!important}
+html.th-dos .chip.r-yellow{background:#ffff55;color:#000!important}
+html.th-dos .chip.r-red{background:#ff5555;color:#000!important}
+@media (max-width:900px){html.th-dos .pgrp{padding:18px 4px 8px}}

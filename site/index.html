@@ -214,6 +214,9 @@
   .bar2{gap:8px;margin-top:-4px}
   .flbl{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--mut);margin-left:6px}
   #fReset{cursor:pointer}
+  .pasof{margin:12px 0 0;color:var(--mut);font-size:.8em}
+  .pgrp{overflow-x:auto}
+  @media (max-width:900px){#poolView td.l{white-space:normal;line-height:1.5}#poolView td.l .chip{white-space:nowrap}#poolView th,#poolView td{padding-left:4px!important;padding-right:4px!important}}
   @media (max-width:900px){.bar2 .seg div{padding:7px 8px;font-size:12px}.flbl{width:100%;margin:4px 0 -4px}}
 
   /* tabs + pages */
@@ -249,7 +252,7 @@
   .cardsetup .setup,.setup{overflow-x:auto}
   @media (max-width:900px){.mfoot{flex-wrap:wrap}.card.mini .tg{margin-left:auto}.q{width:28px;height:28px;font-size:14px;margin-left:8px}.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
-<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos','luna','macos','pocket','matrix','vapor','excel','arcade','cyber','brutal','glass'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=8">');})();</script>
+<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos','luna','macos','pocket','matrix','vapor','excel','arcade','cyber','brutal','glass'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=9">');})();</script>
 </head>
 <body><!-- v3 -->
 
@@ -347,8 +350,18 @@
 
   <!-- ============ POOLS ============ -->
   <div class="page" id="p-pools">
-  <div class="sec"><span class="idx">01</span><h2 id="poolCount">BEST POOLS</h2><span class="q" data-tip="Pools with 5+ tracked farmers that are not high-risk, ranked by what those farmers really earned in the last 30 days. Click a pool to open it on Metric.">?</span><span class="ln"></span></div>
-  <div class="srcline">What tracked farmers earned in each pool · last scan <span class="asof2">…</span></div>
+  <div class="sec"><span class="idx">01</span><h2>WHICH POOLS PAY</h2><span class="ln"></span></div>
+  <div class="about">
+    <p>Metric shows an APR for every pool. This page shows what <b>real farmers actually made</b>. We took every farmer we track and added up their result in each pool over the <b>last 30 days</b>.</p>
+    <ul>
+      <li><b>Making money</b>: pools where farmers ended up in profit. Start looking here</li>
+      <li><b>Break-even</b>: about 0%. Mostly stablecoin pools, where people sit for points, not for profit</li>
+      <li><b>Losing money</b>: farmers lost money here, even if the pool is popular</li>
+      <li><b>Typical range</b> is the range most farmers set in that pool. Use it when you open your position</li>
+      <li>Points are not counted: Metric does not share them. Only pools with 5+ farmers and without high risk are shown</li>
+    </ul>
+    <p class="pasof">Last scan <span class="asof2">…</span> · click a pool to open it on Metric</p>
+  </div>
   <div id="poolView"></div>
   </div>
 
@@ -581,14 +594,21 @@ function detail(w){
 }
 
 function renderPools(){
-  const rows = DATA.pools.filter(p => p.lps >= 5 && p.tier !== 'red' && !isNew(p.c30, p.lpValue)).map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
-  $('#poolCount').textContent = `BEST POOLS · ${rows.length}`;
-  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th class="hide-m" data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.poolret)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th class="hide-m" data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  const rows = DATA.pools.filter(p => p.lps >= 5 && p.tier !== 'red' && !isNew(p.c30, p.lpValue)).map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).filter(p => p.apr != null).sort((a,b) => b.apr - a.apr);
   const dup = {}; rows.forEach(p => { const k = p.pair + p.c; dup[k] = (dup[k] || 0) + 1; });
-  rows.forEach(p => {
-    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))}${dup[p.pair + p.c] > 1 ? ` <span class="chip mono" data-tip="Two pools with the same pair. This is the pool address.">${p.pool.slice(0,6)}</span>` : ''} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono hide-m">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono hide-m">${p.medianWidth==null?'–':'±'+fmtR(p.medianWidth/2)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
+  const head = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th class="hide-m" data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.poolret)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th class="hide-m" data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  const row = p => `<tr class="row"><td class="l">${poolA(p, esc(p.pair))}${dup[p.pair + p.c] > 1 ? ` <span class="chip mono" data-tip="Two pools with the same pair. This is the pool address.">${p.pool.slice(0,6)}</span>` : ''} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono hide-m">${p.lps}</td><td class="big ${p.apr>=0.5?'pos':p.apr<=-0.5?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono hide-m">${p.medianWidth==null?'–':'±'+fmtR(p.medianWidth/2)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
+  const groups = [
+    ['MAKING MONEY', 'Farmers in these pools made at least 0.5% on their money in the last 30 days.', rows.filter(p => p.apr >= 0.5)],
+    ['BREAK-EVEN', 'Between -0.5% and +0.5%. Mostly stablecoin pools where people farm points.', rows.filter(p => p.apr > -0.5 && p.apr < 0.5)],
+    ['LOSING MONEY', 'Farmers in these pools lost at least 0.5% of their money in the last 30 days.', rows.filter(p => p.apr <= -0.5)],
+  ];
+  let h = '';
+  groups.forEach(([t, tip, list], i) => {
+    if (!list.length) return;
+    h += `<div class="sec"><span class="idx">${String(i + 2).padStart(2, '0')}</span><h2>${t} · ${list.length}</h2><span class="q" data-tip="${esc(tip)}">?</span><span class="ln"></span></div>` + '<div class="pgrp">' + head + list.map(row).join('') + '</tbody></table></div>';
   });
-  $('#poolView').innerHTML = h + '</tbody></table>';
+  $('#poolView').innerHTML = h;
 }
 
 
