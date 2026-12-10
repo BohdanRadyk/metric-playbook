@@ -216,6 +216,7 @@
   .bar2{gap:8px;margin-top:-4px}
   .flbl{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--mut);margin-left:6px}
   #fReset{cursor:pointer}
+  .desk{display:none}
   .pasof{margin:12px 0 0;color:var(--mut);font-size:.8em}
   .pgrp{overflow-x:auto}
   @media (max-width:900px){#poolView td.l{white-space:normal;line-height:1.5}#poolView td.l .chip{white-space:nowrap}#poolView th,#poolView td{padding-left:4px!important;padding-right:4px!important}}
@@ -257,6 +258,18 @@
 <script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'luna').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos','luna','bliss','cleanxp','pro','lunaplus','macos','pocket','matrix','vapor','excel','arcade','cyber','brutal','glass'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=10">');})();</script>
 </head>
 <body><!-- v3 -->
+<nav class="desk" aria-label="Shortcuts">
+  <a href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener"><i style="--c:#1d4ed8">M</i><span>Metric</span></a>
+  <a href="https://app.lighter.xyz/?referral=0XSPIVACH" target="_blank" rel="noopener"><i style="--c:#111827">L</i><span>Lighter</span></a>
+  <a href="https://robinhoodchain.lighter.xyz/?referral=0XSPIVACH" target="_blank" rel="noopener"><i style="--c:#16a34a">R</i><span>Lighter Robinhood</span></a>
+  <a href="https://omni.variational.io/?ref=OMNISPIVACH" target="_blank" rel="noopener"><i style="--c:#7c3aed">V</i><span>Variational</span></a>
+</nav>
+<nav class="desk r" aria-label="More shortcuts">
+  <a href="https://entropy.io/?r=spivach" target="_blank" rel="noopener"><i style="--c:#ea580c">E</i><span>Entropy</span></a>
+  <a href="https://app.hyperliquid.xyz" target="_blank" rel="noopener"><i style="--c:#0f766e">H</i><span>Hyperliquid</span></a>
+  <a href="https://x.com/0xSpivach" target="_blank" rel="noopener"><i style="--c:#000">X</i><span>@0xSpivach</span></a>
+  <a href="#scan"><i style="--c:#ca8a04">?</i><span>Scan my wallet</span></a>
+</nav>
 
 <div class="wrap">
   <div class="top">

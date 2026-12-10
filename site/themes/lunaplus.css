@@ -132,7 +132,6 @@ html.th-lunaplus .bar2{margin:0}
 
 /* ---- cleaner Luna: same look, easier to read ---- */
 html.th-lunaplus body{font-size:15px}
-html.th-lunaplus .sec .ln:after{display:none}                 /* window buttons only on the main window */
 html.th-lunaplus .sec h2{font-size:15px}
 html.th-lunaplus .card.mini .apr{font-size:40px;letter-spacing:-.5px!important;line-height:1}
 html.th-lunaplus .card.mini .apr small{font-size:12px;color:#444}
@@ -148,3 +147,26 @@ html.th-lunaplus tbody tr:nth-child(even){background:#f4f7fc}
 html.th-lunaplus td.big{font-size:17px!important;font-weight:800}
 html.th-lunaplus th{font-size:12px!important}
 html.th-lunaplus .pout b,html.th-lunaplus .pout strong{font-size:28px}
+
+/* real XP title-bar buttons: minimize, maximize, close */
+html.th-lunaplus .top:after,html.th-lunaplus .sec .ln:after{content:"";display:block;width:69px;height:21px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2269%22%20height%3D%2221%22%20viewBox%3D%220%200%2069%2021%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236fa5ff%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%232a66e8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b4fd1%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6a07f%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e2502c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8381a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%23fff%22/%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2224.5%22%20y%3D%22.5%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%23fff%22/%3E%3Crect%20x%3D%2229%22%20y%3D%225%22%20width%3D%2211%22%20height%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2229%22%20y%3D%225%22%20width%3D%2211%22%20height%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2248.5%22%20y%3D%22.5%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22url%28%23r%29%22%20stroke%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M53.5%205.5l10%2010M63.5%205.5l-10%2010%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") no-repeat!important;border:0!important;box-shadow:none!important}
+html.th-lunaplus .sec .ln{position:relative}
+html.th-lunaplus .sec .ln:after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+html.th-lunaplus .top:after{right:6px;top:4px}
+/* type details */
+html.th-lunaplus .logo{font:italic 800 26px/1 "Trebuchet MS",Tahoma,sans-serif!important;letter-spacing:-.3px!important}
+html.th-lunaplus .sec h2{font:bold 15px/1.2 "Trebuchet MS",Tahoma,sans-serif!important;text-shadow:1px 1px 0 #0a1e6e!important}
+html.th-lunaplus .card.mini .apr small{font-weight:800;color:#0a246a}
+html.th-lunaplus .card.mini .rk{font:italic 800 14px "Trebuchet MS",Tahoma,sans-serif!important;color:#0a246a}
+html.th-lunaplus .about b{font-weight:800}
+html.th-lunaplus .srcline b,html.th-lunaplus .asof,html.th-lunaplus .asof2{font-weight:700;color:#0a246a}
+/* desktop shortcuts */
+.desk{display:none}
+@media (min-width:1420px){
+html.th-lunaplus .desk{display:grid;position:fixed;left:14px;top:120px;z-index:5;gap:18px;width:84px}
+html.th-lunaplus .desk a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#fff;font:12px/1.2 Tahoma,Verdana,sans-serif;text-align:center;text-shadow:1px 1px 2px #000!important;padding:4px 2px;border:1px dotted transparent}
+html.th-lunaplus .desk a:hover{background:rgba(49,106,197,.45);border-color:#fff}
+html.th-lunaplus .desk i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;font:italic 900 22px "Trebuchet MS",Tahoma,sans-serif;font-style:normal;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--c);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.5)}
+html.th-lunaplus .desk i:after{content:"";position:absolute;left:-3px;bottom:-3px;width:15px;height:15px;border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4 11c0-4 2-6 6-6' stroke='%23215cd8' stroke-width='2' fill='none'/%3E%3Cpath d='M8 2l4 3-4 3z' fill='%23215cd8'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 1px #8a8a8a}
+html.th-lunaplus .desk.r{left:auto;right:14px}
+}
