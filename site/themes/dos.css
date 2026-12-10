@@ -112,3 +112,25 @@ html.th-dos .srcline{font-size:18px}
 html.th-dos .setup table,html.th-dos .cardsetup table{background:#a8a8a8;border-top:2px solid #000}
 html.th-dos .setup th,html.th-dos .cardsetup th{background:#a8a8a8;color:#000;border-bottom:2px solid #000}
 html.th-dos .setup tbody tr:hover,html.th-dos .cardsetup tbody tr:hover{background:#00a8a8}
+html.th-dos .dd{color:#a8a8a8;font-size:.8em;margin-left:6px}
+html.th-dos .card .apr small{font-size:18px}
+html.th-dos tbody tr.row:hover .dd,html.th-dos tbody tr.row.sel .dd{color:#000}
+html.th-dos .cardframe{aspect-ratio:16/9}
+@media (max-width:900px){
+  html.th-dos .card .mfoot{flex-wrap:wrap}
+  html.th-dos .card.mini .tg{margin-left:auto}
+  html.th-dos .setup,html.th-dos .cardsetup{box-shadow:none!important;padding:8px}
+  html.th-dos #view{padding-left:4px;padding-right:4px}
+  html.th-dos .top{flex-wrap:wrap}
+  html.th-dos .top .neon-btn{font-size:18px!important}
+  html.th-dos .tagline{font-size:16px}
+  html.th-dos .apr{font-size:38px}
+  html.th-dos table.mini td,html.th-dos table.mini th{font-size:16px;padding:1px 4px}
+  html.th-dos table.mini .chip.risk{font-size:14px}
+  html.th-dos .setup .ttl{font-size:18px}
+}
+html.th-dos .how{border:4px double #55ffff;background:#0000a8;padding:18px 16px 12px 40px;font-size:20px;margin:0;color:#55ffff}
+html.th-dos .how b{color:#ffff55}
+html.th-dos .how li::marker{content:"■ ";color:#fff}
+html.th-dos .how{text-transform:none}
+@media (max-width:900px){html.th-dos .how{font-size:18px;padding-left:30px}html.th-dos .live,html.th-dos .live b,html.th-dos .live .mut{font-size:17px}}

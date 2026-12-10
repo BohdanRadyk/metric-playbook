@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>metric.meta — how the top Metric farmers farm</title>
 <!-- build 2 -->
-<meta name="description" content="Every Metric LP scanned daily and ranked. See the exact pool, range and hedge of the best farmers and copy it.">
+<meta name="description" content="Metric LPs ranked by what they really earned in the last 30 days. See the exact pool, range and hedge of the best farmers and copy it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="metric.meta — how the top Metric farmers farm">
+<meta property="og:description" content="Metric LPs ranked by what they really earned. See the pool, range and hedge of the best farmers and copy it.">
+<meta property="og:url" content="https://bohdanradyk.github.io/metric-playbook/">
+<meta property="og:image" content="https://bohdanradyk.github.io/metric-playbook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xSpivach">
+<meta name="twitter:title" content="metric.meta — how the top Metric farmers farm">
+<meta name="twitter:description" content="Metric LPs ranked by what they really earned. See the pool, range and hedge of the best farmers and copy it.">
+<meta name="twitter:image" content="https://bohdanradyk.github.io/metric-playbook/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0000a8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -65,6 +77,7 @@
   .card .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .rk{font-family:Orbitron;font-weight:800;font-size:13px;color:var(--yel);text-shadow:0 0 10px rgba(245,255,59,.6);letter-spacing:.1em}
   .apr{font-family:Orbitron;font-weight:800;font-size:34px;color:var(--grn);text-shadow:0 0 16px rgba(57,255,154,.55);line-height:1.1}
+  .dd{font-size:.62em;color:var(--mut);margin-left:4px;font-weight:600;letter-spacing:.04em}
   .apr small{font-family:Rajdhani;font-size:14px;color:var(--mut);font-weight:600;margin-left:6px;text-shadow:none;letter-spacing:.08em}
   .kv{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:5px 0;border-bottom:1px dashed rgba(111,134,166,.18)}
   .kv:last-of-type{border-bottom:0}
@@ -151,6 +164,8 @@
   .mini th{border-bottom:1px solid var(--line)}
   .mini td,.mini th{padding:8px 10px;font-size:14px}
 
+  .how{margin:0;padding:16px 18px 16px 34px;border:1px solid var(--line);background:var(--panel);display:grid;gap:8px;font-size:16px}
+  .how b{color:#fff}
   footer{margin-top:26px;color:var(--mut);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   .empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line)}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:99;background:#070b16;border:1px solid var(--mag);color:var(--txt);padding:10px 16px;font-weight:600;box-shadow:0 0 22px rgba(255,43,214,.35)}
@@ -195,7 +210,7 @@
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   @media (max-width:900px){.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
-<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'').replace(/[^a-z]/g,'');if(['xp','terminal','dos'].indexOf(t)<0)return;document.documentElement.classList.add('th-'+t);var l=document.createElement('link');l.rel='stylesheet';l.href='themes/'+t+'.css?v=1';document.head.appendChild(l);})();</script>
+<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').replace(/[^a-z]/g,'');if(['xp','terminal','dos'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=3">');})();</script>
 </head>
 <body><!-- v3 -->
 
@@ -223,7 +238,7 @@
   </div>
 
   <div class="sec"><span class="idx">04</span><h2 id="sec2">ALL FARMERS</h2><span class="ln"></span></div>
-  <div class="srcline">Data from Metric API, Hyperliquid and Lighter · updated daily</div>
+  <div class="srcline">Data from Metric API, Hyperliquid and Lighter · last scan <span id="asof">…</span></div>
   <div class="bar">
     <div class="seg" id="segTab"><div class="on" data-t="farmers">FARMERS</div><div data-t="pools" data-tip="Pools with 5+ tracked farmers that are not high-risk, ranked by what those farmers actually earned in 30 days">BEST POOLS</div></div>
     <div class="spacer"></div>
@@ -235,6 +250,16 @@
   </div>
   <div id="view"></div>
 
+  <div class="sec"><span class="idx">05</span><h2>HOW WE COUNT</h2><span class="ln"></span></div>
+  <ul class="how">
+    <li><b>Data.</b> Every day we take the Metric LP wallets we know from Metric's public API and read their pools on Ethereum, BNB Chain and Robinhood. Shorts are read from Hyperliquid and Lighter.</li>
+    <li><b>Return.</b> What the farmer really earned in the last 30 days, or since joining if that was later, on the money in pools, compared to just holding the same tokens. The small number next to it (like 21D) is how many days that took. No APR, no projections.</li>
+    <li><b>Top farmers.</b> $10K+ in pools, at least 21 days in, up to 5 pools, no high-risk pools. Low-depo uses the same rules for wallets under $1K with up to 3 pools.</li>
+    <li><b>Risk.</b> Metric's own pool tiers (low / medium / high) and the pool's curator. Pools that are not in Metric's public list count as high risk.</li>
+    <li><b>Hedged.</b> We look for shorts of the same tokens from the same wallet on Hyperliquid and Lighter. Shorts on other exchanges or other wallets can't be seen, so NO means we didn't find one.</li>
+    <li><b>Not included.</b> Metric points and gas costs. Numbers move every day, so check the wallet on Metric before you copy it. Not financial advice.</li>
+  </ul>
+
   <footer><span id="updated"></span><span>Data: Metric API + Hyperliquid + Lighter · not financial advice · built by <a href="https://x.com/0xSpivach" target="_blank" rel="noopener">@0xSpivach</a></span></footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -245,7 +270,9 @@ const $ = s => document.querySelector(s);
 const STABLE = new Set(['USDC','USDT','USDG','USDE','SUSDE','DAI','USD1','FDUSD']);
 const YEAR = 31536000, MIN_CAPSEC = 1000 * 86400 * 3;
 const TIP = {
-  apr: 'How much every $100 in the pool earned over the last 30 days, on top of just holding the tokens. Metric points are extra on top.',
+  apr: 'What the farmer really earned on the money in pools over the last 30 days, or since joining if that was later, on top of just holding the tokens. The small number is how many days that took. Metric points are extra on top.',
+  days: 'How many days of the last 30 this money was in the pools. The % is what it earned in that time, not a projection.',
+  poolret: 'What the farmers in this pool earned on their money over the last 30 days, or since they joined, on top of just holding the tokens.',
   fresh: 'In the pool for less than 7 days, too early to judge the result.',
   profit: 'Dollars made in the last 30 days compared to simply holding the same tokens.',
   money: 'How much money this farmer has in Metric pools right now.',
@@ -254,7 +281,7 @@ const TIP = {
   hedge: 'Where the farmer shorts the same tokens to cover the price: LIGHTER or HL (Hyperliquid). NO = no short found there (could be on Variational or another wallet).',
   rating: 'TOP = 3%+ in 30 days · GOOD = 1.2%+ · OK = above 0% · LOSING = below 0% · NEW = less than 7 days in the pool.',
   diff: 'How hard the setup is to copy. EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools.',
-  est: 'Estimate: this wallet was scanned before exact capital-time data was collected, so the % is rough. It gets exact after the next daily scan.',
+  est: 'Rough estimate: Metric did not return how long the money was in the pools, so this is profit divided by the money in pools now. Not used in TOP FARMERS.',
   gas: 'Ethereum gas is expensive. With small amounts, fees can eat the profit. BNB Chain and Robinhood are much cheaper.',
 };
 const money = (v, sign=false) => {
@@ -308,13 +335,16 @@ const fmtTok = x => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(2) : x.toPrecis
 let CAP = 1000;
 let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null, openCard = null;
 
-// return over the last 30 days on time-weighted capital (not annualized)
-const MONTH = 30 * 86400, MIN_DAYS = 7;
+// what the farmer actually earned in the last 30 days (or since joining), on the money they had in pools
+const MONTH = 30 * 86400, MIN_DAYS = 7, TOP_DAYS = 21;
+const daysIn = (capSec, value) => capSec && value > 0 ? Math.min(30, capSec / (value * 86400)) : null;
 function yearly(net, capSec, value){
-  if (capSec && capSec >= MIN_CAPSEC) return net / capSec * MONTH * 100;
-  if (!capSec && value > 0) return net / value * 100;
-  return null;
+  let r = null;
+  if (capSec && capSec >= MIN_CAPSEC) r = net / capSec * daysIn(capSec, value) * 86400 * 100;
+  else if (!capSec && value > 0) r = net / value * 100;
+  return r != null && r < -100 ? null : r;   // a loss above 100% is a data glitch, not a real result
 }
+const dTxt = d => d == null ? '' : `<small class="dd">${Math.round(d)}D</small>`;
 const isNew = (capSec, value) => !!(capSec && value > 0 && capSec / (value * 86400) < MIN_DAYS);
 function rating(apr){
   if (apr == null) return ['NEW','t-ok'];
@@ -344,13 +374,13 @@ function prep(){
   W = DATA.wallets.map(w => {
     const main = [...w.p].sort((a,b)=>b.v-a.v)[0];
     const earner = [...w.p].sort((a,b)=>(b.n30||0)-(a.n30||0))[0];
-    return {...w, main, earner, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: isNew(w.c30, w.v) ? null : yearly(w.n30, w.c30, w.v), fresh: isNew(w.c30, w.v), est: !w.c30};
+    return {...w, main, earner, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: isNew(w.c30, w.v) ? null : yearly(w.n30, w.c30, w.v), days: daysIn(w.c30, w.v), fresh: isNew(w.c30, w.v), est: !w.c30};
   });
 }
 
 function renderCards(){
   const copyable = (w, max) => w.p.length <= max && !isRed(w.main) && !isRed(w.earner);
-  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0 && copyable(w, 5)).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && !w.est && w.days >= TOP_DAYS && w.apr != null && w.n30 > 0 && copyable(w, 5)).sort((a,b)=>b.apr-a.apr).slice(0,3);
   $('#cards').innerHTML = best.length ? best.map((w,i)=>cardHtml(w,i,'top')).join('') : '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>';
   $('#cardsSetup').innerHTML = cardSetup(best, 'top');
 }
@@ -365,13 +395,13 @@ const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${
 
 function renderFarmers(){
   const rows = filtered();
-  $('#sec2').textContent = `ALL FARMERS · ${rows.length}`;
+  $('#sec2').textContent = `ALL FARMERS · ${rows.length} SHOWN`;
   if (!rows.length) { $('#view').innerHTML = '<div class="empty">NO FARMERS MATCH THESE FILTERS</div>'; return; }
   let h = `<table><thead><tr><th class="l hide-m">#</th><th class="l">FARMER</th>${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit','hide-m')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
   rows.slice(0,300).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
     h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono hide-m">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l hide-m">${isRed(w.main) || isRed(w.earner) ? `<span class="tag t-hard" data-tip="Profit comes from high-risk pools (often meme tokens with no curator). Hard to repeat, so this farmer is not in TOP FARMERS.">RISKY</span>` : `<span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span>`}</td>
-      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est?'<sup class="est">EST</sup>':'')}</td><td class="hide-m">${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
+      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est ? `<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>` : (w.apr != null ? dTxt(w.days) : ''))}</td><td class="hide-m">${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
       <td class="l hide-m mpc"><span class="mp">${isRed(w.main) ? `<span class="rdot" data-tip="${riskOf(w.main).unlisted ? 'Pool is not in Metric\'s public list, treat as high risk' : 'High-risk pool: Metric\'s red tier, no curator'}">●</span>` : ''}${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
@@ -424,7 +454,7 @@ function detail(w){
   let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th class="hide-m">RANGE</th><th class="hide-m">PROFIT 30D</th><th>RETURN 30D</th></tr></thead><tbody>`;
   [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
     const fr = isNew(p.c30, p.v), apr = fr ? null : yearly(p.n30, p.c30, p.v);
-    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono">${money(p.v)}</td><td class="mono hide-m">${rangeTxt(p)}</td><td class="hide-m">${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${fr ? 'NEW' : pctTxt(apr)}</td></tr>`;
+    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono">${money(p.v)}</td><td class="mono hide-m">${rangeTxt(p)}</td><td class="hide-m">${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${fr ? 'NEW' : pctTxt(apr) + (apr != null && p.c30 ? dTxt(daysIn(p.c30, p.v)) : '')}</td></tr>`;
   });
   tbl += '</tbody></table>';
   return `<div class="setup">
@@ -444,9 +474,10 @@ function detail(w){
 function renderPools(){
   const rows = DATA.pools.filter(p => p.lps >= 5 && p.tier !== 'red' && !isNew(p.c30, p.lpValue)).map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
   $('#sec2').textContent = `BEST POOLS · ${rows.length}`;
-  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th class="hide-m" data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.apr)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th class="hide-m" data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th class="hide-m" data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.poolret)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th class="hide-m" data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  const dup = {}; rows.forEach(p => { const k = p.pair + p.c; dup[k] = (dup[k] || 0) + 1; });
   rows.forEach(p => {
-    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono hide-m">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono hide-m">${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
+    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))}${dup[p.pair + p.c] > 1 ? ` <span class="chip mono" data-tip="Two pools with the same pair. This is the pool address.">${p.pool.slice(0,6)}</span>` : ''} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono hide-m">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono hide-m">${p.medianWidth==null?'–':'±'+fmtR(p.medianWidth/2)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
   });
   $('#view').innerHTML = h + '</tbody></table>';
 }
@@ -457,7 +488,7 @@ function cardHtml(w, i, where){
   const [ht, hc] = hedgeTxt(w), d = difficulty(w), on = openCard && openCard.a === w.a && openCard.where === where;
   return `<div class="card mini ${on?'sel':''}" data-card="${w.a}" data-where="${where}">
       <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:11px">${short(w.a)}</span></div>
-      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ 30D</small></div><div class="mprof">${where === 'low' && w.apr != null ? `<span class="pos">+$${Math.round(w.apr * 10)}</span><i class="lbl">ON $1K / 30D</i>` : `${pnl(w.n30)}<i class="lbl">PROFIT 30D</i>`}</div></div>
+      <div class="mrow"><div class="apr">${pctTxt(w.apr)}<small data-tip="${esc(TIP.days)}">IN ${Math.round(w.days)} DAYS</small></div><div class="mprof">${where === 'low' && w.apr != null ? `<span class="pos">+$${Math.round(w.apr * 10)}</span><i class="lbl">ON EVERY $1K</i>` : `${pnl(w.n30)}<i class="lbl">PROFIT</i>`}</div></div>
       <div class="mfoot"><span data-tip="The pool that made most of the profit">${poolA(w.earner || w.main, esc((w.earner || w.main).pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? 'HIDE ▴' : 'COPY SETUP →'}</span></div>
     </div>`;
 }
@@ -467,7 +498,7 @@ function cardSetup(list, where){
   return `<div class="cardsetup">${detail(w)}</div>`;
 }
 function renderLow(){
-  const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && w.apr != null && w.n30 > 0 && w.p.length <= 3 && !isRed(w.main) && !isRed(w.earner)).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && !w.est && w.days >= TOP_DAYS && w.apr != null && w.n30 > 0 && w.p.length <= 3 && !isRed(w.main) && !isRed(w.earner)).sort((a,b)=>b.apr-a.apr).slice(0,3);
   $('#lowCards').innerHTML = low.length ? low.map((w,i)=>cardHtml(w,i,'low')).join('') : '<div class="empty">NO SMALL FARMERS SCANNED YET — MORE EVERY NIGHT</div>';
   $('#lowSetup').innerHTML = cardSetup(low, 'low');
 }
@@ -597,7 +628,7 @@ async function runMine(){
   $('#myGo').disabled = true;
   try {
     const m = await scanMine(addr);
-    m.apr = yearly(m.n30, m.c30, m.v);
+    m.apr = yearly(m.n30, m.c30, m.v); m.days = daysIn(m.c30, m.v);
     const pool = W.filter(w => w.apr != null).map(w => w.apr);
     if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
     if (!m.p.length) { $('#myOut').innerHTML = `<div class="scanning">▸ No liquidity on Metric for ${short(addr)} right now${m.n30 ? ` (closed pools made ${pnl(m.n30)} in 30 days)` : ''}. Pick a setup above and <a href="${REF}" target="_blank" rel="noopener">start farming ↗</a></div>`; $('#myGo').disabled = false; return; }
@@ -609,7 +640,7 @@ function renderMine(example){
   const m = example || MY;
   $('#myOut').innerHTML = `<div class="mycard ${example ? 'example' : ''}">
     ${example ? '<div class="exlabel">EXAMPLE · top farmer</div>' : ''}
-    <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1" title="Farmer card" scrolling="no"></iframe></div>
+    <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1${window.THEME === 'dos' ? '&tpl=dos' : ''}" title="Farmer card" scrolling="no"></iframe></div>
     ${example ? '<div class="excap">Paste your wallet above to get your own card for 𝕏</div>' : `<div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD</button><button class="iconbtn" id="myLook" data-tip="Another look">↻</button></div>`}
   </div>`;
   const fr = $('#cardFrame');
@@ -709,7 +740,9 @@ fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; prep();
   const hrs = Math.max(0, Math.round((Date.now() - d.generatedAt) / 3600000));
   $('#live').innerHTML = `<b>${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')}</b> farmers <span class="mut">· updated daily</span>`;
-  $('#updated').textContent = `Last scan ${new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC')} · ${d.totals.scanned.toLocaleString()} scanned`;
+  const asOf = new Date(d.generatedAt).toUTCString().slice(5, 22).replace(/ (\d\d:\d\d)$/, ', $1') + ' UTC';
+  $('#updated').textContent = `Last scan ${asOf} · ${d.totals.scanned.toLocaleString('en-US')} wallets checked, ${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')} farming now`;
+  $('#asof').textContent = asOf;
   render();
   let sv = ''; try { sv = localStorage.getItem('mp_addr') || ''; } catch {}
   if (/^0x[0-9a-f]{40}$/.test(sv)) { $('#myAddr').value = sv; runMine(); } else renderExample();

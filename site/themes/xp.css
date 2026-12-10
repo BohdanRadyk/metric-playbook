@@ -112,3 +112,4 @@ html.th-xp .scanning{color:#000}
 html.th-xp footer{color:#fff;background:transparent}
 html.th-xp footer a{color:#fff}
 @media (max-width:900px){html.th-xp .sec .ln:after,html.th-xp .top:after{display:none}}
+html.th-xp .how{list-style:square}

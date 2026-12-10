@@ -6,7 +6,10 @@ import { loadPools, discover, scanWallet, hedgeCheck, log, CHAIN_BY_ID } from ".
 const BUDGET_MIN = Number(process.env.BUDGET_MINUTES || 300); // stay under the 6h Actions limit
 const HEDGE_MIN_VALUE = Number(process.env.HEDGE_MIN_VALUE || 1000);
 const SITE_MIN_VALUE = Number(process.env.SITE_MIN_VALUE || 50);
-const RESCAN_HOURS = Number(process.env.RESCAN_HOURS || 20);
+// QUICK=1: a few-hours refresh of wallets that matter most (money in pools), no discovery of new wallets
+const QUICK = process.env.QUICK === "1";
+const QUICK_MIN_VALUE = Number(process.env.QUICK_MIN_VALUE || 3000);
+const RESCAN_HOURS = Number(process.env.RESCAN_HOURS || (QUICK ? 5 : 20));
 const started = Date.now();
 const timeLeft = () => BUDGET_MIN * 60000 - (Date.now() - started);
 
@@ -22,13 +25,13 @@ const poolIndex = Object.fromEntries(pools.map((p) => [p.address, p]));
 await writeFile("data/pools.json", JSON.stringify(pools));
 log(`pools: ${pools.length}`);
 
-await discover(pools, state);
+if (!QUICK) await discover(pools, state);
 await writeFile("data/state.json", JSON.stringify(state));
 log(`known wallets: ${Object.keys(state.wallets).length}`);
 
 // Order: never scanned first, then wallets that had value last time, then oldest scan.
 const queue = Object.entries(state.wallets)
-  .filter(([, w]) => Date.now() - (w.lastScanned || 0) > RESCAN_HOURS * 3600000)
+  .filter(([a, w]) => Date.now() - (w.lastScanned || 0) > RESCAN_HOURS * 3600000 && (!QUICK || (results[a]?.value || 0) >= QUICK_MIN_VALUE))
   .sort(([a, wa], [b, wb]) => {
     const na = wa.lastScanned ? 1 : 0, nb = wb.lastScanned ? 1 : 0;
     if (na !== nb) return na - nb;

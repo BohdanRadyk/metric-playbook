@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Card lab · metric.meta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{--bg:#0b0d12;--panel:#141821;--line:#262c38;--txt:#e8edf3;--mut:#8a94a6;--acc:#ff2d4b}
@@ -50,6 +50,27 @@
   .t-rcpt .art-img{right:auto;left:0}
   .card .in,.card .paper,.card .frame{z-index:2}
   .has-art.t-pnl .bars,.has-art.t-pnl .art,.has-art.t-wrap .b1{display:none}
+  /* DOS */
+  .t-dos{background:#0000a8;font-family:VT323,"Courier New",monospace;color:#55ffff;text-transform:uppercase}
+  .t-dos .bar{position:absolute;left:0;right:0;height:46px;background:#00a8a8;color:#000;font-size:32px;line-height:46px;padding:0 26px;display:flex;justify-content:space-between;z-index:3}
+  .t-dos .bar.tb{top:0} .t-dos .bar.bb{bottom:0;font-size:28px}
+  .t-dos .bar b{font-weight:normal;color:#a80000}
+  .t-dos .bb span i{font-style:normal;color:#fff;background:#000;padding:0 4px;margin-right:2px}
+  .t-dos .win{position:absolute;left:30px;right:30px;top:76px;bottom:76px;border:6px double #55ffff;z-index:2}
+  .t-dos .wt{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#55ffff;color:#000;font-size:32px;line-height:36px;padding:0 14px;white-space:nowrap}
+  .t-dos .in{position:absolute;left:34px;top:30px;width:560px;bottom:24px;display:flex;flex-direction:column}
+  .t-dos .cmd{font-size:28px;color:#a8a8a8}
+  .t-dos .pre{font-size:56px;line-height:1;color:var(--a);margin-top:14px}
+  .t-dos .hero{font-size:170px;line-height:.82;color:#fff;margin-top:4px;white-space:nowrap}
+  .t-dos .hero.neg{color:#ff5555}
+  .t-dos .sub{font-size:30px;color:#55ffff;margin-top:10px;white-space:nowrap}
+  .t-dos .rows{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+  .t-dos .rw{display:flex;font-size:31px;line-height:1}
+  .t-dos .rw span{color:#55ffff;white-space:nowrap}
+  .t-dos .rw i{flex:1;border-bottom:3px dotted #5555ff;margin:0 10px 9px}
+  .t-dos .rw b{font-weight:normal;color:#fff;white-space:nowrap}
+  .t-dos .rw b.neg{color:#ff5555} .t-dos .rw b.pos{color:#55ff55}
+  .t-dos .art-img{top:100px;right:58px;width:470px;height:478px;border:4px solid #55ffff;object-fit:cover;object-position:right center;image-rendering:pixelated}
   /* T0 HERO ART */
   .t-hero{background:#0b0b0e;font-family:Inter}
   .t-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 500px at 75% 40%,var(--a20),transparent 65%),radial-gradient(500px 300px at 0% 0%,var(--a9),transparent 70%)}
@@ -202,15 +223,18 @@ const sgn = x => (x >= 0 ? '+' : '') ;
 let numStyle = 'split';
 const NUMS = [['split','Big split'],['chrome','Chrome'],['bars','Bars'],['badges','Badges']];
 let DATA, W = [], cur = null, tpl = 'hero', hero = 'ret', acc = '#ff2d4b';
-const TPL = [['hero','Hero art'],['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
+const TPL = [['dos','DOS'],['hero','Hero art'],['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
 const HERO = [['ret','Return 30D'],['pnl','Profit 30D'],['rank','Top % rank'],['size','In pools']];
 const ACC = ['#ff2d4b','#ff5a36','#39ff9a','#00f0ff','#ff2bd6','#f5ff3b','#84e0f7','#ff7a1a','#a78bfa'];
 
 function pct(arr, x){ return Math.round(arr.filter(v => v < x).length / arr.length * 100); }
+// same rule as the main site: what was really earned in the last 30 days (or since joining)
+const daysIn = x => x.c30 && x.v > 0 ? Math.min(30, x.c30 / (x.v * 86400)) : null;
+const realRet = x => x.c30 ? x.n30 / x.c30 * daysIn(x) * 86400 * 100 : x.n30 / (x.v || 1) * 100;
 function model(w){
-  const ret = w.c30 ? w.n30 / w.c30 * 30 * 86400 * 100 : w.n30 / (w.v || 1) * 100;
-  const vol = W.filter(x => x.c30 && x.v >= 1000);
-  const rets = vol.map(x => x.n30 / x.c30 * 30 * 86400 * 100);
+  const ret0 = realRet(w), retBad = ret0 < -100, ret = retBad ? 0 : ret0, days = daysIn(w);
+  const vol = W.filter(x => x.c30 && x.v >= 1000 && daysIn(x) >= 7);
+  const rets = vol.map(realRet);
   const beat = pct(rets, ret);
   const top1 = [...w.p].sort((a,b) => (b.n30||0) - (a.n30||0))[0];
   const earner = top1 && top1.n30 > 0 ? top1 : null;
@@ -218,18 +242,22 @@ function model(w){
   const chains = [...new Set(w.p.map(p => CH[p.c]))];
   const hedged = w.h && w.h.s >= 0.8, venues = new Set();
   if (w.h && w.h.tok) Object.values(w.h.tok).forEach(t => t.ratio >= .3 && (t.venues||[]).forEach(v => venues.add(VEN[v] || v)));
-  return {a: w.a, v: w.v, n30: w.n30, ret, hs: w.h && w.h.s != null ? Math.min(1, w.h.s) : 0, sizeTop: Math.max(1, 100 - pct(W.map(x => x.v), w.v)), top: Math.max(1, 100 - beat), pools: w.p.length, chains, earner, main, hedged, venues: [...venues]};
+  return {a: w.a, v: w.v, n30: w.n30, ret, retBad, days, hs: w.h && w.h.s != null ? Math.min(1, w.h.s) : 0, sizeTop: Math.max(1, 100 - pct(W.map(x => x.v), w.v)), top: Math.max(1, 100 - beat), pools: w.p.length, chains, earner, main, hedged, venues: [...venues]};
 }
+const perTxt = m => m.days && m.days < 29.5 ? `in ${Math.round(m.days)} days` : 'in 30 days';
+const SITE = 'https://bohdanradyk.github.io/metric-playbook/';
 function heroOf(m){
-  if (hero === 'pnl') return [$('#oUsd').checked ? (m.n30 >= 0 ? '+' : '') + money(m.n30) : (m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'profit in 30 days'];
+  if (m.retBad && (hero === 'ret' || hero === 'rank')) hero = 'size';
+  if (hero === 'pnl') return [$('#oUsd').checked ? (m.n30 >= 0 ? '+' : '') + money(m.n30) : (m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'profit ' + perTxt(m)];
   if (hero === 'rank') return ['TOP ' + m.top + '%', 'of Metric farmers this month'];
   if (hero === 'size') return [$('#oUsd').checked ? money(m.v) : m.pools + ' pools', $('#oUsd').checked ? 'in Metric pools' : 'farming on Metric'];
-  return [(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'return in 30 days'];
+  return [(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'return ' + perTxt(m)];
 }
 function stats(m){
   const s = [];
-  if (hero !== 'ret') s.push([(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'RETURN 30D']);
-  if (hero !== 'rank' && m.top <= 50) s.push(['TOP ' + m.top + '%', 'RANK']);
+  if (hero !== 'ret' && !m.retBad) s.push([(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', m.days && m.days < 29.5 ? `RETURN · ${Math.round(m.days)}D` : 'RETURN 30D']);
+  if (hero !== 'rank' && m.top <= 50 && !m.retBad) s.push(['TOP ' + m.top + '%', 'RANK']);
+  if (m.retBad && hero !== 'pnl') s.push([(m.n30 >= 0 ? '+' : '') + money(m.n30), 'PROFIT 30D']);
   if (hero !== 'size' && $('#oUsd').checked) s.push([money(m.v), 'IN POOLS']);
   if ($('#oPool').checked) s.push(m.earner ? [m.earner.pair, 'BEST POOL'] : [m.main.pair, 'MAIN POOL']);
   if ($('#oHedge').checked) s.push([m.hedged ? (m.venues[0] || 'YES') : 'NO', 'HEDGED']);
@@ -245,7 +273,8 @@ function accVars(){
 }
 let ART = {src: null, img: null, fx: 'holo', cache: {}, preset: 'girl1'};
 const PRESETS = [['girl1','Girl 1'],['girl2','Girl 2'],['girl3','Girl 3'],['girl4','Girl 4'],['girl5','Girl 5'],['girl6','Girl 6'],['girl7','Girl 7'],['bull','Bull'],['bear','Bear'],['none','No art']];
-const FX = [['holo','Holo'],['glitch','Red / cyan'],['duo','Duotone'],['orig','Original']];
+const FX = [['ega','EGA pixels'],['holo','Holo'],['glitch','Red / cyan'],['duo','Duotone'],['orig','Original']];
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function artData(){
   if (!ART.img) return null;
   const key = ART.fx + acc; if (ART.cache[key]) return ART.cache[key];
@@ -260,6 +289,9 @@ function artData(){
         let r = 12 + (ar - 12) * t, gg = 15 + (ag - 15) * t, bb = 19 + (ab - 19) * t; r += (255 - r) * hi * .7; gg += (255 - gg) * hi * .7; bb += (255 - bb) * hi * .7;
         const mesh = ((x + y) % 18 < 1.4 || (x - y + 4000) % 18 < 1.4) ? .22 * t : 0;
         px[i] = r + (255 - r) * mesh; px[i+1] = gg + (255 - gg) * mesh; px[i+2] = bb + (255 - bb) * mesh; }
+      else if (ART.fx === 'ega') { const bx = (x >> 2) & 3, by = (y >> 2) & 3, th = BAYER[by * 4 + bx] / 16 - .47;
+        const lv = Math.max(0, Math.min(3, Math.round(Math.pow(L, .85) * 3 + th))), c = lv === 0 ? [0,0,24] : lv === 1 ? [0,0,168] : lv === 2 ? [ar,ag,ab] : [255,255,255];
+        px[i] = c[0]; px[i+1] = c[1]; px[i+2] = c[2]; }
       else if (ART.fx === 'mono') { px[i] = px[i+1] = px[i+2] = L * 255; }
       else if (ART.fx === 'duo') { px[i] = 6 + (ar - 6) * L; px[i+1] = 7 + (ag - 7) * L; px[i+2] = 12 + (ab - 12) * L; }
       else { const xl = Math.max(0, x - sh), xr = Math.min(W2 - 1, x + sh); const iL = (y * W2 + xl) * 4, iR = (y * W2 + xr) * 4;
@@ -273,6 +305,7 @@ function artData(){
     for (let k = 0; k < 22; k++) { const y = (k * 97) % H2, x0 = (k * 211) % (W2 * .55); g.strokeStyle = `rgba(${sr},${sg},${sb},${.08 + (k % 4) * .05})`; g.lineWidth = 1 + (k % 3); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 220 + (k % 5) * 60, y - 6); g.stroke(); }
   }
   // fade into the card on the inner edge
+  if (ART.fx === 'ega') return ART.cache[key] = cv.toDataURL('image/png');
   g.globalCompositeOperation = 'destination-in';
   const gr = g.createLinearGradient(0, 0, W2 * .45, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
   g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
@@ -338,6 +371,13 @@ function cardRaw(t, m){
     <div class="per">Last 30 days on Metric</div>
     <div class="hero">${heroBlock}</div><div class="sub">${sb[0].toUpperCase() + sb.slice(1)}</div>
     ${gridBlock}</div></div>`; }
+  if (t === 'dos') { const [hv, sb] = heroOf(m), top = /^TOP /.test(hv), body = hv.replace(/^TOP /, ''), neg = /^[-−]/.test(body);
+    const rows = st.slice(0, 4).map(([v, l]) => `<div class="rw"><span>${l}</span><i></i><b class="${/^[-−]/.test(v) ? 'neg' : /^\+/.test(v) ? 'pos' : ''}">${v}</b></div>`).join('');
+    return `<div class="card t-dos" style="${style}">
+    <div class="bar tb"><span>METRIC<b>.</b>META</span><span>${ad}</span></div>
+    <div class="win"><div class="wt">FARMER REPORT · LAST 30 DAYS</div>
+      <div class="in"><div class="cmd">C:\\METRIC&gt; SCAN ${ad || 'WALLET'}</div>${top ? '<div class="pre">TOP</div>' : '<div class="pre">&nbsp;</div>'}<div class="hero ${neg ? 'neg' : ''}" style="${body.length > 6 ? 'font-size:' + Math.max(96, Math.round(170 * 6 / body.length)) + 'px' : ''}">${body}</div><div class="sub">${sb}</div><div class="rows">${rows}</div></div></div>
+    <div class="bar bb"><span><i>1</i>HELP <i>2</i>SCAN <i>3</i>COPY <i>4</i>HEDGE <i>10</i>QUIT</span><span>METRIC.META</span></div></div>`; }
   if (t === 'hud') return `<div class="card t-hud" style="${style}"><div class="frame"></div><div class="in">
     <div class="top"><span>METRIC <i>//</i> FARMER</span><span class="addr">${ad}</span></div>
     <div class="lbl">${sub.toUpperCase()}</div><div class="hero">${h}</div>
@@ -410,13 +450,15 @@ $('#dl').onclick = async () => {
 addEventListener('resize', draw);
 const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b'],['bull','#39ff9a']];
 const BEAR = ['bear','#ff2d4b'];
+const FORCE_TPL = new URLSearchParams(location.search).get('tpl') === 'dos' ? 'dos' : null;
+const DOS_LOOKS = [['girl6','#55ffff'],['girl7','#ffff55'],['girl4','#ff55ff'],['bull','#55ff55']], DOS_BEAR = ['bear','#ff5555'];
 let lookIdx = Math.floor(Math.random() * APPROVED.length);
-function applyLook(i){ const list = cur && model(cur).ret < 0 ? [BEAR, ...APPROVED] : APPROVED; lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = 'holo'; numStyle = 'split'; tpl = 'hero'; loadPreset(pr); }
+function applyLook(i){ const neg = cur && model(cur).ret < 0, list = FORCE_TPL ? (neg ? [DOS_BEAR, ...DOS_LOOKS] : DOS_LOOKS) : (neg ? [BEAR, ...APPROVED] : APPROVED); lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = FORCE_TPL ? 'ega' : 'holo'; numStyle = 'split'; tpl = FORCE_TPL || 'hero'; loadPreset(pr); }
 const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.body.classList.add('embed');
 window.setWallet = w => { cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; if (model(w).ret < 0) applyLook(0); opts(); draw(); };
 window.reroll = () => applyLook(lookIdx + 1);
-window.shareText = () => { const m = model(cur); return m.top <= 50 ? `Top ${m.top}% of @metricxyz farmers this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days\n\nWhere are you?` : `My @metricxyz farm this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days across ${m.pools} pool${m.pools > 1 ? 's' : ''}`; };
+window.shareText = () => { const m = model(cur); if (m.retBad) return `My @metricxyz farm 👾\n${m.pools} pool${m.pools > 1 ? 's' : ''}, ${money(m.v)} in\n\nCheck your wallet: ${SITE}`; return m.top <= 50 ? `Top ${m.top}% of @metricxyz farmers this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% ${perTxt(m)}\n\nWhere are you? Check your wallet: ${SITE}` : `My @metricxyz farm this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% ${perTxt(m)} across ${m.pools} pool${m.pools > 1 ? 's' : ''}\n\nCheck your wallet: ${SITE}`; };
 window.downloadCard = () => $('#dl').click();
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; W = d.wallets.filter(w => w.p && w.p.length && !w.p.every(p => p.pair.split('/').every(s => STABLE.has(s.toUpperCase()))));

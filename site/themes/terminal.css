@@ -97,3 +97,4 @@ html.th-terminal .toast{background:#ffb000;color:#000;border:0}
 html.th-terminal .cardframe{border:1px solid #ffb000}
 html.th-terminal footer{color:#9a7a3a;font-size:11px;border-top:1px solid #3a2a00;padding-top:8px}
 @media (max-width:900px){html.th-terminal .card{border-right:0;border-bottom:1px solid #3a2a00}}
+html.th-terminal .how{list-style:square}
