@@ -168,7 +168,10 @@
   .mine-in{display:flex;gap:10px;flex-wrap:wrap}
   .mine-in input{flex:1;min-width:240px;background:#03060c;border:1px solid var(--cyan);color:#fff;font:600 15px "JetBrains Mono";padding:10px 12px;outline:none}
   .scanning{margin-top:14px;font-family:"JetBrains Mono";color:var(--cyan)}
-  .mycard{margin-top:16px;display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+  .mycard{margin:18px auto 0;max-width:880px;display:flex;flex-direction:column;gap:14px}
+  .mycard .myact{display:flex;gap:10px;align-items:center;justify-content:center}
+  .iconbtn{width:42px;height:42px;border:1px solid var(--line);background:transparent;color:var(--cyan);font-size:20px;cursor:pointer}
+  .iconbtn:hover{border-color:var(--cyan)}
   .cardframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5)}
   .cardframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
   .persona{position:relative;padding:22px;border:1px solid var(--mag);background:linear-gradient(135deg,rgba(255,43,214,.14),rgba(0,240,255,.07));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
@@ -595,15 +598,8 @@ function renderMine(){
   const ch = new Set(m.p.map(p=>p.c)).size;
   $('#myOut').innerHTML = `<div class="mycard">
     <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1" title="Your farmer card" scrolling="no"></iframe></div>
-    <div class="mystats">
-      <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(m.v)}</span></div>
-      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${ch} chain${ch>1?'s':''}</span></div>
-      <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
-      <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
-      <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NO'}</span></div>
-      <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button><button class="pill" id="myLook">↻ NEW LOOK</button></div>
-      <div class="mut" style="font-size:13px;margin-top:8px">Download the card, then attach it to your post</div>
-    </div></div>`;
+    <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD</button><button class="iconbtn" id="myLook" data-tip="Another look">↻</button></div>
+  </div>`;
   const fr = $('#cardFrame');
   const send = () => { try { fr.contentWindow.setWallet(m); } catch {} };
   window.addEventListener('message', function on(e){ if (e.data && e.data.type === 'mm-card-ready' && e.source === fr.contentWindow) { send(); window.removeEventListener('message', on); } });
