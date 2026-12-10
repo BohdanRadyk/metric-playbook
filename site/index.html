@@ -85,6 +85,9 @@
 
   .pos{color:var(--grn)} .neg{color:var(--red)} .mut{color:var(--mut)}
   .rdot{color:var(--red);margin-right:6px;font-size:11px;cursor:help}
+  .copyaddr{color:var(--txt);letter-spacing:0;cursor:pointer;border-bottom:1px dashed var(--mut)}
+  .copyaddr:hover{color:var(--cyan);border-color:var(--cyan)}
+  .copyaddr i{font-style:normal;font-size:12px;color:var(--mut)}
   .chip.risk{font-family:Orbitron;font-size:9px;letter-spacing:.1em;font-weight:600}
   .r-green{color:var(--grn)!important;border-color:rgba(57,255,154,.5)!important}
   .r-yellow{color:var(--yel)!important;border-color:rgba(245,255,59,.5)!important}
@@ -410,7 +413,7 @@ function detail(w){
   });
   tbl += '</tbody></table>';
   return `<div class="setup">
-    <div class="ttl">▸ SETUP // <span class="mono" style="color:var(--txt);letter-spacing:0">${short(w.a)}</span> <span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
+    <div class="ttl">▸ SETUP // <span class="mono copyaddr" data-copyaddr="${w.a}" data-tip="Click to copy the full address">${short(w.a)} <i>⧉</i></span> <span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></div>
     <div class="calc"><label>YOUR CAPITAL $</label><input id="capIn" type="number" min="50" step="50" value="${CAP}" data-stop><span class="hint">Steps below recalculate for your amount</span></div>
     <div class="steps">${steps.map(([cls, t], i) => `<div class="st ${cls}"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
     <div class="pills">
