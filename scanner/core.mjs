@@ -166,7 +166,14 @@ export async function scanWallet(addr, chainIds, poolIndex) {
       e.lastDeposit = Math.max(e.lastDeposit, (p.lastDepositTimestamp || 0) * 1000);
     }
     for (const [poolAddr, e] of Object.entries(byPool)) {
-      if (e.value < 1) continue; // only pools with liquidity right now
+      if (e.value < 1) {
+        // closed pool: still count its 30d profit if it was active in the window
+        if (e.lastDeposit && Date.now() - e.lastDeposit < 30 * 86400000) {
+          const pf = await metric(`evm/${chainId}/${poolAddr}/positions/${addr}/performance?contract_version=v1&period=30d&fiat=USD`);
+          for (const pos of pf?.positions || []) { result.net30d += pos.summary?.netFiat || 0; result.closedNet30d = (result.closedNet30d || 0) + (pos.summary?.netFiat || 0); result.capSec30dClosed = (result.capSec30dClosed || 0) + (pos.markoutByHorizon?.["5m"]?.capitalSecondsFiat || 0); }
+        }
+        continue;
+      }
       const pool = poolIndex[poolAddr];
       const perf = {};
       for (const period of ["7d", "30d"]) {

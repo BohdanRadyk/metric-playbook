@@ -84,6 +84,11 @@
   .open-hint{margin-top:10px;font-family:Orbitron;font-size:11px;letter-spacing:.18em;color:var(--cyan)}
 
   .pos{color:var(--grn)} .neg{color:var(--red)} .mut{color:var(--mut)}
+  .rdot{color:var(--red);margin-right:6px;font-size:11px;cursor:help}
+  .chip.risk{font-family:Orbitron;font-size:9px;letter-spacing:.1em;font-weight:600}
+  .r-green{color:var(--grn)!important;border-color:rgba(57,255,154,.5)!important}
+  .r-yellow{color:var(--yel)!important;border-color:rgba(245,255,59,.5)!important}
+  .r-red{color:var(--red)!important;border-color:rgba(255,59,90,.6)!important}
   .chip{display:inline-block;font-family:"JetBrains Mono";font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--mut);margin-left:6px}
   .pool{color:var(--cyan);border-bottom:1px dashed rgba(0,240,255,.5)}
   .pool:hover{color:#fff;border-bottom-color:#fff;text-decoration:none}
@@ -170,7 +175,7 @@
   .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .badges span{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--cyan);padding:5px 9px;box-shadow:0 0 10px rgba(0,240,255,.25)}
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  @media (max-width:900px){.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
+  @media (max-width:900px){th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
 </head>
 <body><!-- v3 -->
@@ -184,7 +189,7 @@
     <a class="neon-btn" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener">START FARMING ↗</a>
   </div>
 
-  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earned over the last 30 days. Farmers in the pool for less than 7 days are not ranked yet. Click a card to see their full setup.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earned over the last 30 days. Only setups you can repeat: up to 5 pools, no high-risk pools, at least 7 days in the pool. Click a card to see their full setup.">?</span><span class="ln"></span></div>
   <div class="cards" id="cards"></div>
   <div id="cardsSetup"></div>
 
@@ -200,7 +205,7 @@
 
   <div class="sec"><span class="idx">04</span><h2 id="sec2">ALL FARMERS</h2><span class="ln"></span></div>
   <div class="bar">
-    <div class="seg" id="segTab"><div class="on" data-t="farmers">FARMERS</div><div data-t="pools">BEST POOLS</div></div>
+    <div class="seg" id="segTab"><div class="on" data-t="farmers">FARMERS</div><div data-t="pools" data-tip="Pools with 5+ tracked farmers that are not high-risk, ranked by what those farmers actually earned in 30 days">BEST POOLS</div></div>
     <div class="spacer"></div>
     <span id="fBox" style="display:contents">
       <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="50">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
@@ -246,6 +251,17 @@ const chainName = c => (DATA.chains[c] || c).replace(' Chain','');
 const poolUrl = (c, a) => `https://app.metric.xyz/pool/${c}/${a}`;
 const poolA = (p, label) => p && p.pool ? `<a class="pool" href="${poolUrl(p.c, p.pool)}" data-pool="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" title="Open this pool on Metric">${label} ↗</a>` : label;
 const REF = 'https://app.metric.xyz/r/0xspivach';
+let POOLMAP = {};
+function riskOf(p){ if (!p || !p.pool) return {tier: null}; const m = POOLMAP[p.pool]; if (!m) return {tier: 'red', curator: null, unlisted: true}; return {tier: m.tier || null, curator: m.curator || null}; }
+function riskChip(p){
+  const {tier, curator, unlisted} = riskOf(p);
+  if (!tier) return '';
+  if (unlisted) return `<span class="chip risk r-red" data-tip="${esc("This pool is not in Metric's public pool list, so its risk can't be checked. Treat it as high risk.")}">UNLISTED</span>`;
+  const lbl = tier === 'green' ? 'LOW RISK' : tier === 'yellow' ? 'MED RISK' : 'HIGH RISK';
+  const tip = (curator ? `Curated by ${curator}. ` : 'No curator. ') + (tier === 'red' ? 'Metric marks this pool as its highest-risk tier. Use a small amount or skip it.' : tier === 'yellow' ? 'Metric marks this pool as medium risk.' : 'Metric marks this pool as its lowest-risk tier.');
+  return `<span class="chip risk r-${tier}" data-tip="${esc(tip)}">${lbl}${curator ? ' · ' + esc(curator) : ''}</span>`;
+}
+const isRed = p => riskOf(p).tier === 'red';
 const isStablePair = pair => pair.split('/').every(s => STABLE.has(s.toUpperCase()));
 const fmtR = x => { const a = Math.abs(x); const t = a === 0 ? '0' : a < 0.01 ? a.toFixed(4) : a < 0.1 ? a.toFixed(3) : a.toFixed(2); return t.includes('.') ? t.replace(/0+$/,'').replace(/\.$/,'') : t; };
 const rangeLU = p => (p.r && p.r[0]) ? [p.r[0][0], p.r[0][1]] : (p.w == null ? null : [-p.w/2, p.w/2]);
@@ -304,14 +320,17 @@ function hedgeTxt(w){
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('on'), 2600); }
 
 function prep(){
+  POOLMAP = Object.fromEntries(DATA.pools.map(p => [p.pool, p]));
   W = DATA.wallets.map(w => {
     const main = [...w.p].sort((a,b)=>b.v-a.v)[0];
-    return {...w, main, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: isNew(w.c30, w.v) ? null : yearly(w.n30, w.c30, w.v), fresh: isNew(w.c30, w.v), est: !w.c30};
+    const earner = [...w.p].sort((a,b)=>(b.n30||0)-(a.n30||0))[0];
+    return {...w, main, earner, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: isNew(w.c30, w.v) ? null : yearly(w.n30, w.c30, w.v), fresh: isNew(w.c30, w.v), est: !w.c30};
   });
 }
 
 function renderCards(){
-  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  const copyable = (w, max) => w.p.length <= max && !isRed(w.main) && !isRed(w.earner);
+  const best = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0 && copyable(w, 5)).sort((a,b)=>b.apr-a.apr).slice(0,3);
   $('#cards').innerHTML = best.length ? best.map((w,i)=>cardHtml(w,i,'top')).join('') : '<div class="empty">NOT ENOUGH DATA YET — CHECK BACK TOMORROW</div>';
   $('#cardsSetup').innerHTML = cardSetup(best, 'top');
 }
@@ -320,7 +339,7 @@ function filtered(){
   const s = $('#fSearch').value.trim().toLowerCase();
   const hedged = $('#fHedged').checked;
   return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!hedged || (w.h && w.h.s >= 0.8)) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
-    .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
+    .sort((a,b) => { const x = a[sortKey], y = b[sortKey]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x - y) * sortDir; });
 }
 const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${key}"`:''} data-tip="${esc(TIP[tip])}">${label}${sortKey===key?(sortDir<0?' ▼':' ▲'):''}</th>`;
 
@@ -328,12 +347,12 @@ function renderFarmers(){
   const rows = filtered();
   $('#sec2').textContent = `ALL FARMERS · ${rows.length}`;
   if (!rows.length) { $('#view').innerHTML = '<div class="empty">NO FARMERS MATCH THESE FILTERS</div>'; return; }
-  let h = `<table><thead><tr><th class="l">#</th><th class="l">FARMER</th>${th('', 'RATING', 'rating', 'l')}${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l hide-m">#</th><th class="l">FARMER</th>${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit','hide-m')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
   rows.slice(0,300).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
-    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
-      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est?'<sup class="est">EST</sup>':'')}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
-      <td class="l hide-m mpc"><span class="mp">${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
+    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono hide-m">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
+      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est?'<sup class="est">EST</sup>':'')}</td><td class="hide-m">${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
+      <td class="l hide-m mpc"><span class="mp">${isRed(w.main) ? `<span class="rdot" data-tip="${riskOf(w.main).unlisted ? 'Pool is not in Metric\'s public list, treat as high risk' : 'High-risk pool: Metric\'s red tier, no curator'}">●</span>` : ''}${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
   });
@@ -341,20 +360,31 @@ function renderFarmers(){
 }
 
 function detail(w){
-  const tot = w.v || 1, steps = [];
+  const steps = [];
   steps.push(['', `Click a pool name below: it opens that pool on Metric. Connect your wallet there`]);
-  const shown = [...w.p].sort((a,b)=>b.v-a.v).slice(0,4);
-  const hedgedSet = new Set(w.h && w.h.tok ? Object.entries(w.h.tok).filter(([,t]) => t.ratio >= 0.5).map(([k]) => k) : []);
+  const byVal = [...w.p].sort((a,b)=>b.v-a.v);
+  const safe = byVal.filter(p => !isRed(p)), red = byVal.filter(isRed);
+  const maxPools = CAP < 2000 ? 1 : CAP < 5000 ? 2 : 4;
+  const shown = (safe.length ? safe : byVal).slice(0, maxPools);
+  const tot = shown.reduce((a,p) => a + p.v, 0) || 1;
   const shorts = {};
+  if (!safe.length) steps.push(['warn', `All pools of this farmer are <b>high risk</b> (Metric's red tier or not listed by Metric). Copy only with money you can lose`]);
   shown.forEach(p => {
-    const share = p.v / tot, usd = CAP * share;
+    const usd = CAP * p.v / tot;
     const gas = p.c == 1 ? ` <span class="chip gas" data-tip="${esc(TIP.gas)}">high gas</span>` : '';
-    steps.push(['', `Deposit <b class="mono">${money(usd)}</b> into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${gas} and select bins from <b class="mono">${(rangeLU(p)||[0,0])[0] < 0 && fmtR((rangeLU(p)||[0,0])[0]) !== '0' ? '−' : ''}${fmtR((rangeLU(p)||[0,0])[0])}%</b> to <b class="mono">+${fmtR((rangeLU(p)||[0,0])[1])}%</b> around 0%`]);
+    steps.push(['', `Deposit <b class="mono">${money(usd)}</b> into ${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}${gas} and select bins from <b class="mono">${(rangeLU(p)||[0,0])[0] < 0 && fmtR((rangeLU(p)||[0,0])[0]) !== '0' ? '−' : ''}${fmtR((rangeLU(p)||[0,0])[0])}%</b> to <b class="mono">+${fmtR((rangeLU(p)||[0,0])[1])}%</b> around 0%`]);
     const vi = volInfo(p);
     if (vi && !vi.both && vi.price) { const k = vi.sym; shorts[k] = (shorts[k] || 0) + usd * vi.share / vi.price; }
     else if (vi && vi.both) shorts[vi.sym] = null;
   });
-  if (w.p.length > 4) steps.push(['', `<span class="mut">+${w.p.length-4} smaller pools in the table below (skip them if you're starting small)</span>`]);
+  const skipped = w.p.length - shown.length;
+  if (skipped > 0) {
+    const why = [];
+    if (safe.length && red.length) why.push(`${red.length} high-risk`);
+    const small = skipped - (safe.length && red.length ? red.length : 0);
+    if (small > 0) why.push(`${small} smaller`);
+    steps.push(['', `<span class="mut">Skipped ${why.join(' + ')} pool${skipped > 1 ? 's' : ''}${maxPools < 4 ? ` — with ${money(CAP)} it's better to keep ${maxPools === 1 ? 'one pool' : 'two pools'} so gas and fees don't eat the profit` : ''}. All pools are in the table below</span>`]);
+  }
   if (w.stableOnly) steps.push(['ok', 'Only stablecoins, so there is no price to hedge']);
   else {
     const list = Object.entries(shorts).map(([k,v]) => v == null ? `<b>${esc(k)}</b> (both sides, split by value)` : `<b class="mono">${fmtTok(v)} ${esc(k)}</b>`).join(', ');
@@ -371,10 +401,10 @@ function detail(w){
     } else if (list) steps.push(['warn', `This farmer has NO short on Hyperliquid or Lighter, so he takes the price risk. To farm without it: short ${list} on <a href="https://app.lighter.xyz/?referral=0XSPIVACH" target="_blank" rel="noopener" data-stop>Lighter ↗</a>, Hyperliquid or <a href="https://omni.variational.io/?ref=OMNISPIVACH" target="_blank" rel="noopener" data-stop>Variational ↗</a>, low leverage (2-3x)`]);
   }
   steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range and the short once a day']);
-  let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN 30D</th></tr></thead><tbody>`;
+  let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th class="hide-m">RANGE</th><th class="hide-m">PROFIT 30D</th><th>RETURN 30D</th></tr></thead><tbody>`;
   [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
     const fr = isNew(p.c30, p.v), apr = fr ? null : yearly(p.n30, p.c30, p.v);
-    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span></td><td class="mono">${money(p.v)}</td><td class="mono">${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${fr ? 'NEW' : pctTxt(apr)}</td></tr>`;
+    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono">${money(p.v)}</td><td class="mono hide-m">${rangeTxt(p)}</td><td class="hide-m">${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${fr ? 'NEW' : pctTxt(apr)}</td></tr>`;
   });
   tbl += '</tbody></table>';
   return `<div class="setup">
@@ -392,11 +422,11 @@ function detail(w){
 }
 
 function renderPools(){
-  const rows = DATA.pools.map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
+  const rows = DATA.pools.filter(p => p.lps >= 5 && p.tier !== 'red' && !isNew(p.c30, p.lpValue)).map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
   $('#sec2').textContent = `BEST POOLS · ${rows.length}`;
-  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.apr)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th class="hide-m" data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.apr)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th class="hide-m" data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
   rows.forEach(p => {
-    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span></td><td class="mono">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono">${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
+    h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span>${riskChip(p)}</td><td class="mono hide-m">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono hide-m">${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
   });
   $('#view').innerHTML = h + '</tbody></table>';
 }
@@ -407,8 +437,8 @@ function cardHtml(w, i, where){
   const [ht, hc] = hedgeTxt(w), d = difficulty(w), on = openCard && openCard.a === w.a && openCard.where === where;
   return `<div class="card mini ${on?'sel':''}" data-card="${w.a}" data-where="${where}">
       <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:11px">${short(w.a)}</span></div>
-      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ 30D</small></div><div class="mprof">${pnl(w.n30)}<i class="lbl">PROFIT 30D</i></div></div>
-      <div class="mfoot"><span>${poolA(w.main, esc(w.main.pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? '▴' : '▾'}</span></div>
+      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ 30D</small></div><div class="mprof">${where === 'low' && w.apr != null ? `<span class="pos">+$${Math.round(w.apr * 10)}</span><i class="lbl">ON $1K / 30D</i>` : `${pnl(w.n30)}<i class="lbl">PROFIT 30D</i>`}</div></div>
+      <div class="mfoot"><span data-tip="The pool that made most of the profit">${poolA(w.earner || w.main, esc((w.earner || w.main).pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? '▴' : '▾'}</span></div>
     </div>`;
 }
 function cardSetup(list, where){
@@ -417,7 +447,7 @@ function cardSetup(list, where){
   return `<div class="cardsetup">${detail(w)}</div>`;
 }
 function renderLow(){
-  const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && w.apr != null && w.n30 > 0).sort((a,b)=>b.apr-a.apr).slice(0,3);
+  const low = W.filter(w => w.v >= 100 && w.v < 1000 && !w.stableOnly && w.apr != null && w.n30 > 0 && w.p.length <= 3 && !isRed(w.main) && !isRed(w.earner)).sort((a,b)=>b.apr-a.apr).slice(0,3);
   $('#lowCards').innerHTML = low.length ? low.map((w,i)=>cardHtml(w,i,'low')).join('') : '<div class="empty">NO SMALL FARMERS SCANNED YET — MORE EVERY NIGHT</div>';
   $('#lowSetup').innerHTML = cardSetup(low, 'low');
 }
@@ -436,13 +466,20 @@ async function scanMine(addr){
     const by = {};
     for (const x of pos) {
       const k = x.poolAddress.toLowerCase();
-      const e = by[k] ||= {pool: k, c, r0: 0n, r1: 0n, p0: x.token0FiatPrice || 0, p1: x.token1FiatPrice || 0, ranges: []};
+      const e = by[k] ||= {pool: k, c, r0: 0n, r1: 0n, p0: x.token0FiatPrice || 0, p1: x.token1FiatPrice || 0, ranges: [], last: 0};
+      e.last = Math.max(e.last, x.lastDepositTimestamp || 0);
       const r0 = BigInt(x.token0Amount || '0'), r1 = BigInt(x.token1Amount || '0');
       e.r0 += r0; e.r1 += r1;
       if ((r0 > 0n || r1 > 0n) && x.range) e.ranges.push([x.range.lowerOffsetRatio * 100, x.range.upperOffsetRatio * 100]);
     }
     for (const e of Object.values(by)) {
-      if (e.r0 === 0n && e.r1 === 0n) continue;
+      if (e.r0 === 0n && e.r1 === 0n) {
+        if (e.last && Date.now() / 1000 - e.last < 30 * 86400) {
+          const pf = await mget(`evm/${c}/${e.pool}/positions/${addr}/performance?contract_version=v1&period=30d&fiat=USD`);
+          for (const x of pf?.positions || []) { out.n30 += x.summary?.netFiat || 0; out.c30 += x.markoutByHorizon?.['5m']?.capitalSecondsFiat || 0; }
+        }
+        continue;
+      }
       setScan(`scanning a pool on ${DATA.chains[c]}…`);
       const pf = await mget(`evm/${c}/${e.pool}/positions/${addr}/performance?contract_version=v1&period=30d&fiat=USD`);
       const t0 = pf?.tokens?.token0, t1 = pf?.tokens?.token1;
@@ -543,6 +580,7 @@ async function runMine(){
     m.apr = yearly(m.n30, m.c30, m.v);
     const pool = W.filter(w => w.apr != null).map(w => w.apr);
     if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    if (!m.p.length) { $('#myOut').innerHTML = `<div class="scanning">▸ No liquidity on Metric for ${short(addr)} right now${m.n30 ? ` (closed pools made ${pnl(m.n30)} in 30 days)` : ''}. Pick a setup above and <a href="${REF}" target="_blank" rel="noopener">start farming ↗</a></div>`; $('#myGo').disabled = false; return; }
     m.card = profileCard(m); MY = m; renderMine();
   } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
   $('#myGo').disabled = false;
@@ -644,13 +682,13 @@ document.addEventListener('click', async e => {
 });
 $('#fHedged').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);
-document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
+let capT; document.addEventListener('input', e => { if (e.target.id !== 'capIn') return; clearTimeout(capT); capT = setTimeout(() => { const v = +e.target.value; if (!(v > 0)) return; CAP = v; const y = e.target.getBoundingClientRect().top; render(); const n = $('#capIn'); if (n) { n.focus(); const l = n.value.length; try { n.type = 'text'; n.setSelectionRange(l, l); n.type = 'number'; } catch {} window.scrollBy({top: n.getBoundingClientRect().top - y, behavior: 'instant'}); } }, 350); });
 document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key === 'Enter') e.target.blur(); });
 
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; prep();
   const hrs = Math.max(0, Math.round((Date.now() - d.generatedAt) / 3600000));
-  $('#live').textContent = `LIVE · ${d.totals.knownWallets.toLocaleString()} farmers found · updated ${hrs ? hrs + 'h ago' : 'just now'}`;
+  $('#live').textContent = `LIVE · ${W.filter(w => !w.stableOnly).length.toLocaleString()} farmers tracked · updated ${hrs ? hrs + 'h ago' : 'just now'}`;
   $('#updated').textContent = `Last scan ${new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC')} · ${d.totals.scanned.toLocaleString()} scanned`;
   render();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">NO DATA YET — FIRST SCAN RUNS DAILY</div>'; });

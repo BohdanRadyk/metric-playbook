@@ -87,7 +87,7 @@ const wallets = Object.values(results)
     n7: Math.round(r.net7d),
     n30: Math.round(r.net30d),
     m30: Math.round(r.markout30d),
-    c30: Math.round(r.capSec30d || 0),
+    c30: Math.round((r.capSec30d || 0) + (r.capSec30dClosed || 0)),
     h: r.hedge ? { s: r.hedge.hedgeShare, tok: r.hedge.tokens } : null,
     p: r.pools.map((p) => ({
       pool: p.pool, c: p.chainId, pair: p.pair, v: Math.round(p.value),
@@ -109,7 +109,7 @@ const poolsOut = pools
     const s = poolStats[p.address];
     const ws = s.widths.sort((a, b) => a - b);
     return {
-      pool: p.address, c: p.chainId, pair: p.pair, curator: p.curator, tvl: Math.round(p.tvl),
+      pool: p.address, c: p.chainId, pair: p.pair, curator: p.curator, tier: p.tier || null, tvl: Math.round(p.tvl),
       vol7: p.volume7d != null ? Math.round(p.volume7d) : null, mkApr7: p.markoutApr7d,
       lps: s.lps, lpValue: Math.round(s.value), net30: Math.round(s.net30), c30: Math.round(s.cs30),
       medianWidth: ws.length ? ws[Math.floor(ws.length / 2)] : null,
