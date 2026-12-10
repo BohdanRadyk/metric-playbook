@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-  :root{--bg:#0b0d12;--panel:#141821;--line:#262c38;--txt:#e8edf3;--mut:#8a94a6;--acc:#39ff9a}
+  :root{--bg:#0b0d12;--panel:#141821;--line:#262c38;--txt:#e8edf3;--mut:#8a94a6;--acc:#ff2d4b}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif}
   .app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
@@ -46,7 +46,7 @@
   .card .in,.card .paper,.card .frame{z-index:2}
   .has-art.t-pnl .bars,.has-art.t-pnl .art,.has-art.t-wrap .b1{display:none}
   /* T0 HERO ART */
-  .t-hero{background:#14171c;font-family:Inter}
+  .t-hero{background:#0b0b0e;font-family:Inter}
   .t-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 500px at 75% 40%,var(--a20),transparent 65%),radial-gradient(500px 300px at 0% 0%,var(--a9),transparent 70%)}
   .t-hero .in{position:absolute;inset:58px 0 54px 70px;width:600px;display:flex;flex-direction:column}
   .t-hero .top{display:flex;align-items:center;gap:22px}
@@ -196,10 +196,10 @@ const money = x => { const a = Math.abs(x), s = x < 0 ? '−' : ''; return s + '
 const sgn = x => (x >= 0 ? '+' : '') ;
 let numStyle = 'split';
 const NUMS = [['split','Big split'],['chrome','Chrome'],['bars','Bars'],['badges','Badges']];
-let DATA, W = [], cur = null, tpl = 'hero', hero = 'ret', acc = '#39ff9a';
+let DATA, W = [], cur = null, tpl = 'hero', hero = 'ret', acc = '#ff2d4b';
 const TPL = [['hero','Hero art'],['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
 const HERO = [['ret','Return 30D'],['pnl','Profit 30D'],['rank','Top % rank'],['size','In pools']];
-const ACC = ['#39ff9a','#00f0ff','#ff2bd6','#f5ff3b','#84e0f7','#ff7a1a','#a78bfa'];
+const ACC = ['#ff2d4b','#ff5a36','#39ff9a','#00f0ff','#ff2bd6','#f5ff3b','#84e0f7','#ff7a1a','#a78bfa'];
 
 function pct(arr, x){ return Math.round(arr.filter(v => v < x).length / arr.length * 100); }
 function model(w){
