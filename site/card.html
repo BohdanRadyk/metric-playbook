@@ -43,22 +43,22 @@
 
   /* T1 HUD (cyberpunk) */
   .t-hud{background:#05060c;font-family:Inter}
-  .t-hud:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% -10%,color-mix(in srgb,var(--a) 30%,transparent),transparent 60%),linear-gradient(color-mix(in srgb,var(--a) 9%,transparent) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,color-mix(in srgb,var(--a) 9%,transparent) 1px,transparent 1px) 0 0/40px 40px}
-  .t-hud .frame{position:absolute;inset:28px;border:2px solid var(--a);box-shadow:0 0 30px color-mix(in srgb,var(--a) 50%,transparent),inset 0 0 30px color-mix(in srgb,var(--a) 15%,transparent);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+  .t-hud:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% -10%,var(--a30),transparent 60%),linear-gradient(var(--a9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--a9) 1px,transparent 1px) 0 0/40px 40px}
+  .t-hud .frame{position:absolute;inset:28px;border:2px solid var(--a);box-shadow:0 0 30px var(--a50),inset 0 0 30px var(--a15);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
   .t-hud .in{position:absolute;inset:70px 76px;display:flex;flex-direction:column}
   .t-hud .top{display:flex;justify-content:space-between;font:800 22px Orbitron;letter-spacing:.14em}
   .t-hud .top i{font-style:normal;color:var(--a)}
   .t-hud .addr{font:600 22px "JetBrains Mono";color:#9fb0c8;letter-spacing:0}
   .t-hud .lbl{font:600 18px Orbitron;letter-spacing:.2em;color:#9fb0c8;margin-top:46px}
-  .t-hud .hero{font:900 150px/1 Orbitron;color:var(--a);text-shadow:0 0 40px color-mix(in srgb,var(--a) 70%,transparent);margin-top:10px}
+  .t-hud .hero{font:900 150px/1 Orbitron;color:var(--a);text-shadow:0 0 40px var(--a70);margin-top:10px}
   .t-hud .sub{font:600 26px Inter;color:#cfe3ff;margin-top:14px}
   .t-hud .stats{margin-top:auto;display:flex;gap:18px}
-  .t-hud .st{border:1px solid color-mix(in srgb,var(--a) 50%,transparent);padding:14px 20px;min-width:180px;background:rgba(0,0,0,.35)}
+  .t-hud .st{border:1px solid var(--a50);padding:14px 20px;min-width:180px;background:rgba(0,0,0,.35)}
   .t-hud .st b{display:block;font:800 30px Orbitron;color:#fff}
   .t-hud .st span{font:600 13px Orbitron;letter-spacing:.16em;color:#9fb0c8}
 
   /* T2 WRAPPED */
-  .t-wrap{background:linear-gradient(135deg,var(--a) 0%,color-mix(in srgb,var(--a) 40%,#1a0533) 55%,#12002a 100%);font-family:"Space Grotesk",Inter}
+  .t-wrap{background:linear-gradient(135deg,var(--a) 0%,var(--m40_1a0533) 55%,#12002a 100%);font-family:"Space Grotesk",Inter}
   .t-wrap .blob{position:absolute;border-radius:50%;filter:blur(2px)}
   .t-wrap .b1{width:520px;height:520px;right:-120px;top:-160px;background:rgba(255,255,255,.14)}
   .t-wrap .b2{width:340px;height:340px;right:160px;bottom:-170px;background:rgba(0,0,0,.25)}
@@ -73,14 +73,14 @@
 
   /* T3 PNL TICKET (exchange style) */
   .t-pnl{background:#0e1116;font-family:Inter}
-  .t-pnl .art{position:absolute;right:0;top:0;width:520px;height:100%;background:radial-gradient(circle at 60% 45%,color-mix(in srgb,var(--a) 55%,transparent) 0,transparent 55%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+  .t-pnl .art{position:absolute;right:0;top:0;width:520px;height:100%;background:radial-gradient(circle at 60% 45%,var(--a55) 0,transparent 55%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
   .t-pnl .bars{position:absolute;right:70px;bottom:90px;display:flex;align-items:flex-end;gap:10px;height:330px}
-  .t-pnl .bars i{width:26px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 20%,transparent));border-radius:4px 4px 0 0;opacity:.9}
+  .t-pnl .bars i{width:26px;background:linear-gradient(var(--a),var(--a20));border-radius:4px 4px 0 0;opacity:.9}
   .t-pnl .in{position:absolute;inset:60px 76px;width:640px;display:flex;flex-direction:column}
   .t-pnl .brand{font:800 26px Inter;letter-spacing:-.01em}
   .t-pnl .brand span{color:var(--a)}
   .t-pnl .pair{margin-top:40px;font:700 30px Inter;display:flex;gap:14px;align-items:center}
-  .t-pnl .pair em{font:700 16px Inter;font-style:normal;padding:4px 10px;border-radius:6px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a)}
+  .t-pnl .pair em{font:700 16px Inter;font-style:normal;padding:4px 10px;border-radius:6px;background:var(--a22);color:var(--a)}
   .t-pnl .lbl{margin-top:30px;font:500 20px Inter;color:#8b95a7}
   .t-pnl .hero{font:800 128px/1 Inter;color:var(--a);letter-spacing:-.03em}
   .t-pnl .grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -89,14 +89,14 @@
   .t-pnl .addr{margin-top:26px;font:500 16px "JetBrains Mono";color:#6b7486}
 
   /* T4 RECEIPT */
-  .t-rcpt{background:color-mix(in srgb,var(--a) 18%,#16181d);font-family:"JetBrains Mono"}
+  .t-rcpt{background:var(--m18_16181d);font-family:"JetBrains Mono"}
   .t-rcpt .paper{position:absolute;left:50%;top:36px;transform:translateX(-50%) rotate(-1.5deg);width:520px;background:#f4f1e8;color:#16181d;padding:36px 40px;box-shadow:0 30px 60px rgba(0,0,0,.5);-webkit-mask:radial-gradient(10px at 50% 100%,#0000 97%,#000) 50% 100%/22px 100% repeat-x}
   .t-rcpt h2{text-align:center;font:800 26px "JetBrains Mono";margin:0;letter-spacing:.1em}
   .t-rcpt .c{text-align:center;font-size:15px;color:#555;margin-top:4px}
   .t-rcpt hr{border:0;border-top:2px dashed #999;margin:18px 0}
   .t-rcpt .ln{display:flex;justify-content:space-between;font:600 19px "JetBrains Mono";margin:7px 0}
   .t-rcpt .tot{display:flex;justify-content:space-between;font:800 34px "JetBrains Mono";margin-top:6px}
-  .t-rcpt .tot b{color:color-mix(in srgb,var(--a) 70%,#000)}
+  .t-rcpt .tot b{color:var(--m70_000)}
   .t-rcpt .bc{margin-top:22px;height:56px;background:repeating-linear-gradient(90deg,#16181d 0 3px,transparent 3px 5px,#16181d 5px 6px,transparent 6px 10px,#16181d 10px 14px,transparent 14px 16px)}
   .t-rcpt .paper{padding-bottom:46px}
   .t-rcpt .ty{text-align:center;font:700 16px "JetBrains Mono";margin-top:12px;letter-spacing:.2em}
@@ -110,7 +110,7 @@
   .t-min .addr{font:500 20px "JetBrains Mono";color:#5b6472}
   .t-min .lbl{margin-top:70px;font:500 24px Inter;color:#5b6472}
   .t-min .hero{font:800 170px/1 Inter;letter-spacing:-.05em}
-  .t-min .hero span{color:color-mix(in srgb,var(--a) 75%,#000)}
+  .t-min .hero span{color:var(--m75_000)}
   .t-min .row2{margin-top:auto;display:flex;gap:70px;border-top:2px solid #e3e6eb;padding-top:26px}
   .t-min .row2 div{font:500 18px Inter;color:#5b6472}
   .t-min .row2 b{display:block;font:700 30px Inter;color:#0d1117}
@@ -185,10 +185,17 @@ function stats(m){
   s.push([String(m.pools), m.pools === 1 ? 'POOL' : 'POOLS']);
   return s.slice(0, 4);
 }
+function hexRgb(h){ h = h.replace('#',''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0,2,4].map(i => parseInt(h.slice(i, i+2), 16)); }
+function accVars(){
+  const [r,g,b] = hexRgb(acc); let v = `--a:${acc};`;
+  for (const n of [15,20,22,30,50,55,70,9]) v += `--a${n}:rgba(${r},${g},${b},${n/100});`;
+  for (const [n, h] of [['18','16181d'],['40','1a0533'],['70','000'],['75','000']]) { const [r2,g2,b2] = hexRgb(h), k = n/100; v += `--m${n}_${h}:rgb(${Math.round(r*k+r2*(1-k))},${Math.round(g*k+g2*(1-k))},${Math.round(b*k+b2*(1-k))});`; }
+  return v;
+}
 function card(t, m){
   let [h, sub] = heroOf(m); const st = stats(m), ad = $('#oAddr').checked ? short(m.a) : '';
   if (/^[-−]/.test(h)) h = `<span style="color:#ff4d6d;text-shadow:none">${h}</span>`;
-  const style = `--a:${acc}`;
+  const style = accVars();
   if (t === 'hud') return `<div class="card t-hud" style="${style}"><div class="frame"></div><div class="in">
     <div class="top"><span>METRIC <i>//</i> FARMER</span><span class="addr">${ad}</span></div>
     <div class="lbl">${sub.toUpperCase()}</div><div class="hero">${h}</div>
