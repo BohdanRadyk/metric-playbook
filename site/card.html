@@ -243,7 +243,7 @@ function accVars(){
   return v;
 }
 let ART = {src: null, img: null, fx: 'holo', cache: {}, preset: 'girl1'};
-const PRESETS = [['girl1','Girl 1'],['girl2','Girl 2'],['girl3','Girl 3'],['girl4','Girl 4'],['girl5','Girl 5'],['girl6','Girl 6'],['girl7','Girl 7'],['none','No art']];
+const PRESETS = [['girl1','Girl 1'],['girl2','Girl 2'],['girl3','Girl 3'],['girl4','Girl 4'],['girl5','Girl 5'],['girl6','Girl 6'],['girl7','Girl 7'],['bull','Bull'],['bear','Bear'],['none','No art']];
 const FX = [['holo','Holo'],['glitch','Red / cyan'],['duo','Duotone'],['orig','Original']];
 function artData(){
   if (!ART.img) return null;
@@ -407,12 +407,13 @@ $('#dl').onclick = async () => {
   const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `metric-card-${tpl}.png`; a.click();
 };
 addEventListener('resize', draw);
-const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b']];
+const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b'],['bull','#ff2d4b']];
+const BEAR = ['bear','#ff5a36'];
 let lookIdx = Math.floor(Math.random() * APPROVED.length);
-function applyLook(i){ lookIdx = (i + APPROVED.length) % APPROVED.length; const [pr, c] = APPROVED[lookIdx]; acc = c; ART.fx = 'holo'; numStyle = 'split'; tpl = 'hero'; loadPreset(pr); }
+function applyLook(i){ const list = cur && model(cur).ret < 0 ? [BEAR, ...APPROVED] : APPROVED; lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = 'holo'; numStyle = 'split'; tpl = 'hero'; loadPreset(pr); }
 const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.body.classList.add('embed');
-window.setWallet = w => { cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; opts(); draw(); };
+window.setWallet = w => { cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; if (model(w).ret < 0) applyLook(0); opts(); draw(); };
 window.reroll = () => applyLook(lookIdx + 1);
 window.shareText = () => { const m = model(cur); return m.top <= 50 ? `Top ${m.top}% of @metricxyz farmers this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days\n\nWhere are you?` : `My @metricxyz farm this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days across ${m.pools} pool${m.pools > 1 ? 's' : ''}`; };
 window.downloadCard = () => $('#dl').click();
