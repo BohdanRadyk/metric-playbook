@@ -1,4 +1,4 @@
-# Metric Playbook
+# metric.meta
 
 How the top Metric LPs farm: pools, ranges, results against holding, and Hyperliquid hedges. Rebuilt once a day.
 
