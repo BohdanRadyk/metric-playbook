@@ -105,3 +105,5 @@ html.th-vapor .tabs a,html.th-vapor .pin label,html.th-vapor .pout span,html.th-
 html.th-vapor .pin input,html.th-vapor .pout b,html.th-vapor .sstats b{font-family:Inter,sans-serif!important}
 
 html.th-vapor .pin input{background:rgba(20,5,40,.7);color:#fff;border:1px solid rgba(125,249,255,.5);border-radius:12px}
+
+html.th-vapor .flbl{font-family:Audiowide,sans-serif!important}

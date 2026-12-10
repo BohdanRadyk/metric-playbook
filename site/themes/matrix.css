@@ -108,3 +108,5 @@ html.th-matrix .tabs a,html.th-matrix .pin label,html.th-matrix .pout span,html.
 html.th-matrix .pin input,html.th-matrix .pout b,html.th-matrix .sstats b{font-family:"Share Tech Mono",monospace!important}
 
 html.th-matrix .pin input{background:#000;color:#00ff41;border:1px solid #0a8f2a}
+
+html.th-matrix .flbl{font-family:"Share Tech Mono",monospace!important}

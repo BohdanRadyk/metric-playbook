@@ -116,3 +116,6 @@ html.th-macos .about,html.th-macos .pcalc,html.th-macos #poolView{background:#dd
 html.th-macos #poolView{padding-top:0}
 
 html.th-macos .pin input{background:#fff;color:#000;border:1px solid #000;box-shadow:inset 1px 1px 0 #888}
+
+html.th-macos .flbl{font-family:Charcoal,"Lucida Grande",Verdana,sans-serif!important}
+html.th-macos .bar2{margin:0}

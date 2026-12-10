@@ -128,3 +128,6 @@ html.th-excel #poolView{padding-top:0}
 
 html.th-excel .pin input{background:#fff;color:#000;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf}
 html.th-excel .how{padding:12px 12px 12px 34px}
+
+html.th-excel .flbl{font-family:Arial,sans-serif!important}
+html.th-excel .bar2{margin:0}

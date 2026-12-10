@@ -118,3 +118,6 @@ html.th-arcade .pin input,html.th-arcade .pout b,html.th-arcade .sstats b{font-f
 html.th-arcade .tabs a,html.th-arcade .pin label,html.th-arcade .pout span,html.th-arcade .sstats span{font-size:9px} html.th-arcade .pin input,html.th-arcade .pout b,html.th-arcade .sstats b{font-size:22px} html.th-arcade .about{font-size:20px}
 
 html.th-arcade .pin input{background:#000;color:#3dff6b;border:3px solid #3dff6b}
+
+html.th-arcade .flbl{font-family:"Press Start 2P",monospace!important}
+html.th-arcade .flbl{font-size:8px}

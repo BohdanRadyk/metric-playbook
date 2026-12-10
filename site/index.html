@@ -211,6 +211,10 @@
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .cards>.card{min-width:0}
   #myGo.busy{opacity:.6}
+  .bar2{gap:8px;margin-top:-4px}
+  .flbl{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--mut);margin-left:6px}
+  .bar2 .pill{cursor:pointer;margin-left:auto}
+  @media (max-width:900px){.bar2 .seg div{padding:7px 8px;font-size:12px}.flbl{width:100%;margin:4px 0 -4px}}
 
   /* tabs + pages */
   .tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
@@ -245,7 +249,7 @@
   .cardsetup .setup,.setup{overflow-x:auto}
   @media (max-width:900px){.mfoot{flex-wrap:wrap}.card.mini .tg{margin-left:auto}.q{width:28px;height:28px;font-size:14px;margin-left:8px}.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
-<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos','luna','macos','pocket','matrix','vapor','excel','arcade','cyber','brutal','glass'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=7">');})();</script>
+<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos','luna','macos','pocket','matrix','vapor','excel','arcade','cyber','brutal','glass'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=8">');})();</script>
 </head>
 <body><!-- v3 -->
 
@@ -329,6 +333,13 @@
       <label class="chk" data-tip="Only farmers who short the same tokens on Hyperliquid or Lighter, so price moves don't hurt them."><input type="checkbox" id="fHedged"> HEDGED</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
     </span>
+  </div>
+  <div class="bar bar2" id="fBox2">
+    <span class="flbl">RISK</span><div class="seg" data-f="risk" data-tip="LOW = all pools in Metric's lowest-risk tier. MED = at least one medium-risk pool. HIGH = has a high-risk or unlisted pool (often meme tokens)."><div class="on" data-v="all">ALL</div><div data-v="low">LOW</div><div data-v="med">MED</div><div data-v="high">HIGH</div></div>
+    <span class="flbl">CHAIN</span><div class="seg" data-f="chain" data-tip="Farmers with at least one pool on this chain."><div class="on" data-v="all">ALL</div><div data-v="1">ETH</div><div data-v="56">BNB</div><div data-v="4663">ROBINHOOD</div></div>
+    <span class="flbl">SETUP</span><div class="seg" data-f="diff" data-tip="EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools."><div class="on" data-v="all">ALL</div><div data-v="EASY">EASY</div><div data-v="MEDIUM">MEDIUM</div><div data-v="HARD">HARD</div></div>
+    <label class="chk" data-tip="Only farmers who have been in pools for 21+ days, so the result is not luck of a few days."><input type="checkbox" id="fProven"> 21+ DAYS</label>
+    <span class="pill" id="fReset" data-tip="Clear all filters">RESET</span>
   </div>
   <div id="view"></div>
 
@@ -477,10 +488,15 @@ function renderCards(){
   $('#cardsSetup').innerHTML = cardSetup(best, 'top');
 }
 
+const FIL = {risk: 'all', chain: 'all', diff: 'all'};
+const TIERN = {green: 0, yellow: 1, red: 2};
+function riskLevel(w){ let worst = 0; for (const p of w.p) { const t = riskOf(p).tier; worst = Math.max(worst, t == null ? 1 : TIERN[t] ?? 1); } return ['low','med','high'][worst]; }
 function filtered(){
   const s = $('#fSearch').value.trim().toLowerCase();
-  const hedged = $('#fHedged').checked;
-  return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!hedged || (w.h && w.h.s >= 0.8)) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
+  const hedged = $('#fHedged').checked, proven = $('#fProven') && $('#fProven').checked;
+  return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!hedged || (w.h && w.h.s >= 0.8)) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s)))
+      && (FIL.risk === 'all' || riskLevel(w) === FIL.risk) && (FIL.chain === 'all' || w.p.some(p => String(p.c) === FIL.chain))
+      && (FIL.diff === 'all' || difficulty(w)[0] === FIL.diff) && (!proven || (!w.est && w.days >= TOP_DAYS)))
     .sort((a,b) => { const x = a[sortKey], y = b[sortKey]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x - y) * sortDir; });
 }
 const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${key}"`:''} data-tip="${esc(TIP[tip])}">${label}${sortKey===key?(sortDir<0?' ▼':' ▲'):''}</th>`;
@@ -896,6 +912,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-more]')) { rowLimit = 1e9; render(); return; }
   const hr = e.target.closest('tr.hrow[data-open]'); if (hr) { location.hash = '#farmers'; setTimeout(() => openFarmer(hr.dataset.open, true), 60); return; }
   if (e.target.closest('[data-stop]')) return;
+  const fs = e.target.closest('.seg[data-f] div'); if (fs) { const g = fs.parentElement; g.querySelectorAll('div').forEach(x => x.classList.toggle('on', x === fs)); FIL[g.dataset.f] = fs.dataset.v; render(); return; }
+  if (e.target.closest('#fReset')) { Object.keys(FIL).forEach(k => FIL[k] = 'all'); document.querySelectorAll('.seg[data-f] div').forEach(x => x.classList.toggle('on', x.dataset.v === 'all')); $('#fProven').checked = false; $('#fHedged').checked = false; $('#fSearch').value = ''; minV = 10000; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '10000')); render(); return; }
   const m = e.target.closest('#segMin div'); if (m) { document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on',x===m)); minV = +m.dataset.m; render(); return; }
   const s = e.target.closest('th[data-sort]'); if (s) { const k = s.dataset.sort; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; render(); return; }
   const ca = e.target.closest('[data-copyaddr]'); if (ca) { try { navigator.clipboard.writeText(ca.dataset.copyaddr); toast('Address copied'); } catch {} return; }
@@ -918,6 +936,7 @@ document.addEventListener('click', async e => {
   if (e.target.id === 'myShare') { let txt = ''; try { txt = $('#cardFrame').contentWindow.shareText(); } catch {} window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
 });
 $('#fHedged').addEventListener('change', render);
+$('#fProven').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);
 let capT; document.addEventListener('input', e => { if (e.target.id !== 'capIn') return; clearTimeout(capT); capT = setTimeout(() => { const v = +e.target.value; if (!(v > 0)) return; CAP = v; const y = e.target.getBoundingClientRect().top; render(); const n = $('#capIn'); if (n) { n.focus(); const l = n.value.length; try { n.type = 'text'; n.setSelectionRange(l, l); n.type = 'number'; } catch {} window.scrollBy({top: n.getBoundingClientRect().top - y, behavior: 'instant'}); } }, 350); });
 document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key === 'Enter') e.target.blur(); });

@@ -122,3 +122,6 @@ html.th-xp .about,html.th-xp .pcalc,html.th-xp #poolView{background:#d4d0c8;bord
 html.th-xp #poolView{padding-top:0}
 
 html.th-xp .pin input{background:#fff;color:#000;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #e8e6e0}
+
+html.th-xp .flbl{font-family:Tahoma,Verdana,sans-serif!important}
+html.th-xp .bar2{margin:0}
