@@ -245,7 +245,7 @@ function model(w){
   return {a: w.a, v: w.v, n30: w.n30, ret, retBad, days, hs: w.h && w.h.s != null ? Math.min(1, w.h.s) : 0, sizeTop: Math.max(1, 100 - pct(W.map(x => x.v), w.v)), top: Math.max(1, 100 - beat), pools: w.p.length, chains, earner, main, hedged, venues: [...venues]};
 }
 const perTxt = m => m.days && m.days < 29.5 ? `in ${Math.round(m.days)} days` : 'in 30 days';
-const SITE = 'https://metricapp123.github.io/metricmeta/';
+const SITE = 'https://metric-meta.com/';
 function heroOf(m){
   if (m.retBad && (hero === 'ret' || hero === 'rank')) hero = 'size';
   if (hero === 'pnl') return [$('#oUsd').checked ? (m.n30 >= 0 ? '+' : '') + money(m.n30) : (m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'profit ' + perTxt(m)];
