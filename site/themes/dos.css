@@ -134,3 +134,5 @@ html.th-dos .how b{color:#ffff55}
 html.th-dos .how li::marker{content:"■ ";color:#fff}
 html.th-dos .how{text-transform:none}
 @media (max-width:900px){html.th-dos .how{font-size:18px;padding-left:30px}html.th-dos .live,html.th-dos .live b,html.th-dos .live .mut{font-size:17px}}
+
+@media (max-width:900px){html.th-dos .sec .q{padding:2px 10px;font-size:22px;min-height:28px}}

@@ -168,7 +168,7 @@
   .how b{color:#fff}
   footer{margin-top:26px;color:var(--mut);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   .empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line)}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:99;background:#070b16;border:1px solid var(--mag);color:var(--txt);padding:10px 16px;font-weight:600;box-shadow:0 0 22px rgba(255,43,214,.35)}
+  .toast{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:99;background:#070b16;border:1px solid var(--mag);color:var(--txt);padding:10px 16px;font-weight:600;box-shadow:0 0 22px rgba(255,43,214,.35)}
   .toast.on{opacity:1;transform:translateX(-50%)}
 
   [data-tip].tipon:after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:50;width:240px;white-space:normal;text-align:left;
@@ -208,9 +208,12 @@
   .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .badges span{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--cyan);padding:5px 9px;box-shadow:0 0 10px rgba(0,240,255,.25)}
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  @media (max-width:900px){.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
+  .cards>.card{min-width:0}
+  tr.more td{text-align:center;padding:14px}
+  .cardsetup .setup,.setup{overflow-x:auto}
+  @media (max-width:900px){.mfoot{flex-wrap:wrap}.card.mini .tg{margin-left:auto}.q{width:28px;height:28px;font-size:14px;margin-left:8px}.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
-<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').replace(/[^a-z]/g,'');if(['xp','terminal','dos'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=3">');})();</script>
+<script>(function(){var t=(new URLSearchParams(location.search).get('theme')||'dos').toLowerCase().replace(/[^a-z]/g,'');if(['xp','terminal','dos'].indexOf(t)<0)return;window.THEME=t;document.documentElement.classList.add('th-'+t);document.write('<link rel="stylesheet" href="themes/'+t+'.css?v=4">');})();</script>
 </head>
 <body><!-- v3 -->
 
@@ -223,15 +226,15 @@
     <a class="neon-btn" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener">START FARMING ↗</a>
   </div>
 
-  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earned over the last 30 days. Only setups you can repeat: up to 5 pools, no high-risk pools, at least 7 days in the pool. Click a card to see their full setup.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by what they really earned in the last 30 days. Only setups you can repeat: up to 5 pools, no high-risk pools, at least 21 days in the pools. Click a card to see their full setup.">?</span><span class="ln"></span></div>
   <div class="cards" id="cards"></div>
   <div id="cardsSetup"></div>
 
-  <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it. Best 30-day return first. Small samples swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it: up to 3 pools, no high-risk pools, at least 21 days in. Best return first. Small wallets swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
   <div class="cards" id="lowCards"></div>
   <div id="lowSetup"></div>
 
-  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter and make a card for X with your rank and return. New look gives you another style.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter and make a card for X with your rank and return. The ↻ button gives the card another look.">?</span><span class="ln"></span></div>
   <div class="mine">
     <div class="mine-in"><input id="myAddr" autocomplete="off" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
     <div id="myOut"></div>
@@ -332,7 +335,7 @@ function volInfo(p){
 }
 function difficulty(w){ const n = w.p.length; return n <= 2 ? ['EASY','t-easy'] : n <= 5 ? ['MEDIUM','t-med'] : ['HARD','t-hard']; }
 const fmtTok = x => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(2) : x.toPrecision(2);
-let CAP = 1000;
+let CAP = 1000, rowLimit = 300;
 let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null, openCard = null;
 
 // what the farmer actually earned in the last 30 days (or since joining), on the money they had in pools
@@ -395,10 +398,10 @@ const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${
 
 function renderFarmers(){
   const rows = filtered();
-  $('#sec2').textContent = `ALL FARMERS · ${rows.length} SHOWN`;
+  $('#sec2').textContent = `ALL FARMERS · ${rows.length.toLocaleString('en-US')}`;
   if (!rows.length) { $('#view').innerHTML = '<div class="empty">NO FARMERS MATCH THESE FILTERS</div>'; return; }
   let h = `<table><thead><tr><th class="l hide-m">#</th><th class="l">FARMER</th>${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit','hide-m')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
-  rows.slice(0,300).forEach((w,i) => {
+  rows.slice(0, rowLimit).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
     h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono hide-m">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l hide-m">${isRed(w.main) || isRed(w.earner) ? `<span class="tag t-hard" data-tip="Profit comes from high-risk pools (often meme tokens with no curator). Hard to repeat, so this farmer is not in TOP FARMERS.">RISKY</span>` : `<span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span>`}</td>
       <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est ? `<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>` : (w.apr != null ? dTxt(w.days) : ''))}</td><td class="hide-m">${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
@@ -406,6 +409,7 @@ function renderFarmers(){
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
   });
+  if (rows.length > rowLimit) h += `<tr class="more"><td colspan="9"><span class="pill" data-more>SHOW ALL ${rows.length.toLocaleString('en-US')} FARMERS ↓</span></td></tr>`;
   $('#view').innerHTML = h + '</tbody></table>';
 }
 
@@ -622,7 +626,8 @@ function profileCard(m){
 
 let MY = null;
 async function runMine(){
-  const addr = $('#myAddr').value.trim().toLowerCase();
+  let addr = $('#myAddr').value.trim().toLowerCase();
+  if (/^[0-9a-f]{40}$/.test(addr)) { addr = '0x' + addr; $('#myAddr').value = addr; }
   if (!/^0x[0-9a-f]{40}$/.test(addr)) { toast('Paste a valid 0x wallet address'); return; }
   try { localStorage.setItem('mp_addr', addr); } catch {}
   $('#myGo').disabled = true;
@@ -633,7 +638,7 @@ async function runMine(){
     if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
     if (!m.p.length) { $('#myOut').innerHTML = `<div class="scanning">▸ No liquidity on Metric for ${short(addr)} right now${m.n30 ? ` (closed pools made ${pnl(m.n30)} in 30 days)` : ''}. Pick a setup above and <a href="${REF}" target="_blank" rel="noopener">start farming ↗</a></div>`; $('#myGo').disabled = false; return; }
     m.card = profileCard(m); MY = m; renderMine();
-  } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
+  } catch (e) { const msg = /fetch|network|load failed/i.test(e.message) ? "Couldn't reach Metric right now. An ad blocker or VPN can block it, or Metric is busy. Try again in a minute" : e.message; $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(msg)}</div>`; }
   $('#myGo').disabled = false;
 }
 function renderMine(example){
@@ -708,6 +713,7 @@ document.addEventListener('click', e => {
     else window.open(url, '_blank');
     return;
   }
+  if (e.target.closest('[data-more]')) { rowLimit = 1e9; render(); return; }
   if (e.target.closest('[data-stop]')) return;
   const t = e.target.closest('#segTab div'); if (t) { document.querySelectorAll('#segTab div').forEach(x=>x.classList.toggle('on',x===t)); tab = t.dataset.t; render(); return; }
   const m = e.target.closest('#segMin div'); if (m) { document.querySelectorAll('#segMin div').forEach(x=>x.classList.toggle('on',x===m)); minV = +m.dataset.m; render(); return; }
