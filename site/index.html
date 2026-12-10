@@ -165,7 +165,9 @@
   .mine-in{display:flex;gap:10px;flex-wrap:wrap}
   .mine-in input{flex:1;min-width:240px;background:#03060c;border:1px solid var(--cyan);color:#fff;font:600 15px "JetBrains Mono";padding:10px 12px;outline:none}
   .scanning{margin-top:14px;font-family:"JetBrains Mono";color:var(--cyan)}
-  .mycard{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  .mycard{margin-top:16px;display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+  .cardframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .cardframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
   .persona{position:relative;padding:22px;border:1px solid var(--mag);background:linear-gradient(135deg,rgba(255,43,214,.14),rgba(0,240,255,.07));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
   .persona .kind{font-family:Orbitron;font-weight:800;font-size:30px;color:#fff;text-shadow:0 0 18px rgba(255,43,214,.8);letter-spacing:.06em}
   .persona .desc{color:var(--txt);margin:6px 0 16px;font-size:16px}
@@ -197,7 +199,7 @@
   <div class="cards" id="lowCards"></div>
   <div id="lowSetup"></div>
 
-  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter, show what kind of farmer you are and how you compare to everyone else.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter and make a card for X with your rank and return. New look gives you another style.">?</span><span class="ln"></span></div>
   <div class="mine">
     <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
     <div id="myOut"></div>
@@ -586,21 +588,22 @@ async function runMine(){
   $('#myGo').disabled = false;
 }
 function renderMine(){
-  const m = MY, c = m.card;
+  const m = MY;
+  const ch = new Set(m.p.map(p=>p.c)).size;
   $('#myOut').innerHTML = `<div class="mycard">
-    <div class="persona"><div class="mono mut" style="font-size:12px">${short(m.a)}</div><div class="kind">${c.cls}</div>
-      ${c.rarity ? `<div class="rare">RARITY · ONLY ${c.rarity}% OF FARMERS</div>` : ''}
-      <div class="desc">${c.desc}</div>
-      <div class="beat">${c.headline}</div>
-      <div class="badges">${c.badges.map(b => `<span>${b}</span>`).join('')}</div></div>
+    <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1" title="Your farmer card" scrolling="no"></iframe></div>
     <div class="mystats">
       <div class="kv"><span>In pools${q('money')}</span><span class="mono">${money(m.v)}</span></div>
-      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${new Set(m.p.map(p=>p.c)).size} chain${new Set(m.p.map(p=>p.c)).size>1?'s':''}</span></div>
+      <div class="kv"><span>Pools</span><span class="mono">${m.p.length} on ${ch} chain${ch>1?'s':''}</span></div>
       <div class="kv"><span>Main pool</span><span>${m.p[0] ? poolA(m.p[0], esc(m.p[0].pair)) + ' <span class="mono mut">' + rangeTxt(m.p[0]) + '</span>' : '–'}</span></div>
       <div class="kv"><span>Profit 30d${q('profit')}</span>${pnl(m.n30)}</div>
       <div class="kv"><span>Hedged${q('hedge')}</span><span class="yn ${m.h && m.h.s >= 0.8 ? 'y' : 'n'}">${m.h && m.h.s >= 0.8 ? 'YES' : 'NO'}</span></div>
-      <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button></div>
+      <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD CARD</button><button class="pill" id="myLook">↻ NEW LOOK</button></div>
+      <div class="mut" style="font-size:13px;margin-top:8px">Download the card, then attach it to your post</div>
     </div></div>`;
+  const fr = $('#cardFrame');
+  const send = () => { try { fr.contentWindow.setWallet(m); } catch {} };
+  window.addEventListener('message', function on(e){ if (e.data && e.data.type === 'mm-card-ready' && e.source === fr.contentWindow) { send(); window.removeEventListener('message', on); } });
 }
 const TIERS = {
   LEGEND: {foil: ['#ffe08a','#ff9a6b','#ff4fd8','#84e0f7','#ffe08a'], ink: '#ffe9a8', tint: 'rgba(255,170,90,.16)'},
@@ -677,8 +680,9 @@ $('#myGo').addEventListener('click', runMine);
 $('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine(); });
 try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
 document.addEventListener('click', async e => {
-  if (e.target.id === 'myDl') { const cv = await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
-  if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.card.cls} on @metricxyz 👾\n${m.card.headline.toLowerCase()}\n\nWhat kind of farmer are you?`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
+  if (e.target.id === 'myDl') { try { $('#cardFrame').contentWindow.downloadCard(); } catch {} }
+  if (e.target.id === 'myLook') { try { $('#cardFrame').contentWindow.reroll(); } catch {} }
+  if (e.target.id === 'myShare') { let txt = ''; try { txt = $('#cardFrame').contentWindow.shareText(); } catch {} window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
 });
 $('#fHedged').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);

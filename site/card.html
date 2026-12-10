@@ -36,6 +36,10 @@
   .thumb{cursor:pointer;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#000}
   .thumb.on{border-color:var(--acc)}
   .thumb .cap{font:600 11px Inter;color:var(--mut);padding:6px 8px;background:var(--panel)}
+  body.embed{background:transparent;overflow:hidden}
+  body.embed .side,body.embed .gallery,body.embed .main > .hint{display:none}
+  body.embed .app{display:block;min-height:0}
+  body.embed .main{padding:0}
   @media (max-width:900px){.app{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
 
   /* ---------- card base: 1200 x 675 ---------- */
@@ -403,9 +407,19 @@ $('#dl').onclick = async () => {
   const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `metric-card-${tpl}.png`; a.click();
 };
 addEventListener('resize', draw);
+const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b']];
+let lookIdx = Math.floor(Math.random() * APPROVED.length);
+function applyLook(i){ lookIdx = (i + APPROVED.length) % APPROVED.length; const [pr, c] = APPROVED[lookIdx]; acc = c; ART.fx = 'holo'; numStyle = 'split'; tpl = 'hero'; loadPreset(pr); }
+const EMBED = new URLSearchParams(location.search).has('embed');
+if (EMBED) document.body.classList.add('embed');
+window.setWallet = w => { cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; opts(); draw(); };
+window.reroll = () => applyLook(lookIdx + 1);
+window.shareText = () => { const m = model(cur); return m.top <= 50 ? `Top ${m.top}% of @metricxyz farmers this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days\n\nWhere are you?` : `My @metricxyz farm this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% in 30 days across ${m.pools} pool${m.pools > 1 ? 's' : ''}`; };
+window.downloadCard = () => $('#dl').click();
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; W = d.wallets.filter(w => w.p && w.p.length && !w.p.every(p => p.pair.split('/').every(s => STABLE.has(s.toUpperCase()))));
-  opts(); loadPreset('girl1');
+  applyLook(lookIdx); opts();
+  if (EMBED) { parent.postMessage({type: 'mm-card-ready'}, '*'); return; }
   const q = new URLSearchParams(location.search).get('w');
   let saved = q; try { saved = saved || localStorage.getItem('mp_addr'); } catch {}
   $('#addr').value = saved || '';
