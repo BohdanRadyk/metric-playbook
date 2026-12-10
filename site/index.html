@@ -688,7 +688,7 @@ document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; prep();
   const hrs = Math.max(0, Math.round((Date.now() - d.generatedAt) / 3600000));
-  $('#live').textContent = `LIVE · ${W.filter(w => !w.stableOnly).length.toLocaleString()} farmers tracked · updated ${hrs ? hrs + 'h ago' : 'just now'}`;
+  $('#live').innerHTML = `<b>${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')}</b> farmers <span class="mut">· ${hrs ? hrs + 'h ago' : 'just now'}</span>`;
   $('#updated').textContent = `Last scan ${new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC')} · ${d.totals.scanned.toLocaleString()} scanned`;
   render();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">NO DATA YET — FIRST SCAN RUNS DAILY</div>'; });
