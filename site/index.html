@@ -410,7 +410,7 @@ const money = (v, sign=false) => {
 const pnl = v => { if (v != null && Math.abs(v) < 0.5) v = 0; return `<span class="mono ${v>0?'pos':v<0?'neg':'mut'}">${money(v,true)}</span>`; };
 const pctTxt = v => v == null ? '–' : (v >= 1000 ? '999%+' : Math.round(v) + '%');
 const short = a => a.slice(0,6)+'…'+a.slice(-4);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const chainName = c => (DATA.chains[c] || c).replace(' Chain','');
 const poolUrl = (c, a) => `https://app.metric.xyz/pool/${c}/${a}`;
 const poolA = (p, label) => p && p.pool ? `<a class="pool" href="${poolUrl(p.c, p.pool)}" data-pool="${poolUrl(p.c, p.pool)}" target="_blank" rel="noopener" title="Open this pool on Metric">${label} ↗</a>` : label;
