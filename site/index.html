@@ -617,8 +617,7 @@ function renderMine(example){
 }
 function renderExample(){
   if (MY) return;
-  const ex = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0 && w.p.length <= 5 && !isRed(w.main) && !isRed(w.earner)).sort((a,b) => b.apr - a.apr)[0];
-  if (ex) renderMine(ex);
+  $('#myOut').innerHTML = '';
 }
 const TIERS = {
   LEGEND: {foil: ['#ffe08a','#ff9a6b','#ff4fd8','#84e0f7','#ffe08a'], ink: '#ffe9a8', tint: 'rgba(255,170,90,.16)'},
