@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Card lab · metric.meta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{--bg:#0b0d12;--panel:#141821;--line:#262c38;--txt:#e8edf3;--mut:#8a94a6;--acc:#39ff9a}
@@ -41,10 +41,26 @@
   /* ---------- card base: 1200 x 675 ---------- */
   .card{width:1200px;height:675px;position:relative;overflow:hidden;color:#fff}
 
-  .art-img{position:absolute;top:0;right:0;height:100%;width:560px;object-fit:cover;z-index:1;pointer-events:none}
+  .art-img{position:absolute;top:0;right:0;height:100%;width:720px;object-fit:cover;z-index:1;pointer-events:none}
   .t-rcpt .art-img{right:auto;left:0}
   .card .in,.card .paper,.card .frame{z-index:2}
   .has-art.t-pnl .bars,.has-art.t-pnl .art,.has-art.t-wrap .b1{display:none}
+  /* T0 HERO ART */
+  .t-hero{background:#14171c;font-family:Inter}
+  .t-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 500px at 75% 40%,var(--a20),transparent 65%),radial-gradient(500px 300px at 0% 0%,var(--a9),transparent 70%)}
+  .t-hero .in{position:absolute;inset:58px 0 54px 70px;width:600px;display:flex;flex-direction:column}
+  .t-hero .top{display:flex;align-items:center;gap:22px}
+  .t-hero .brand{font:800 32px Inter;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+  .t-hero .brand i{width:16px;height:16px;border-radius:50%;background:var(--a);box-shadow:0 0 18px var(--a)}
+  .t-hero .brand b{color:var(--a)}
+  .t-hero .pill{border:1px solid #3a4048;background:#1d2127;border-radius:12px;padding:9px 16px;font:600 20px "JetBrains Mono";color:#e6ebf0}
+  .t-hero .per{font:700 24px Inter;margin-top:20px;color:#e6ebf0}
+  .t-hero .hero{margin-top:18px;font:italic 900 132px/1 "Exo 2",Inter}
+  .t-hero .sub{font:500 26px Inter;color:#c3ccd5;margin-top:6px}
+  .t-hero .grid{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}
+  .t-hero .grid span{display:block;font:500 20px Inter;color:#aeb7c1}
+  .t-hero .grid b{display:block;font:800 36px Inter;color:var(--a);margin-top:2px}
+  .t-hero .grid b.neg{color:#ff6b7f}
   /* T1 HUD (cyberpunk) */
   .t-hud{background:#05060c;font-family:Inter}
   .t-hud:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% -10%,var(--a30),transparent 60%),linear-gradient(var(--a9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--a9) 1px,transparent 1px) 0 0/40px 40px}
@@ -136,8 +152,10 @@
       <label class="chk"><input type="checkbox" id="oPool" checked> Best pool</label>
       <label class="chk"><input type="checkbox" id="oHedge" checked> Hedge</label>
       <label class="chk"><input type="checkbox" id="oAddr" checked> Wallet address</label>
+      <label class="chk"><input type="checkbox" id="oChrome" checked> Chrome number</label>
     </div>
     <div class="grp"><label class="t">Art (girl, car, anything)</label>
+      <div class="opts" id="presets" style="margin-bottom:8px"></div>
       <input type="file" id="artIn" accept="image/*" style="font-size:12px;color:var(--mut)">
       <div class="opts" id="fx" style="margin-top:8px"></div>
       <div class="hint" style="margin-top:6px">Use a picture you own or made (AI art works great). Placed on the right side of the card.</div>
@@ -159,8 +177,8 @@ const VEN = {lighter:'Lighter','lighter-rh':'Lighter',hyperliquid:'Hyperliquid',
 const short = a => a.slice(0,6) + '…' + a.slice(-4);
 const money = x => { const a = Math.abs(x), s = x < 0 ? '−' : ''; return s + '$' + (a >= 1e6 ? (a/1e6).toFixed(2)+'M' : a >= 1e3 ? (a/1e3).toFixed(1)+'K' : Math.round(a)); };
 const sgn = x => (x >= 0 ? '+' : '') ;
-let DATA, W = [], cur = null, tpl = 'hud', hero = 'ret', acc = '#39ff9a';
-const TPL = [['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
+let DATA, W = [], cur = null, tpl = 'hero', hero = 'ret', acc = '#39ff9a';
+const TPL = [['hero','Hero art'],['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
 const HERO = [['ret','Return 30D'],['pnl','Profit 30D'],['rank','Top % rank'],['size','In pools']];
 const ACC = ['#39ff9a','#00f0ff','#ff2bd6','#f5ff3b','#84e0f7','#ff7a1a','#a78bfa'];
 
@@ -201,25 +219,34 @@ function accVars(){
   for (const [n, h] of [['18','16181d'],['40','1a0533'],['70','000'],['75','000']]) { const [r2,g2,b2] = hexRgb(h), k = n/100; v += `--m${n}_${h}:rgb(${Math.round(r*k+r2*(1-k))},${Math.round(g*k+g2*(1-k))},${Math.round(b*k+b2*(1-k))});`; }
   return v;
 }
-let ART = {src: null, img: null, fx: 'glitch', cache: {}};
-const FX = [['orig','Original'],['glitch','Red / cyan'],['duo','Accent duotone'],['mono','B&W']];
+let ART = {src: null, img: null, fx: 'holo', cache: {}, preset: 'girl1'};
+const PRESETS = [['girl1','Girl 1'],['girl2','Girl 2'],['girl3','Girl 3'],['none','No art']];
+const FX = [['holo','Holo'],['glitch','Red / cyan'],['duo','Duotone'],['orig','Original']];
 function artData(){
   if (!ART.img) return null;
   const key = ART.fx + acc; if (ART.cache[key]) return ART.cache[key];
-  const W2 = 560 * 2, H2 = 675 * 2, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
+  const W2 = 720 * 2, H2 = 675 * 2, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
   const im = ART.img, r = Math.max(W2 / im.width, H2 / im.height), w = im.width * r, h = im.height * r;
-  g.drawImage(im, (W2 - w) / 2, (H2 - h) / 2, w, h);
+  g.drawImage(im, W2 - w, (H2 - h) / 2, w, h);
   if (ART.fx !== 'orig') {
     const d = g.getImageData(0, 0, W2, H2), px = d.data, [ar, ag, ab] = hexRgb(acc), src = new Uint8ClampedArray(px), sh = 14;
     for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
       const i = (y * W2 + x) * 4, L = (src[i] * .3 + src[i+1] * .59 + src[i+2] * .11) / 255;
-      if (ART.fx === 'mono') { px[i] = px[i+1] = px[i+2] = L * 255; }
+      if (ART.fx === 'holo') { const t = Math.pow(L, 0.9), hi = Math.max(0, (t - .62) / .38);
+        let r = 12 + (ar - 12) * t, gg = 15 + (ag - 15) * t, bb = 19 + (ab - 19) * t; r += (255 - r) * hi * .7; gg += (255 - gg) * hi * .7; bb += (255 - bb) * hi * .7;
+        const mesh = ((x + y) % 18 < 1.4 || (x - y + 4000) % 18 < 1.4) ? .22 * t : 0;
+        px[i] = r + (255 - r) * mesh; px[i+1] = gg + (255 - gg) * mesh; px[i+2] = bb + (255 - bb) * mesh; }
+      else if (ART.fx === 'mono') { px[i] = px[i+1] = px[i+2] = L * 255; }
       else if (ART.fx === 'duo') { px[i] = 6 + (ar - 6) * L; px[i+1] = 7 + (ag - 7) * L; px[i+2] = 12 + (ab - 12) * L; }
       else { const xl = Math.max(0, x - sh), xr = Math.min(W2 - 1, x + sh); const iL = (y * W2 + xl) * 4, iR = (y * W2 + xr) * 4;
         const Ll = (src[iL] * .3 + src[iL+1] * .59 + src[iL+2] * .11) / 255, Lr = (src[iR] * .3 + src[iR+1] * .59 + src[iR+2] * .11) / 255;
         px[i] = Math.min(255, 255 * Ll * 1.05); px[i+1] = 200 * Lr * .95; px[i+2] = 235 * Lr; }
     }
     g.putImageData(d, 0, 0);
+  }
+  if (ART.fx === 'holo') { // motion streaks
+    const [sr, sg, sb] = hexRgb(acc); g.lineCap = 'round';
+    for (let k = 0; k < 22; k++) { const y = (k * 97) % H2, x0 = (k * 211) % (W2 * .55); g.strokeStyle = `rgba(${sr},${sg},${sb},${.08 + (k % 4) * .05})`; g.lineWidth = 1 + (k % 3); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 220 + (k % 5) * 60, y - 6); g.stroke(); }
   }
   // fade into the card on the inner edge
   g.globalCompositeOperation = 'destination-in';
@@ -232,11 +259,35 @@ function withArt(html, t){
   const flip = t === 'rcpt' ? ' style="transform:scaleX(-1)"' : '';
   return html.replace('class="card ', 'class="card has-art ').replace(/(<div class="card[^>]*>)/, `$1<img class="art-img" src="${src}"${flip}>`);
 }
+function chromeText(text, size){
+  const key = 'c' + text + size + acc; if (ART.cache[key]) return ART.cache[key];
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), font = `italic 900 ${size}px "Exo 2", Inter, sans-serif`;
+  g.font = font; const w = Math.ceil(g.measureText(text).width) + size * .3, h = Math.ceil(size * 1.25);
+  cv.width = w * 2; cv.height = h * 2; g.scale(2, 2); g.font = font; g.textBaseline = 'alphabetic';
+  const [r, gg, b] = hexRgb(acc), light = `rgb(${Math.round(r + (255 - r) * .75)},${Math.round(gg + (255 - gg) * .75)},${Math.round(b + (255 - b) * .75)})`;
+  const gr = g.createLinearGradient(0, size * .1, 0, size * 1.05);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(.38, light); gr.addColorStop(.5, '#4a5560'); gr.addColorStop(.56, `rgb(${r},${gg},${b})`); gr.addColorStop(.8, light); gr.addColorStop(1, '#ffffff');
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = size * .08; g.shadowOffsetY = size * .04;
+  g.fillStyle = gr; g.fillText(text, size * .08, size * 1.0);
+  g.shadowColor = 'transparent'; g.lineWidth = Math.max(1.5, size * .015); g.strokeStyle = 'rgba(255,255,255,.55)'; g.strokeText(text, size * .08, size * 1.0);
+  return ART.cache[key] = {src: cv.toDataURL('image/png'), w, h};
+}
+function heroHtml(h, size){
+  const neg = /^[-−]/.test(h);
+  if (!$('#oChrome').checked || neg) return `<span style="${neg ? 'color:#ff4d6d' : ''}">${h}</span>`;
+  const c = chromeText(h, size); return `<img src="${c.src}" style="height:${c.h}px;width:${c.w}px;display:block;margin-left:-${size*.08}px">`;
+}
 function card(t, m){ return withArt(cardRaw(t, m), t); }
 function cardRaw(t, m){
   let [h, sub] = heroOf(m); const st = stats(m), ad = $('#oAddr').checked ? short(m.a) : '';
   if (/^[-−]/.test(h)) h = `<span style="color:#ff4d6d;text-shadow:none">${h}</span>`;
   const style = accVars();
+  if (t === 'hero') { const [hv, sb] = heroOf(m);
+    return `<div class="card t-hero" style="${style}"><div class="in">
+    <div class="top"><span class="brand"><i></i><span>metric<b>.meta</b></span></span>${ad ? `<span class="pill">${ad}</span>` : ''}</div>
+    <div class="per">Last 30 days on Metric</div>
+    <div class="hero">${heroHtml(hv, 132)}</div><div class="sub">${sb[0].toUpperCase() + sb.slice(1)}</div>
+    <div class="grid">${st.slice(0,4).map(([v,l]) => `<div><span>${l[0] + l.slice(1).toLowerCase()}</span><b class="${/^[-−]/.test(v) ? 'neg' : ''}">${v}</b></div>`).join('')}</div></div></div>`; }
   if (t === 'hud') return `<div class="card t-hud" style="${style}"><div class="frame"></div><div class="in">
     <div class="top"><span>METRIC <i>//</i> FARMER</span><span class="addr">${ad}</span></div>
     <div class="lbl">${sub.toUpperCase()}</div><div class="hero">${h}</div>
@@ -274,6 +325,7 @@ function draw(){
 function opts(){
   $('#tpls').innerHTML = TPL.map(([k,n]) => `<button class="opt ${k===tpl?'on':''}" data-tpl="${k}">${n}</button>`).join('');
   $('#heroes').innerHTML = HERO.map(([k,n]) => `<button class="opt ${k===hero?'on':''}" data-hero="${k}">${n}</button>`).join('');
+  $('#presets').innerHTML = PRESETS.map(([k,n]) => `<button class="opt ${k===ART.preset?'on':''}" data-preset="${k}">${n}</button>`).join('');
   $('#fx').innerHTML = FX.map(([k,n]) => `<button class="opt ${k===ART.fx?'on':''}" data-fx="${k}">${n}</button>`).join('');
   $('#sws').innerHTML = ACC.map(c => `<b class="${c===acc?'on':''}" data-acc="${c}" style="background:${c}"></b>`).join('');
 }
@@ -286,10 +338,13 @@ function pick(a){
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tpl],[data-t]'); if (t) { tpl = t.dataset.tpl || t.dataset.t; opts(); draw(); return; }
   const h = e.target.closest('[data-hero]'); if (h) { hero = h.dataset.hero; opts(); draw(); return; }
+  const pr = e.target.closest('[data-preset]'); if (pr) { loadPreset(pr.dataset.preset); return; }
   const f = e.target.closest('[data-fx]'); if (f) { ART.fx = f.dataset.fx; opts(); draw(); return; }
   const c = e.target.closest('[data-acc]'); if (c) { acc = c.dataset.acc; document.documentElement.style.setProperty('--acc', acc); opts(); draw(); return; }
 });
-$('#artIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { ART.img = im; ART.cache = {}; draw(); }; im.src = rd.result; }; rd.readAsDataURL(f); });
+function loadPreset(k){ ART.preset = k; ART.cache = {}; if (k === 'none') { ART.img = null; opts(); draw(); return; } const im = new Image(); im.onload = () => { ART.img = im; opts(); draw(); }; im.src = `art/${k}.jpg`; }
+$('#oChrome').addEventListener('change', draw);
+$('#artIn').addEventListener('change', e => { ART.preset = 'upload'; const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { ART.img = im; ART.cache = {}; draw(); }; im.src = rd.result; }; rd.readAsDataURL(f); });
 ['oUsd','oPool','oHedge','oAddr'].forEach(id => $('#'+id).addEventListener('change', draw));
 $('#load').onclick = () => pick($('#addr').value);
 $('#addr').addEventListener('keydown', e => e.key === 'Enter' && pick($('#addr').value));
@@ -303,7 +358,7 @@ $('#dl').onclick = async () => {
 addEventListener('resize', draw);
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; W = d.wallets.filter(w => w.p && w.p.length && !w.p.every(p => p.pair.split('/').every(s => STABLE.has(s.toUpperCase()))));
-  opts();
+  opts(); loadPreset('girl1');
   const q = new URLSearchParams(location.search).get('w');
   let saved = q; try { saved = saved || localStorage.getItem('mp_addr'); } catch {}
   $('#addr').value = saved || '';
