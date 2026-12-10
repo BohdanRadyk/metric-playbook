@@ -226,7 +226,7 @@ const TIP = {
   money: 'How much money this farmer has in Metric pools right now.',
   pool: 'The pool with the most money. Click the name to open it on Metric.',
   range: 'How close to the price the liquidity sits. On the Metric pool page, select the bins between minus and plus this % around the 0% oracle line. Tighter = earns more per trade.',
-  hedge: 'YES = the farmer shorts the same tokens on Hyperliquid or Lighter, so price drops don\'t hurt them. NO = not hedged there (could be hedged on Variational or another wallet).',
+  hedge: 'Where the farmer shorts the same tokens to cover the price: LIGHTER or HL (Hyperliquid). NO = no short found there (could be on Variational or another wallet).',
   rating: 'TOP = 3%+ in 30 days · GOOD = 1.2%+ · OK = above 0% · LOSING = below 0% · NEW = less than 7 days in the pool.',
   diff: 'How hard the setup is to copy. EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools.',
   est: 'Estimate: this wallet was scanned before exact capital-time data was collected, so the % is rough. It gets exact after the next daily scan.',
@@ -287,9 +287,19 @@ function rating(apr){
   if (apr >= 0) return ['OK','t-ok'];
   return ['LOSING','t-bad'];
 }
+const VENUES = {
+  hyperliquid: ['Hyperliquid', 'HL', 'https://app.hyperliquid.xyz/trade'],
+  lighter: ['Lighter', 'LIGHTER', 'https://app.lighter.xyz/?referral=0XSPIVACH'],
+  'lighter-rh': ['Lighter Robinhood', 'LIGHTER', 'https://robinhoodchain.lighter.xyz/?referral=0XSPIVACH'],
+  io: ['Entropy (on Hyperliquid)', 'HL', 'https://entropy.io/?r=spivach'],
+  xyz: ['trade.xyz (on Hyperliquid)', 'HL', 'https://app.hyperliquid.xyz/trade'],
+};
+const venueInfo = v => VENUES[v] || [`${v} (on Hyperliquid)`, 'HL', 'https://app.hyperliquid.xyz/trade'];
+function hedgeVenues(w){ const out = new Set(); for (const t of Object.values(w.h?.tok || {})) if (t.ratio >= 0.3) (t.venues || []).forEach(v => out.add(v)); return [...out]; }
 function hedgeTxt(w){
   if (!w.h || w.h.s == null) return w.stableOnly ? ['STABLE','n'] : ['—','n'];
-  return w.h.s >= 0.8 ? ['YES','y'] : w.h.s >= 0.3 ? ['PARTLY','p'] : ['NO','n'];
+  const where = [...new Set(hedgeVenues(w).map(v => venueInfo(v)[1]))].join(' + ');
+  return w.h.s >= 0.8 ? [where || 'YES','y'] : w.h.s >= 0.3 ? ['PARTLY' + (where ? ' · ' + where : ''),'p'] : ['NO','n'];
 }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('on'), 2600); }
 
@@ -349,7 +359,16 @@ function detail(w){
   else {
     const list = Object.entries(shorts).map(([k,v]) => v == null ? `<b>${esc(k)}</b> (both sides, split by value)` : `<b class="mono">${fmtTok(v)} ${esc(k)}</b>`).join(', ');
     const isHedged = w.h && w.h.s >= 0.3;
-    if (list) steps.push([isHedged ? 'ok' : 'warn', `${isHedged ? 'Hedge like this farmer' : 'This farmer is NOT hedged on Hyperliquid or Lighter. To farm without price risk'}: short ${list} on Lighter, Hyperliquid or Variational, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
+    if (isHedged) {
+      const byVenue = {};
+      for (const [k,t] of Object.entries(w.h.tok || {})) if (t.short > 0) { const key = (t.venues || []).join('+'); (byVenue[key] ||= []).push(`<b class="mono">${fmtTok(t.short)} ${esc(k)}</b>`); }
+      const theirs = Object.entries(byVenue).map(([key, toks]) => {
+        const vs = key.split('+').filter(Boolean).map(v => { const [name,,url] = venueInfo(v); return `<a href="${url}" target="_blank" rel="noopener" data-stop>${esc(name)} ↗</a>`; }).join(' + ');
+        return `Short on ${vs}: ${toks.join(', ')}`;
+      }).join('<br>');
+      steps.push(['ok', `<b>Where this farmer hedges:</b> ${Math.round(w.h.s*100)}% of the pool price risk is covered<br>${theirs}`]);
+      const mainV = hedgeVenues(w)[0]; if (list) steps.push(['', `For your ${money(CAP)}: short ${list} on ${mainV ? `<a href="${venueInfo(mainV)[2]}" target="_blank" rel="noopener" data-stop>${esc(venueInfo(mainV)[0])} ↗</a>` : 'the same exchange'}, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
+    } else if (list) steps.push(['warn', `This farmer has NO short on Hyperliquid or Lighter, so he takes the price risk. To farm without it: short ${list} on <a href="https://app.lighter.xyz/?referral=0XSPIVACH" target="_blank" rel="noopener" data-stop>Lighter ↗</a>, Hyperliquid or <a href="https://omni.variational.io/?ref=OMNISPIVACH" target="_blank" rel="noopener" data-stop>Variational ↗</a>, low leverage (2-3x)`]);
   }
   steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range and the short once a day']);
   let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN 30D</th></tr></thead><tbody>`;
@@ -365,7 +384,7 @@ function detail(w){
     <div class="pills">
       <a class="neon-btn mag" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener" data-stop>OPEN METRIC ↗</a>
       <a class="pill" href="https://metric.tools/address/${w.a}" target="_blank" rel="noopener" data-stop>Wallet history ↗</a>
-      <a class="pill" href="https://hypurrscan.io/address/${w.a}" target="_blank" rel="noopener" data-stop>Shorts on Hyperliquid ↗</a>
+      ${hedgeVenues(w).some(v => venueInfo(v)[1] === 'HL') ? `<a class="pill" href="https://hypurrscan.io/address/${w.a}" target="_blank" rel="noopener" data-stop>Shorts on Hyperliquid ↗</a>` : ''}
       <span class="pill" data-copyaddr="${w.a}">Copy address</span>
     </div>
     ${tbl}
