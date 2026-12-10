@@ -204,6 +204,7 @@
     <div class="spacer"></div>
     <span id="fBox" style="display:contents">
       <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="50">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
+      <label class="chk" data-tip="Only farmers who short the same tokens on Hyperliquid or Lighter, so price moves don't hurt them."><input type="checkbox" id="fHedged"> HEDGED</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
     </span>
   </div>
@@ -307,7 +308,8 @@ function renderCards(){
 
 function filtered(){
   const s = $('#fSearch').value.trim().toLowerCase();
-  return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
+  const hedged = $('#fHedged').checked;
+  return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!hedged || (w.h && w.h.s >= 0.8)) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
     .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
 }
 const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${key}"`:''} data-tip="${esc(TIP[tip])}">${label}${sortKey===key?(sortDir<0?' ▼':' ▲'):''}</th>`;
@@ -577,6 +579,7 @@ function openFarmer(a, fromCard){
   const w = W.find(x => x.a === a); if (!w) return;
   openRow = a; tab = 'farmers';
   document.querySelectorAll('#segTab div').forEach(x => x.classList.toggle('on', x.dataset.t === 'farmers'));
+  if ($('#fHedged').checked && !(w.h && w.h.s >= 0.8)) $('#fHedged').checked = false;
   if (w.v < minV) { minV = 50; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '50')); }
   $('#fSearch').value = ''; render();
   toast(`Setup opened for ${short(a)} — follow the steps`);
@@ -620,6 +623,7 @@ document.addEventListener('click', async e => {
   if (e.target.id === 'myDl') { const cv = await cardCanvas(); const a = document.createElement('a'); a.download = 'metric-farmer-card.png'; a.href = cv.toDataURL('image/png'); a.click(); }
   if (e.target.id === 'myShare') { const m = MY; const txt = `I'm ${m.card.cls} on @metricxyz 👾\n${m.card.headline.toLowerCase()}\n\nWhat kind of farmer are you?`; window.open('https://x.com/intent/post?text=' + encodeURIComponent(txt), '_blank'); }
 });
+$('#fHedged').addEventListener('change', render);
 $('#fSearch').addEventListener('input', render);
 document.addEventListener('change', e => { if (e.target.id === 'capIn') { const v = +e.target.value; if (v > 0) { CAP = v; render(); } } });
 document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key === 'Enter') e.target.blur(); });
