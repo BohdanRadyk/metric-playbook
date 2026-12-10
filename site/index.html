@@ -184,11 +184,11 @@
     <a class="neon-btn" href="https://app.metric.xyz/r/0xspivach" target="_blank" rel="noopener">START FARMING ↗</a>
   </div>
 
-  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earns per year. Click a card to see their full setup.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">01</span><h2>TOP FARMERS</h2><span class="q" data-tip="Farmers with $10K+ in pools, ranked by how much each $100 in their pools earned over the last 30 days. Farmers in the pool for less than 7 days are not ranked yet. Click a card to see their full setup.">?</span><span class="ln"></span></div>
   <div class="cards" id="cards"></div>
   <div id="cardsSetup"></div>
 
-  <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it. Best return per year first. Small samples swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
+  <div class="sec"><span class="idx">02</span><h2>LOW-DEPO · UNDER $1K</h2><span class="q" data-tip="How farmers with less than $1,000 in pools do it. Best 30-day return first. Small samples swing a lot, so look at the setup, not just the %.">?</span><span class="ln"></span></div>
   <div class="cards" id="lowCards"></div>
   <div id="lowSetup"></div>
 
@@ -204,8 +204,6 @@
     <div class="spacer"></div>
     <span id="fBox" style="display:contents">
       <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="50">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
-      <label class="chk" data-tip="Hides farmers who only use stablecoin pools like USDC/USDT. Those are low-risk but low-reward."><input type="checkbox" id="fStable" checked> NO STABLES</label>
-      <label class="chk" data-tip="Only setups with 1-2 pools, the easiest to copy."><input type="checkbox" id="fEasy"> EASY ONLY</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
     </span>
   </div>
@@ -221,13 +219,14 @@ const $ = s => document.querySelector(s);
 const STABLE = new Set(['USDC','USDT','USDG','USDE','SUSDE','DAI','USD1','FDUSD']);
 const YEAR = 31536000, MIN_CAPSEC = 1000 * 86400 * 3;
 const TIP = {
-  apr: 'How much every $100 in the pool earns in a year, at the last 30 days\' pace. Comes from trades going through the liquidity. Metric points are extra on top.',
+  apr: 'How much every $100 in the pool earned over the last 30 days, on top of just holding the tokens. Metric points are extra on top.',
+  fresh: 'In the pool for less than 7 days, too early to judge the result.',
   profit: 'Dollars made in the last 30 days compared to simply holding the same tokens.',
   money: 'How much money this farmer has in Metric pools right now.',
   pool: 'The pool with the most money. Click the name to open it on Metric.',
   range: 'How close to the price the liquidity sits. On the Metric pool page, select the bins between minus and plus this % around the 0% oracle line. Tighter = earns more per trade.',
   hedge: 'YES = the farmer shorts the same tokens on Hyperliquid or Lighter, so price drops don\'t hurt them. NO = not hedged there (could be hedged on Variational or another wallet).',
-  rating: 'TOP = 40%+ per year · GOOD = 15%+ · OK = above 0% · LOSING = below 0%.',
+  rating: 'TOP = 3%+ in 30 days · GOOD = 1.2%+ · OK = above 0% · LOSING = below 0% · NEW = less than 7 days in the pool.',
   diff: 'How hard the setup is to copy. EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools.',
   est: 'Estimate: this wallet was scanned before exact capital-time data was collected, so the % is rough. It gets exact after the next daily scan.',
   gas: 'Ethereum gas is expensive. With small amounts, fees can eat the profit. BNB Chain and Robinhood are much cheaper.',
@@ -272,15 +271,18 @@ const fmtTok = x => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(2) : x.toPrecis
 let CAP = 1000;
 let DATA, W = [], tab = 'farmers', minV = 10000, sortKey = 'apr', sortDir = -1, openRow = null, openCard = null;
 
+// return over the last 30 days on time-weighted capital (not annualized)
+const MONTH = 30 * 86400, MIN_DAYS = 7;
 function yearly(net, capSec, value){
-  if (capSec && capSec >= MIN_CAPSEC) return net / capSec * YEAR * 100;
-  if (!capSec && value > 0) return net / value * (365/30) * 100;
+  if (capSec && capSec >= MIN_CAPSEC) return net / capSec * MONTH * 100;
+  if (!capSec && value > 0) return net / value * 100;
   return null;
 }
+const isNew = (capSec, value) => !!(capSec && value > 0 && capSec / (value * 86400) < MIN_DAYS);
 function rating(apr){
   if (apr == null) return ['NEW','t-ok'];
-  if (apr >= 40) return ['TOP','t-top'];
-  if (apr >= 15) return ['GOOD','t-good'];
+  if (apr >= 3) return ['TOP','t-top'];
+  if (apr >= 1.2) return ['GOOD','t-good'];
   if (apr >= 0) return ['OK','t-ok'];
   return ['LOSING','t-bad'];
 }
@@ -293,7 +295,7 @@ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add(
 function prep(){
   W = DATA.wallets.map(w => {
     const main = [...w.p].sort((a,b)=>b.v-a.v)[0];
-    return {...w, main, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: yearly(w.n30, w.c30, w.v), est: !w.c30};
+    return {...w, main, mainPair: main ? main.pair : '', stableOnly: w.p.every(p => isStablePair(p.pair)), apr: isNew(w.c30, w.v) ? null : yearly(w.n30, w.c30, w.v), fresh: isNew(w.c30, w.v), est: !w.c30};
   });
 }
 
@@ -304,9 +306,8 @@ function renderCards(){
 }
 
 function filtered(){
-  const s = $('#fSearch').value.trim().toLowerCase(), hideStable = $('#fStable').checked;
-  const easy = $('#fEasy').checked;
-  return W.filter(w => w.v >= minV && (!hideStable || !w.stableOnly) && (!easy || w.p.length <= 2) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
+  const s = $('#fSearch').value.trim().toLowerCase();
+  return W.filter(w => w.v >= minV && (s || !w.stableOnly) && (!s || w.a.includes(s) || w.p.some(p => p.pair.toLowerCase().includes(s))))
     .sort((a,b) => ((a[sortKey] ?? -1e18) - (b[sortKey] ?? -1e18)) * sortDir);
 }
 const th = (key, label, tip, cls='') => `<th class="${cls}" ${key?`data-sort="${key}"`:''} data-tip="${esc(TIP[tip])}">${label}${sortKey===key?(sortDir<0?' ▼':' ▲'):''}</th>`;
@@ -315,11 +316,11 @@ function renderFarmers(){
   const rows = filtered();
   $('#sec2').textContent = `ALL FARMERS · ${rows.length}`;
   if (!rows.length) { $('#view').innerHTML = '<div class="empty">NO FARMERS MATCH THESE FILTERS</div>'; return; }
-  let h = `<table><thead><tr><th class="l">#</th><th class="l">FARMER</th>${th('', 'RATING', 'rating', 'l')}${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN / YR','apr')}${th('n30','PROFIT 30D','profit')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l">#</th><th class="l">FARMER</th>${th('', 'RATING', 'rating', 'l')}${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
   rows.slice(0,300).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
     h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l"><span class="tag ${rc}">${rt}</span></td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
-      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${pctTxt(w.apr)}${w.est?'<sup class="est">EST</sup>':''}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
+      <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est?'<sup class="est">EST</sup>':'')}</td><td>${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
       <td class="l hide-m mpc"><span class="mp">${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
     if (openRow === w.a) h += `<tr class="detail"><td colspan="9">${detail(w)}</td></tr>`;
@@ -349,10 +350,10 @@ function detail(w){
     if (list) steps.push([isHedged ? 'ok' : 'warn', `${isHedged ? 'Hedge like this farmer' : 'This farmer is NOT hedged on Hyperliquid or Lighter. To farm without price risk'}: short ${list} on Lighter, Hyperliquid or Variational, low leverage (2-3x). When the pool sells tokens, cut the short by the same amount`]);
   }
   steps.push(['', 'Leave it running. Don\'t swap or move liquidity, just check the range and the short once a day']);
-  let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN / YR</th></tr></thead><tbody>`;
+  let tbl = `<table class="mini"><thead><tr><th class="l">POOL</th><th>MONEY</th><th>RANGE</th><th>PROFIT 30D</th><th>RETURN 30D</th></tr></thead><tbody>`;
   [...w.p].sort((a,b)=>b.v-a.v).forEach(p => {
-    const apr = yearly(p.n30, p.c30, p.v);
-    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span></td><td class="mono">${money(p.v)}</td><td class="mono">${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${pctTxt(apr)}</td></tr>`;
+    const fr = isNew(p.c30, p.v), apr = fr ? null : yearly(p.n30, p.c30, p.v);
+    tbl += `<tr><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span></td><td class="mono">${money(p.v)}</td><td class="mono">${rangeTxt(p)}</td><td>${pnl(p.n30)}</td><td class="mono ${apr>0?'pos':apr<0?'neg':''}">${fr ? 'NEW' : pctTxt(apr)}</td></tr>`;
   });
   tbl += '</tbody></table>';
   return `<div class="setup">
@@ -372,7 +373,7 @@ function detail(w){
 function renderPools(){
   const rows = DATA.pools.map(p => ({...p, apr: yearly(p.net30, p.c30, p.lpValue)})).sort((a,b) => (b.apr ?? -1e9) - (a.apr ?? -1e9));
   $('#sec2').textContent = `BEST POOLS · ${rows.length}`;
-  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.apr)}">RETURN / YR</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
+  let h = `<table><thead><tr><th class="l" data-tip="${esc(TIP.pool)}">POOL</th><th data-tip="How many of the tracked farmers use this pool.">FARMERS</th><th data-tip="${esc(TIP.apr)}">RETURN 30D</th><th data-tip="${esc(TIP.profit)}">PROFIT 30D</th><th data-tip="${esc(TIP.range)}">TYPICAL RANGE</th><th class="hide-m" data-tip="Total trading volume of the pool in the last 7 days.">VOLUME 7D</th></tr></thead><tbody>`;
   rows.forEach(p => {
     h += `<tr class="row"><td class="l">${poolA(p, esc(p.pair))} <span class="chip">${esc(chainName(p.c))}</span></td><td class="mono">${p.lps}</td><td class="big ${p.apr>0?'pos':p.apr<0?'neg':''}">${pctTxt(p.apr)}</td><td>${pnl(p.net30)}</td><td class="mono">${p.medianWidth==null?'–':'±'+(p.medianWidth/2).toFixed(3)+'%'}</td><td class="mono hide-m">${money(p.vol7)}</td></tr>`;
   });
@@ -385,7 +386,7 @@ function cardHtml(w, i, where){
   const [ht, hc] = hedgeTxt(w), d = difficulty(w), on = openCard && openCard.a === w.a && openCard.where === where;
   return `<div class="card mini ${on?'sel':''}" data-card="${w.a}" data-where="${where}">
       <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:11px">${short(w.a)}</span></div>
-      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ YR</small></div><div class="mprof">${pnl(w.n30)}<i class="lbl">PROFIT 30D</i></div></div>
+      <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ 30D</small></div><div class="mprof">${pnl(w.n30)}<i class="lbl">PROFIT 30D</i></div></div>
       <div class="mfoot"><span>${poolA(w.main, esc(w.main.pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? '▴' : '▾'}</span></div>
     </div>`;
 }
@@ -576,8 +577,7 @@ function openFarmer(a, fromCard){
   const w = W.find(x => x.a === a); if (!w) return;
   openRow = a; tab = 'farmers';
   document.querySelectorAll('#segTab div').forEach(x => x.classList.toggle('on', x.dataset.t === 'farmers'));
-  if (w.v < minV || (w.stableOnly && $('#fStable').checked)) { minV = 50; $('#fStable').checked = false; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '50')); }
-  if ($('#fEasy').checked && w.p.length > 2) $('#fEasy').checked = false;
+  if (w.v < minV) { minV = 50; document.querySelectorAll('#segMin div').forEach(x => x.classList.toggle('on', x.dataset.m === '50')); }
   $('#fSearch').value = ''; render();
   toast(`Setup opened for ${short(a)} — follow the steps`);
   if (fromCard) document.querySelector(`tr.row[data-a="${a}"]`)?.scrollIntoView({behavior:'smooth', block:'start'});
@@ -613,8 +613,6 @@ document.addEventListener('click', e => {
     if (openRow === a) { openRow = null; render(); } else openFarmer(a, false);
     const nr = document.querySelector(`tr.row[data-a="${a}"]`); if (nr) window.scrollBy({top: nr.getBoundingClientRect().top - y, behavior: 'instant'}); }
 });
-$('#fStable').addEventListener('change', render);
-$('#fEasy').addEventListener('change', render);
 $('#myGo').addEventListener('click', runMine);
 $('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine(); });
 try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
