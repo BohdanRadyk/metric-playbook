@@ -380,7 +380,7 @@ const money = (v, sign=false) => {
   const t = a >= 1e6 ? (a/1e6).toFixed(2)+'M' : a >= 1e4 ? (a/1e3).toFixed(1)+'K' : a >= 1e3 ? (a/1e3).toFixed(2)+'K' : a.toFixed(0);
   return s + '$' + t;
 };
-const pnl = v => `<span class="mono ${v>0?'pos':v<0?'neg':'mut'}">${money(v,true)}</span>`;
+const pnl = v => { if (v != null && Math.abs(v) < 0.5) v = 0; return `<span class="mono ${v>0?'pos':v<0?'neg':'mut'}">${money(v,true)}</span>`; };
 const pctTxt = v => v == null ? '–' : (v >= 1000 ? '999%+' : Math.round(v) + '%');
 const short = a => a.slice(0,6)+'…'+a.slice(-4);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -597,7 +597,7 @@ function renderLow(){
 
 // ---------- your farmer card (live scan) ----------
 const MAPI = 'https://api.metric.xyz/public/v1/';
-let MLAST = 0;
+let MLAST = 0, WPOOLS = null;
 const mget = async (path, tries = 2) => {
   const gap = Date.now() - MLAST; if (gap < 450) await new Promise(r => setTimeout(r, 450 - gap)); MLAST = Date.now();
   const r = await fetch(MAPI + path);
@@ -616,6 +616,9 @@ async function scanMine(addr){
   const out = {a: addr, v: 0, n30: 0, c30: 0, p: [], hist: []}; let histCalls = 0;
   const addHist = (pj, c, pool, pair) => { for (const x of pj?.positions || []) if (!x.isOpen && x.closedAt) out.hist.push({pool, c, pair, opened: x.openedAt, closed: x.closedAt, net: x.summary?.netFiat || 0}); };
   const pairOf = (pj, pool) => { const t0 = pj?.tokens?.token0, t1 = pj?.tokens?.token1; return t0 && t1 ? `${t0.symbol}/${t1.symbol}` : (DATA.pools.find(p => p.pool === pool)?.pair || '?'); };
+  const seen = new Set();
+  let known = [];
+  try { const wpj = WPOOLS || (WPOOLS = await fetch('wallet-pools.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null)); if (wpj && wpj.wallets[addr]) known = wpj.wallets[addr].map(i => wpj.pools[i]); } catch {}
   for (const c of [1, 56, 4663]) {
     setScan(`scanning ${DATA.chains[c]}…`);
     const pos = await mget(`evm/${c}/positions/${addr}`);
@@ -630,6 +633,7 @@ async function scanMine(addr){
       if ((r0 > 0n || r1 > 0n) && x.range) e.ranges.push([x.range.lowerOffsetRatio * 100, x.range.upperOffsetRatio * 100]);
     }
     for (const e of Object.values(by)) {
+      seen.add(c + ':' + e.pool);
       if (e.r0 === 0n && e.r1 === 0n) {
         if (e.last && Date.now() / 1000 - e.last < 30 * 86400) {
           const pf = await mget(`evm/${c}/${e.pool}/positions/${addr}/performance?contract_version=v1&period=30d&fiat=USD`);
@@ -652,6 +656,13 @@ async function scanMine(addr){
       if (histCalls < 12) { histCalls++; try { const pa = await mget(`evm/${c}/${e.pool}/positions/${addr}/performance?contract_version=v1&period=all&fiat=USD`); addHist(pa, c, e.pool, pair); const op = (pa?.positions || []).filter(x => x.isOpen); out.p[out.p.length - 1].allNet = op.reduce((a, x) => a + (x.summary?.netFiat || 0), 0); out.p[out.p.length - 1].opened = Math.min(...op.map(x => x.openedAt || Infinity)); } catch (er) { if (er.message === 'RATE') out.histCut = true; else throw er; } }
       out.v += v; out.n30 += net; out.c30 += cs;
     }
+  }
+  // pools this wallet left completely: Metric's positions list forgets them, our scanner remembers them
+  for (const k of known) {
+    if (seen.has(k) || histCalls >= 12) continue;
+    const [cs, pool] = k.split(':'), c = +cs; histCalls++;
+    setScan(`reading old positions on ${DATA.chains[c] || 'Metric'}…`);
+    try { const pa = await mget(`evm/${c}/${pool}/positions/${addr}/performance?contract_version=v1&period=all&fiat=USD`); addHist(pa, c, pool, pairOf(pa, pool)); } catch (er) { if (er.message === 'RATE') { out.histCut = true; break; } }
   }
   setScan('checking hedges on Hyperliquid and Lighter…');
   const dx = await hlPost({type: 'perpDexs'});
@@ -767,7 +778,7 @@ function renderScan(m){
     h += `<div class="shd">▸ CLOSED POSITIONS · ${hist.length}</div><table class="mini"><thead><tr><th class="l">POOL</th><th class="hide-m">OPENED</th><th>CLOSED</th><th class="hide-m">DAYS</th><th>RESULT</th></tr></thead><tbody>`;
     for (const x of hist.slice(0, 40)) h += `<tr><td class="l">${poolA({pool: x.pool, c: x.c}, esc(x.pair))} <span class="chip">${esc(chainName(x.c))}</span></td><td class="mono hide-m">${dshort(x.opened)}</td><td class="mono">${dshort(x.closed)}</td><td class="mono hide-m">${x.opened && x.closed ? Math.max(1, Math.round((x.closed - x.opened) / 86400)) : '–'}</td><td>${pnl(x.net)}</td></tr>`;
     h += `</tbody></table>`;
-  } else if (!m.p.length) h += `<div class="scanning">▸ No closed positions found either. This wallet hasn't used Metric pools yet.</div>`;
+  } else if (!m.p.length) h += `<div class="scanning">▸ No closed positions found either. We only see positions from the last weeks of our scans, so older activity may not show.</div>`;
   if (m.histCut) h += `<div class="pnote">Metric slowed us down, so some closed positions may be missing. Scan again in a few minutes for the full history.</div>`;
   h += `<div class="pnote">Results are measured against just holding the same tokens. Metric points and gas are not included.</div><div id="myCardBox"></div></div>`;
   $('#myOut').innerHTML = h;

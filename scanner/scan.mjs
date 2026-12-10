@@ -128,4 +128,15 @@ const site = {
   pools: poolsOut,
 };
 await writeFile("site/data.json", JSON.stringify(site));
+
+// pools each wallet ever added liquidity to (for the live wallet history on the site)
+{
+  const list = [], idx = {}, wp = {};
+  for (const [addr, w] of Object.entries(state.wallets)) {
+    if (!w.pools || !w.pools.length) continue;
+    wp[addr] = w.pools.map((k) => (idx[k] ??= list.push(k) - 1));
+  }
+  await writeFile("site/wallet-pools.json", JSON.stringify({ generatedAt: Date.now(), pools: list, wallets: wp }));
+  log(`wallet-pools: ${Object.keys(wp).length} wallets, ${list.length} pools`);
+}
 log(`done: scanned ${done} this run, ${wallets.length} wallets on site`);

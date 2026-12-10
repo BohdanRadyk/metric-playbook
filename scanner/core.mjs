@@ -112,6 +112,7 @@ export async function discover(pools, state, { lookbackDays = 30, chunk = 5000 }
     const st = (state.chains[c.id] ||= {});
     const fromDefault = latest - Math.ceil((lookbackDays * 86400) / c.blockTime);
     let from = st.lastBlock ? st.lastBlock + 1 : Math.max(0, fromDefault);
+    if (!st.poolsV1) from = Math.max(0, fromDefault); // one-time re-read so every wallet also remembers its pools
     if (from < fromDefault) from = fromDefault; // never go further back than the lookback
     let found = 0;
     log(`discover ${key}: blocks ${from}..${latest}`);
@@ -133,13 +134,15 @@ export async function discover(pools, state, { lookbackDays = 30, chunk = 5000 }
         const owner = ("0x" + l.topics[1].slice(26)).toLowerCase();
         const w = (state.wallets[owner] ||= { chains: [], firstSeen: Date.now(), lastScanned: 0 });
         if (!w.chains.includes(c.id)) w.chains.push(c.id);
+        const pk = c.id + ':' + String(l.address).toLowerCase();
+        w.pools ||= []; if (!w.pools.includes(pk)) w.pools.push(pk);
         const ts = Date.now() - (latest - parseInt(l.blockNumber, 16)) * c.blockTime * 1000;
         w.lastActivity = Math.max(w.lastActivity || 0, Math.round(ts));
         found++;
       }
       if (i % 400 === 0 && i) log(`discover ${key}: ${i}/${jobs.length} requests`);
     }
-    st.lastBlock = latest;
+    st.lastBlock = latest; st.poolsV1 = true;
     log(`discover ${key}: ${found} add events`);
   }
 }
