@@ -1,0 +1,113 @@
+/* metric.meta theme: Arcade */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+html.th-arcade{--bg:#05010f;--panel:#0b0620;--panel2:#0b0620;--line:#3a2f7a;--cyan:#19f6ff;--mag:#ff3df2;--yel:#ffde00;--grn:#3dff6b;--red:#ff2a2a;--txt:#fff;--mut:#8f8fb8;scroll-behavior:smooth}
+html.th-arcade *,html.th-arcade *:before,html.th-arcade *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-arcade body{font:20px/1.2 VT323,monospace;color:#fff;background:#05010f;text-transform:uppercase}
+html.th-arcade body:before{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent),radial-gradient(1px 1px at 55% 50%,#9cf,transparent),#05010f;}
+html.th-arcade body:after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+html.th-arcade input{text-transform:none}
+html.th-arcade a{color:#19f6ff}
+html.th-arcade .mono,html.th-arcade .chip,html.th-arcade .mprof,html.th-arcade .scanning,html.th-arcade .mine-in input,html.th-arcade .calc input,html.th-arcade td{font-family:VT323,monospace!important}
+html.th-arcade .logo,html.th-arcade .sec h2,html.th-arcade .rk,html.th-arcade .apr,html.th-arcade th,html.th-arcade td.big,html.th-arcade .setup .ttl,html.th-arcade .tag,html.th-arcade .neon-btn,html.th-arcade .card.mini .tg,html.th-arcade .calc label,html.th-arcade .seg div,html.th-arcade .pill,html.th-arcade .built,html.th-arcade .mprof .lbl,html.th-arcade .chip.risk,html.th-arcade .st .n,html.th-arcade label.chk,html.th-arcade .apr small,html.th-arcade .sec .idx,html.th-arcade .how b{font-family:"Press Start 2P",monospace!important}
+html.th-arcade .tagline,html.th-arcade .live,html.th-arcade .srcline,html.th-arcade .how,html.th-arcade footer,html.th-arcade .st,html.th-arcade input[type=search],html.th-arcade #tipbox,html.th-arcade .toast,html.th-arcade .excap,html.th-arcade .hint{font-family:VT323,monospace!important}
+/* top */
+html.th-arcade .top{background:#0b0620;border:1px solid #3a2f7a;border-radius:0;box-shadow:none;padding:12px 16px;color:#fff}
+html.th-arcade .logo{color:#fff;font-size:18px;font-weight:800}
+html.th-arcade .logo i{color:#ff3df2}
+html.th-arcade .tagline{color:#8f8fb8}
+html.th-arcade .live,html.th-arcade .live .mut{color:#8f8fb8} html.th-arcade .live b{color:#fff}
+html.th-arcade .dot{background:#3dff6b;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-arcade .neon-btn,html.th-arcade .card.mini .tg,html.th-arcade .pill,html.th-arcade .iconbtn,html.th-arcade .built{background:#ff2a2a!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:inset -4px -4px 0 #a00000,inset 4px 4px 0 #ff8080!important;font-weight:700;text-decoration:none!important}
+html.th-arcade .neon-btn:hover,html.th-arcade .card.mini .tg:hover,html.th-arcade .pill:hover,html.th-arcade .iconbtn:hover,html.th-arcade .built:hover{background:#ffde00!important;color:#000!important}
+html.th-arcade .neon-btn.mag,html.th-arcade .top > .neon-btn{background:#3dff6b!important;color:#000!important}
+html.th-arcade .built b{color:inherit}
+html.th-arcade .card.mini.sel .tg{background:#ffde00!important;color:#000!important}
+/* sections */
+html.th-arcade .sec{margin:30px 0 12px}
+html.th-arcade .sec h2{color:#ffde00;font-size:14px;font-weight:800}
+html.th-arcade .sec .idx{color:#ff3df2}
+html.th-arcade .sec .ln{background:#3a2f7a;height:1px}
+html.th-arcade .sec .q{border-color:#8f8fb8;color:#8f8fb8}
+/* cards */
+html.th-arcade .card{background:#0b0620;border:4px solid #19f6ff;border-radius:0;box-shadow:0 0 0 4px #05010f,0 0 0 8px #ff3df2;}
+html.th-arcade .card:before,html.th-arcade .card:after{display:none}
+html.th-arcade .card:hover{border-color:#19f6ff;box-shadow:0 0 0 4px #05010f,0 0 0 8px #ff3df2;background:#0b0620}
+html.th-arcade .card.sel{border-color:#ff3df2;box-shadow:none}
+html.th-arcade .rk{color:#ffde00;font-size:12px}
+html.th-arcade .apr{color:#3dff6b;font-size:26px;font-weight:800}
+html.th-arcade .apr small,html.th-arcade .mprof .lbl{color:#8f8fb8;font-weight:600}
+html.th-arcade .mprof{color:#3dff6b}
+html.th-arcade .mfoot,html.th-arcade .kv{border-color:#3a2f7a}
+html.th-arcade .pool{color:#19f6ff;border-bottom-color:#19f6ff}
+html.th-arcade .pool:hover{color:#ff3df2;border-bottom-color:#ff3df2}
+/* tags */
+html.th-arcade .tag,html.th-arcade .chip{border-radius:3px;box-shadow:none;font-weight:700}
+html.th-arcade .t-easy,html.th-arcade .t-good{color:#000;background:#3dff6b;border-color:#3dff6b}
+html.th-arcade .t-med,html.th-arcade .t-top{color:#000;background:#ffde00;border-color:#ffde00}
+html.th-arcade .t-hard,html.th-arcade .t-bad{color:#fff;background:#ff2a2a;border-color:#ff2a2a}
+html.th-arcade .chip{color:#8f8fb8;border-color:#3a2f7a;background:transparent}
+html.th-arcade .pos,html.th-arcade .yn.y{color:#3dff6b} html.th-arcade .neg{color:#ff2a2a} html.th-arcade .mut,html.th-arcade .yn.n,html.th-arcade .dd{color:#8f8fb8} html.th-arcade .yn.p{color:#ffde00}
+html.th-arcade .rdot{color:#ff2a2a}
+/* wallet box */
+html.th-arcade .mine{background:#0b0620;border:4px solid #19f6ff;border-radius:0;box-shadow:0 0 0 4px #05010f,0 0 0 8px #ff3df2}
+html.th-arcade .mine-in input,html.th-arcade input[type=search],html.th-arcade .calc input{background:#000;color:#3dff6b;border:3px solid #3dff6b;border-radius:0;box-shadow:none}
+html.th-arcade input::placeholder{color:#8f8fb8}
+/* filters */
+html.th-arcade .seg{background:transparent;border:3px solid #19f6ff;border-radius:0;overflow:hidden}
+html.th-arcade .seg div{color:#fff}
+html.th-arcade .seg div.on{background:#ffde00;color:#000;box-shadow:none}
+html.th-arcade label.chk{color:#fff} html.th-arcade label.chk input{accent-color:#19f6ff}
+html.th-arcade .srcline{color:#8f8fb8}
+/* table */
+html.th-arcade #view table{background:#05010f;border:4px solid #ff3df2;border-radius:0;overflow:hidden;box-shadow:none}
+html.th-arcade th{color:#ffde00;background:#05010f;border-bottom:1px solid #3a2f7a}
+html.th-arcade th[data-sort]:hover{color:#19f6ff}
+html.th-arcade td{color:#fff}
+html.th-arcade tbody tr.row{border-top:1px solid #1a1340}
+html.th-arcade tbody tr.row:hover{background:#1d0f4a}
+html.th-arcade tbody tr.row.sel{background:#2a1466;outline:none}
+/* setup */
+html.th-arcade .setup,html.th-arcade .cardsetup{background:#0b0620;border:4px solid #ffde00;border-radius:0;box-shadow:none;color:#fff}
+html.th-arcade .setup .ttl{color:#ffde00}
+html.th-arcade .calc{background:#000;border:1px solid #3a2f7a;border-radius:0}
+html.th-arcade .calc label{color:#ffde00} html.th-arcade .calc .hint{color:#8f8fb8}
+html.th-arcade .st{background:#05010f;border:2px solid #19f6ff;border-radius:0;color:#fff}
+html.th-arcade .st b{color:#ffde00}
+html.th-arcade .st .n{background:#19f6ff;color:#000;border-radius:0}
+html.th-arcade .st.warn{border-color:#ffde00} html.th-arcade .st.warn .n{background:#ffde00}
+html.th-arcade .st.ok{border-color:#3dff6b} html.th-arcade .st.ok .n{background:#3dff6b}
+html.th-arcade .copyaddr{color:#ffde00;border-color:#8f8fb8}
+html.th-arcade table.mini{background:transparent;border:0}
+html.th-arcade table.mini th{background:transparent;border-bottom:1px solid #3a2f7a}
+/* how / footer / misc */
+html.th-arcade .how{background:#0b0620;border:4px solid #19f6ff;border-radius:0;color:#fff;box-shadow:0 0 0 4px #05010f,0 0 0 8px #ff3df2}
+html.th-arcade .how b{color:#ffde00}
+html.th-arcade footer{color:#8f8fb8}
+html.th-arcade [data-tip]:hover:after,html.th-arcade [data-tip].tipon:after,html.th-arcade #tipbox{background:#000!important;color:#ffde00!important;border:3px solid #ffde00!important;border-radius:0;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:VT323,monospace!important;text-transform:none}
+html.th-arcade .toast{background:#000;color:#ffde00;border:3px solid #ffde00;border-radius:0;box-shadow:none}
+html.th-arcade .cardframe{border:4px solid #19f6ff;border-radius:0}
+html.th-arcade .scanning{color:#19f6ff}
+
+@keyframes arc-blink{50%{opacity:0}}
+html.th-arcade .logo{color:#ffde00;font-size:18px} html.th-arcade .logo i{color:#ff2a2a}
+html.th-arcade .top{border:4px solid #ff3df2;box-shadow:0 0 0 4px #05010f,0 0 0 8px #19f6ff}
+html.th-arcade .tagline,html.th-arcade .live{font-size:20px}
+html.th-arcade .sec{justify-content:center} html.th-arcade .sec h2{color:#ffde00} html.th-arcade .sec .idx{color:#ff2a2a;font-size:12px}
+html.th-arcade .sec .ln{background:repeating-linear-gradient(90deg,#19f6ff 0 10px,transparent 10px 16px);height:4px}
+html.th-arcade .sec h2:before{content:"★ ";color:#ff2a2a} html.th-arcade .sec h2:after{content:" ★";color:#ff2a2a}
+html.th-arcade .card.mini{margin:8px}
+html.th-arcade .apr small,html.th-arcade .mprof .lbl{font-size:9px} html.th-arcade .apr{font-size:24px}
+html.th-arcade .rk:before{content:"RANK "}
+html.th-arcade .card.mini .tg,html.th-arcade .neon-btn,html.th-arcade .pill,html.th-arcade .built{font-size:9px!important;padding:9px 11px}
+html.th-arcade th{font-size:10px} html.th-arcade td{font-size:22px} html.th-arcade td.big{font:13px "Press Start 2P",monospace;color:#3dff6b}
+html.th-arcade .tag,html.th-arcade .chip.risk{font-size:8px} html.th-arcade .seg div,html.th-arcade label.chk{font-size:9px}
+html.th-arcade .mine:before{content:"PLAYER 1 · INSERT COIN";display:block;text-align:center;font:12px "Press Start 2P",monospace;color:#ffde00;margin-bottom:12px;animation:arc-blink 1s steps(1) infinite}
+html.th-arcade #myGo{background:#3dff6b!important;color:#000!important}
+html.th-arcade .how{font-size:20px} html.th-arcade .st{font-size:20px} html.th-arcade .setup .ttl{font-size:11px}
+html.th-arcade footer:after{content:"© 2026 METRIC.META · CREDIT 00";display:block;width:100%;text-align:center;font:10px "Press Start 2P",monospace;color:#ff3df2;margin-top:10px}
+
+
+html.th-arcade .mrow{flex-wrap:wrap;gap:4px}
+html.th-arcade .apr small{display:block;margin:6px 0 0 0;font-size:8px}
+html.th-arcade .mprof{margin-left:auto}

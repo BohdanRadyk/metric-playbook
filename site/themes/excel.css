@@ -1,0 +1,120 @@
+/* metric.meta theme: Excel 97 */
+
+html.th-excel{--bg:#c0c0c0;--panel:#fff;--panel2:#fff;--line:#9a9a9a;--cyan:#000080;--mag:#000080;--yel:#806000;--grn:#007000;--red:#d00000;--txt:#000;--mut:#555;scroll-behavior:smooth}
+html.th-excel *,html.th-excel *:before,html.th-excel *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-excel body{font:13px/1.4 Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;background:#c0c0c0;text-transform:none}
+html.th-excel body:before{background:none;}
+html.th-excel body:after{background:none}
+html.th-excel input{text-transform:none}
+html.th-excel a{color:#0000ee}
+html.th-excel .mono,html.th-excel .chip,html.th-excel .mprof,html.th-excel .scanning,html.th-excel .mine-in input,html.th-excel .calc input,html.th-excel td{font-family:Arial,"Liberation Sans",sans-serif!important}
+html.th-excel .logo,html.th-excel .sec h2,html.th-excel .rk,html.th-excel .apr,html.th-excel th,html.th-excel td.big,html.th-excel .setup .ttl,html.th-excel .tag,html.th-excel .neon-btn,html.th-excel .card.mini .tg,html.th-excel .calc label,html.th-excel .seg div,html.th-excel .pill,html.th-excel .built,html.th-excel .mprof .lbl,html.th-excel .chip.risk,html.th-excel .st .n,html.th-excel label.chk,html.th-excel .apr small,html.th-excel .sec .idx,html.th-excel .how b{font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important}
+html.th-excel .tagline,html.th-excel .live,html.th-excel .srcline,html.th-excel .how,html.th-excel footer,html.th-excel .st,html.th-excel input[type=search],html.th-excel #tipbox,html.th-excel .toast,html.th-excel .excap,html.th-excel .hint{font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important}
+/* top */
+html.th-excel .top{background:#c0c0c0;border:1px solid #9a9a9a;border-radius:0;box-shadow:none;padding:12px 16px;color:#000}
+html.th-excel .logo{color:#000;font-size:18px;font-weight:800}
+html.th-excel .logo i{color:#000080}
+html.th-excel .tagline{color:#555}
+html.th-excel .live,html.th-excel .live .mut{color:#555} html.th-excel .live b{color:#000}
+html.th-excel .dot{background:#007000;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-excel .neon-btn,html.th-excel .card.mini .tg,html.th-excel .pill,html.th-excel .iconbtn,html.th-excel .built{background:#c0c0c0!important;color:#000!important;border:0!important;border-radius:0!important;box-shadow:inset -1px -1px #404040,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf!important;font-weight:400;text-decoration:none!important}
+html.th-excel .neon-btn:hover,html.th-excel .card.mini .tg:hover,html.th-excel .pill:hover,html.th-excel .iconbtn:hover,html.th-excel .built:hover{background:#d4d4d4!important;color:#000!important}
+html.th-excel .neon-btn.mag,html.th-excel .top > .neon-btn{background:#c0c0c0!important;color:#000!important}
+html.th-excel .built b{color:inherit}
+html.th-excel .card.mini.sel .tg{background:#a0a0a0!important;color:#000!important}
+/* sections */
+html.th-excel .sec{margin:30px 0 12px}
+html.th-excel .sec h2{color:#000;font-size:13px;font-weight:700}
+html.th-excel .sec .idx{color:#000080}
+html.th-excel .sec .ln{background:#9a9a9a;height:1px}
+html.th-excel .sec .q{border-color:#555;color:#555}
+/* cards */
+html.th-excel .card{background:#fff;border:1px solid #9a9a9a;border-radius:0;box-shadow:none;}
+html.th-excel .card:before,html.th-excel .card:after{display:none}
+html.th-excel .card:hover{border-color:#000080;box-shadow:none;background:#fff}
+html.th-excel .card.sel{border-color:#000080;box-shadow:none}
+html.th-excel .rk{color:#000080;font-size:13px}
+html.th-excel .apr{color:#007000;font-size:26px;font-weight:700}
+html.th-excel .apr small,html.th-excel .mprof .lbl{color:#555;font-weight:600}
+html.th-excel .mprof{color:#007000}
+html.th-excel .mfoot,html.th-excel .kv{border-color:#9a9a9a}
+html.th-excel .pool{color:#0000ee;border-bottom-color:#0000ee}
+html.th-excel .pool:hover{color:#000080;border-bottom-color:#000080}
+/* tags */
+html.th-excel .tag,html.th-excel .chip{border-radius:0;box-shadow:none;font-weight:700}
+html.th-excel .t-easy,html.th-excel .t-good{color:#007000;background:#e8f5e2;border-color:#007000}
+html.th-excel .t-med,html.th-excel .t-top{color:#806000;background:#fff7d6;border-color:#806000}
+html.th-excel .t-hard,html.th-excel .t-bad{color:#d00000;background:#ffe6e6;border-color:#d00000}
+html.th-excel .chip{color:#555;border-color:#9a9a9a;background:transparent}
+html.th-excel .pos,html.th-excel .yn.y{color:#007000} html.th-excel .neg{color:#d00000} html.th-excel .mut,html.th-excel .yn.n,html.th-excel .dd{color:#555} html.th-excel .yn.p{color:#806000}
+html.th-excel .rdot{color:#d00000}
+/* wallet box */
+html.th-excel .mine{background:#fff;border:1px solid #9a9a9a;border-radius:0;box-shadow:none}
+html.th-excel .mine-in input,html.th-excel input[type=search],html.th-excel .calc input{background:#fff;color:#000;border:0;border-radius:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf}
+html.th-excel input::placeholder{color:#555}
+/* filters */
+html.th-excel .seg{background:transparent;border:0;border-radius:0;overflow:hidden}
+html.th-excel .seg div{color:#000}
+html.th-excel .seg div.on{background:#000080;color:#fff;box-shadow:none}
+html.th-excel label.chk{color:#000} html.th-excel label.chk input{accent-color:#000080}
+html.th-excel .srcline{color:#555}
+/* table */
+html.th-excel #view table{background:#fff;border:1px solid #808080;border-radius:0;overflow:hidden;box-shadow:none}
+html.th-excel th{color:#000;background:#c0c0c0;border-bottom:1px solid #9a9a9a}
+html.th-excel th[data-sort]:hover{color:#000080}
+html.th-excel td{color:#000}
+html.th-excel tbody tr.row{border-top:1px solid #d9d9d9}
+html.th-excel tbody tr.row:hover{background:#cfe0ff}
+html.th-excel tbody tr.row.sel{background:#cfe0ff;outline:2px solid #000}
+/* setup */
+html.th-excel .setup,html.th-excel .cardsetup{background:#fff;border:2px solid #000;border-radius:0;box-shadow:none;color:#000}
+html.th-excel .setup .ttl{color:#000}
+html.th-excel .calc{background:#ffffcc;border:1px solid #9a9a9a;border-radius:0}
+html.th-excel .calc label{color:#000} html.th-excel .calc .hint{color:#555}
+html.th-excel .st{background:#fff;border:1px solid #d9d9d9;border-radius:0;color:#000}
+html.th-excel .st b{color:#000}
+html.th-excel .st .n{background:#000080;color:#fff;border-radius:0}
+html.th-excel .st.warn{border-color:#806000} html.th-excel .st.warn .n{background:#806000}
+html.th-excel .st.ok{border-color:#007000} html.th-excel .st.ok .n{background:#007000}
+html.th-excel .copyaddr{color:#000;border-color:#555}
+html.th-excel table.mini{background:transparent;border:0}
+html.th-excel table.mini th{background:transparent;border-bottom:1px solid #9a9a9a}
+/* how / footer / misc */
+html.th-excel .how{background:#fff;border:1px solid #9a9a9a;border-radius:0;color:#000;box-shadow:none}
+html.th-excel .how b{color:#000}
+html.th-excel footer{color:#555}
+html.th-excel [data-tip]:hover:after,html.th-excel [data-tip].tipon:after,html.th-excel #tipbox{background:#ffffe1!important;color:#000!important;border:1px solid #000!important;border-radius:0;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important;text-transform:none}
+html.th-excel .toast{background:#ffffe1;color:#000;border:1px solid #000;border-radius:0;box-shadow:none}
+html.th-excel .cardframe{border:1px solid #9a9a9a;border-radius:0}
+html.th-excel .scanning{color:#000080}
+
+html.th-excel body{padding-bottom:34px}
+html.th-excel .wrap{padding-top:96px}
+html.th-excel .wrap:before{content:"Microsoft Excel - metric-meta.xls";position:fixed;left:0;right:0;top:0;height:24px;z-index:150;padding:3px 10px;color:#fff;font:bold 13px/18px Arial,sans-serif;background:linear-gradient(90deg,#000080,#1084d0)}
+html.th-excel .wrap:after{content:"File   Edit   View   Insert   Format   Tools   Data   Window   Help";white-space:pre;position:fixed;left:0;right:0;top:24px;height:22px;z-index:150;padding:2px 10px;font:13px/18px Arial,sans-serif;color:#000;background:#c0c0c0;border-bottom:1px solid #808080}
+html.th-excel .top{position:fixed;left:0;right:0;top:46px;z-index:149;border:0;border-bottom:1px solid #808080;padding:6px 10px 6px 210px;gap:12px;background:#c0c0c0}
+html.th-excel .top:before{content:"A1";position:absolute;left:10px;top:9px;width:70px;height:22px;background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf;font:13px/22px Arial;padding-left:6px}
+html.th-excel .top:after{content:"fx  =TOP_FARMERS()";white-space:pre;position:absolute;left:88px;top:9px;width:110px;height:22px;font:italic 13px/22px Arial;color:#000}
+html.th-excel .logo{font:bold 15px Arial!important} html.th-excel .logo i{color:#000080}
+html.th-excel .tagline{display:none}
+html.th-excel .sec{margin:22px 0 0;padding:3px 8px;background:#c0c0c0;border:1px solid #808080;border-bottom:0}
+html.th-excel .sec h2{font:bold 13px Arial!important}
+html.th-excel .sec .idx{background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf;padding:1px 8px;color:#000!important;font:13px Arial!important}
+html.th-excel .sec .idx:before{content:"A"}
+html.th-excel .sec .ln{background:none}
+html.th-excel .cards,html.th-excel .mine,html.th-excel .how,html.th-excel .srcline,html.th-excel .bar,html.th-excel #view{background:linear-gradient(#d9d9d9 1px,transparent 1px) 0 0/100% 21px,linear-gradient(90deg,#d9d9d9 1px,transparent 1px) 0 0/72px 100%,#fff;border:1px solid #808080;border-top:0;margin:0;padding:10px}
+html.th-excel #view{padding:0 10px 10px} html.th-excel .srcline,html.th-excel .bar{padding:6px 10px}
+html.th-excel #cardsSetup,html.th-excel #lowSetup{background:#fff;border:1px solid #808080;border-top:0;padding:0 10px}
+html.th-excel #cardsSetup:empty,html.th-excel #lowSetup:empty{display:none}
+html.th-excel .card{background:#fff} html.th-excel .card.sel{outline:2px solid #000;outline-offset:-2px}
+html.th-excel td,html.th-excel th{border:1px solid #d9d9d9}
+html.th-excel th{box-shadow:inset -1px -1px #404040,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;font-weight:400!important}
+html.th-excel tbody tr.row:hover{background:#cfe0ff}
+html.th-excel body:after{content:"  Farmers  |  Pools  |  Sheet3  ";white-space:pre;top:auto;bottom:0;height:28px;z-index:150;padding:4px 10px;font:13px/20px Arial,sans-serif;color:#000;background:#c0c0c0;border-top:1px solid #808080}
+@media (max-width:900px){html.th-excel .top{position:static;padding:8px}html.th-excel .top:before,html.th-excel .top:after{display:none}html.th-excel .wrap{padding-top:56px}}
+
+
+html.th-excel .top{padding-left:290px!important}
+html.th-excel .top:after{width:190px}
+@media (max-width:900px){html.th-excel .top{padding-left:8px!important}}

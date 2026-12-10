@@ -1,0 +1,109 @@
+/* metric.meta theme: Mac OS 9 */
+
+html.th-macos{--bg:#6b73b5;--panel:#dddddd;--panel2:#dddddd;--line:#000;--cyan:#3a3aa6;--mag:#000;--yel:#8a5a00;--grn:#006b1a;--red:#b00000;--txt:#000;--mut:#555;scroll-behavior:smooth}
+html.th-macos *,html.th-macos *:before,html.th-macos *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-macos body{font:13px/1.45 Geneva,"Lucida Grande",Verdana,"DejaVu Sans",sans-serif;color:#000;background:#6b73b5;text-transform:none}
+html.th-macos body:before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),linear-gradient(180deg,#5d66ad,#7a80bd);}
+html.th-macos body:after{background:none}
+html.th-macos input{text-transform:none}
+html.th-macos a{color:#0000cc}
+html.th-macos .mono,html.th-macos .chip,html.th-macos .mprof,html.th-macos .scanning,html.th-macos .mine-in input,html.th-macos .calc input,html.th-macos td{font-family:Monaco,"Courier New",monospace!important}
+html.th-macos .logo,html.th-macos .sec h2,html.th-macos .rk,html.th-macos .apr,html.th-macos th,html.th-macos td.big,html.th-macos .setup .ttl,html.th-macos .tag,html.th-macos .neon-btn,html.th-macos .card.mini .tg,html.th-macos .calc label,html.th-macos .seg div,html.th-macos .pill,html.th-macos .built,html.th-macos .mprof .lbl,html.th-macos .chip.risk,html.th-macos .st .n,html.th-macos label.chk,html.th-macos .apr small,html.th-macos .sec .idx,html.th-macos .how b{font-family:Charcoal,"Chicago","Lucida Grande",Verdana,sans-serif!important}
+html.th-macos .tagline,html.th-macos .live,html.th-macos .srcline,html.th-macos .how,html.th-macos footer,html.th-macos .st,html.th-macos input[type=search],html.th-macos #tipbox,html.th-macos .toast,html.th-macos .excap,html.th-macos .hint{font-family:Geneva,"Lucida Grande",Verdana,"DejaVu Sans",sans-serif!important}
+/* top */
+html.th-macos .top{background:#dddddd;border:1px solid #000;border-radius:0;box-shadow:none;padding:12px 16px;color:#000}
+html.th-macos .logo{color:#000;font-size:20px;font-weight:800}
+html.th-macos .logo i{color:#000}
+html.th-macos .tagline{color:#555}
+html.th-macos .live,html.th-macos .live .mut{color:#555} html.th-macos .live b{color:#000}
+html.th-macos .dot{background:#006b1a;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-macos .neon-btn,html.th-macos .card.mini .tg,html.th-macos .pill,html.th-macos .iconbtn,html.th-macos .built{background:linear-gradient(180deg,#fff,#d6d6d6)!important;color:#000!important;border:1px solid #000!important;border-radius:5px!important;box-shadow:none!important;font-weight:700;text-decoration:none!important}
+html.th-macos .neon-btn:hover,html.th-macos .card.mini .tg:hover,html.th-macos .pill:hover,html.th-macos .iconbtn:hover,html.th-macos .built:hover{background:linear-gradient(180deg,#d6d6d6,#bbb)!important;color:#000!important}
+html.th-macos .neon-btn.mag,html.th-macos .top > .neon-btn{background:linear-gradient(180deg,#fff,#d6d6d6)!important;color:#000!important}
+html.th-macos .built b{color:inherit}
+html.th-macos .card.mini.sel .tg{background:#3a3aa6!important;color:#000!important}
+/* sections */
+html.th-macos .sec{margin:30px 0 12px}
+html.th-macos .sec h2{color:#000;font-size:13px;font-weight:800}
+html.th-macos .sec .idx{color:#000}
+html.th-macos .sec .ln{background:#000;height:1px}
+html.th-macos .sec .q{border-color:#555;color:#555}
+/* cards */
+html.th-macos .card{background:#fff;border:1px solid #000;border-radius:0;box-shadow:1px 1px 0 #000;}
+html.th-macos .card:before,html.th-macos .card:after{display:none}
+html.th-macos .card:hover{border-color:#3a3aa6;box-shadow:1px 1px 0 #000;background:#fff}
+html.th-macos .card.sel{border-color:#000;box-shadow:none}
+html.th-macos .rk{color:#3a3aa6;font-size:13px}
+html.th-macos .apr{color:#000;font-size:28px;font-weight:800}
+html.th-macos .apr small,html.th-macos .mprof .lbl{color:#555;font-weight:600}
+html.th-macos .mprof{color:#006b1a}
+html.th-macos .mfoot,html.th-macos .kv{border-color:#000}
+html.th-macos .pool{color:#0000cc;border-bottom-color:#0000cc}
+html.th-macos .pool:hover{color:#000;border-bottom-color:#000}
+/* tags */
+html.th-macos .tag,html.th-macos .chip{border-radius:3px;box-shadow:none;font-weight:700}
+html.th-macos .t-easy,html.th-macos .t-good{color:#006b1a;background:#fff;border-color:#006b1a}
+html.th-macos .t-med,html.th-macos .t-top{color:#8a5a00;background:#fff;border-color:#8a5a00}
+html.th-macos .t-hard,html.th-macos .t-bad{color:#fff;background:#000;border-color:#000}
+html.th-macos .chip{color:#555;border-color:#000;background:transparent}
+html.th-macos .pos,html.th-macos .yn.y{color:#006b1a} html.th-macos .neg{color:#b00000} html.th-macos .mut,html.th-macos .yn.n,html.th-macos .dd{color:#555} html.th-macos .yn.p{color:#8a5a00}
+html.th-macos .rdot{color:#b00000}
+/* wallet box */
+html.th-macos .mine{background:#fff;border:1px solid #000;border-radius:0;box-shadow:1px 1px 0 #000}
+html.th-macos .mine-in input,html.th-macos input[type=search],html.th-macos .calc input{background:#fff;color:#000;border:1px solid #000;border-radius:0;box-shadow:inset 1px 1px 0 #888}
+html.th-macos input::placeholder{color:#555}
+/* filters */
+html.th-macos .seg{background:transparent;border:1px solid #000;border-radius:5px;overflow:hidden}
+html.th-macos .seg div{color:#000}
+html.th-macos .seg div.on{background:#000;color:#fff;box-shadow:none}
+html.th-macos label.chk{color:#000} html.th-macos label.chk input{accent-color:#3a3aa6}
+html.th-macos .srcline{color:#555}
+/* table */
+html.th-macos #view table{background:#fff;border:1px solid #000;border-radius:0;overflow:hidden;box-shadow:none}
+html.th-macos th{color:#000;background:linear-gradient(180deg,#eee,#ccc);border-bottom:1px solid #000}
+html.th-macos th[data-sort]:hover{color:#3a3aa6}
+html.th-macos td{color:#000}
+html.th-macos tbody tr.row{border-top:1px solid #ddd}
+html.th-macos tbody tr.row:hover{background:#ccccff}
+html.th-macos tbody tr.row.sel{background:#ccccff;outline:none}
+/* setup */
+html.th-macos .setup,html.th-macos .cardsetup{background:#eeeeee;border:1px solid #000;border-radius:0;box-shadow:2px 2px 0 rgba(0,0,0,.5);color:#000}
+html.th-macos .setup .ttl{color:#000}
+html.th-macos .calc{background:#fff;border:1px solid #000;border-radius:0}
+html.th-macos .calc label{color:#000} html.th-macos .calc .hint{color:#555}
+html.th-macos .st{background:#fff;border:1px solid #000;border-radius:0;color:#000}
+html.th-macos .st b{color:#000}
+html.th-macos .st .n{background:#3a3aa6;color:#fff;border-radius:0}
+html.th-macos .st.warn{border-color:#8a5a00} html.th-macos .st.warn .n{background:#8a5a00}
+html.th-macos .st.ok{border-color:#006b1a} html.th-macos .st.ok .n{background:#006b1a}
+html.th-macos .copyaddr{color:#000;border-color:#555}
+html.th-macos table.mini{background:transparent;border:0}
+html.th-macos table.mini th{background:transparent;border-bottom:1px solid #000}
+/* how / footer / misc */
+html.th-macos .how{background:#fff;border:1px solid #000;border-radius:0;color:#000;box-shadow:1px 1px 0 #000}
+html.th-macos .how b{color:#000}
+html.th-macos footer{color:#555}
+html.th-macos [data-tip]:hover:after,html.th-macos [data-tip].tipon:after,html.th-macos #tipbox{background:#ffffcc!important;color:#000!important;border:1px solid #000!important;border-radius:0;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:Geneva,"Lucida Grande",Verdana,"DejaVu Sans",sans-serif!important;text-transform:none}
+html.th-macos .toast{background:#ffffcc;color:#000;border:1px solid #000;border-radius:0;box-shadow:none}
+html.th-macos .cardframe{border:1px solid #000;border-radius:0}
+html.th-macos .scanning{color:#3a3aa6}
+
+html.th-macos .top{position:relative;padding:34px 14px 12px;box-shadow:2px 2px 0 rgba(0,0,0,.55),inset 1px 1px 0 #fff}
+html.th-macos .top:before{content:"metric.meta";position:absolute;left:4px;right:4px;top:4px;height:18px;background:repeating-linear-gradient(180deg,#e8e8e8 0 1px,#a9a9a9 1px 2px);font:bold 12px/18px Charcoal,"Lucida Grande",Verdana,sans-serif;text-align:center;color:#000}
+html.th-macos .top:after{content:"";position:absolute;left:12px;top:6px;width:11px;height:11px;border:1px solid #000;background:linear-gradient(135deg,#fff,#999);box-shadow:0 0 0 2px #ddd}
+html.th-macos .logo{color:#000} html.th-macos .logo i{color:#3a3aa6}
+html.th-macos .sec{margin:26px 0 0;padding:4px 10px;background:repeating-linear-gradient(180deg,#e8e8e8 0 1px,#a9a9a9 1px 2px);border:1px solid #000;border-bottom:0;justify-content:center;position:relative}
+html.th-macos .sec h2{background:#dddddd;padding:0 10px;font-size:13px}
+html.th-macos .sec .idx{position:absolute;left:10px;top:5px;width:11px;height:11px;border:1px solid #000;background:linear-gradient(135deg,#fff,#999);color:transparent;overflow:hidden;box-shadow:0 0 0 2px #ddd}
+html.th-macos .sec .ln{display:none}
+html.th-macos .sec .q{background:#ddd}
+html.th-macos .cards,html.th-macos .mine,html.th-macos .srcline,html.th-macos .bar,html.th-macos #view,html.th-macos .how{background:#dddddd;border:1px solid #000;border-top:0;margin:0;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+html.th-macos .cards{padding:12px} html.th-macos .srcline,html.th-macos .bar{padding:8px 12px;box-shadow:2px 0 0 rgba(0,0,0,.55)}
+html.th-macos #view{padding:0 12px 12px} html.th-macos .mine{padding:14px} html.th-macos .how{padding:14px 14px 14px 34px}
+html.th-macos #cardsSetup,html.th-macos #lowSetup{background:#ddd;border:1px solid #000;border-top:0;padding:0 12px}
+html.th-macos #cardsSetup:empty,html.th-macos #lowSetup:empty{display:none}
+html.th-macos .top > .neon-btn{outline:2px solid #000;outline-offset:2px}
+html.th-macos tbody tr.row:hover td{color:#000}
+html.th-macos footer,html.th-macos footer a{color:#fff}
+

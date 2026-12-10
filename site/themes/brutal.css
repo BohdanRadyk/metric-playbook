@@ -1,0 +1,103 @@
+/* metric.meta theme: Neo-brutalism */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap");
+html.th-brutal{--bg:#fff4e0;--panel:#fff;--panel2:#fff;--line:#111;--cyan:#3d5afe;--mag:#ff5c8a;--yel:#b26b00;--grn:#0a8a3a;--red:#e0213a;--txt:#111;--mut:#555;scroll-behavior:smooth}
+html.th-brutal *,html.th-brutal *:before,html.th-brutal *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-brutal body{font:15px/1.5 "Space Grotesk",system-ui,sans-serif;color:#111;background:#fff4e0;text-transform:none}
+html.th-brutal body:before{background:radial-gradient(circle,rgba(0,0,0,.08) 1px,transparent 1.3px) 0 0/18px 18px,#fff4e0;}
+html.th-brutal body:after{background:none}
+html.th-brutal input{text-transform:none}
+html.th-brutal a{color:#111}
+html.th-brutal .mono,html.th-brutal .chip,html.th-brutal .mprof,html.th-brutal .scanning,html.th-brutal .mine-in input,html.th-brutal .calc input,html.th-brutal td{font-family:"Space Grotesk",system-ui,sans-serif!important}
+html.th-brutal .logo,html.th-brutal .sec h2,html.th-brutal .rk,html.th-brutal .apr,html.th-brutal th,html.th-brutal td.big,html.th-brutal .setup .ttl,html.th-brutal .tag,html.th-brutal .neon-btn,html.th-brutal .card.mini .tg,html.th-brutal .calc label,html.th-brutal .seg div,html.th-brutal .pill,html.th-brutal .built,html.th-brutal .mprof .lbl,html.th-brutal .chip.risk,html.th-brutal .st .n,html.th-brutal label.chk,html.th-brutal .apr small,html.th-brutal .sec .idx,html.th-brutal .how b{font-family:"Archivo Black","Space Grotesk",sans-serif!important}
+html.th-brutal .tagline,html.th-brutal .live,html.th-brutal .srcline,html.th-brutal .how,html.th-brutal footer,html.th-brutal .st,html.th-brutal input[type=search],html.th-brutal #tipbox,html.th-brutal .toast,html.th-brutal .excap,html.th-brutal .hint{font-family:"Space Grotesk",system-ui,sans-serif!important}
+/* top */
+html.th-brutal .top{background:#ffe14d;border:3px solid #111;border-radius:14px;box-shadow:6px 6px 0 #111;padding:12px 16px;color:#111}
+html.th-brutal .logo{color:#111;font-size:26px;font-weight:400}
+html.th-brutal .logo i{color:#ff5c8a}
+html.th-brutal .tagline{color:#555}
+html.th-brutal .live,html.th-brutal .live .mut{color:#555} html.th-brutal .live b{color:#111}
+html.th-brutal .dot{background:#0a8a3a;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-brutal .neon-btn,html.th-brutal .card.mini .tg,html.th-brutal .pill,html.th-brutal .iconbtn,html.th-brutal .built{background:#fff!important;color:#111!important;border:3px solid #111!important;border-radius:12px!important;box-shadow:4px 4px 0 #111!important;font-weight:700;text-decoration:none!important}
+html.th-brutal .neon-btn:hover,html.th-brutal .card.mini .tg:hover,html.th-brutal .pill:hover,html.th-brutal .iconbtn:hover,html.th-brutal .built:hover{background:#ffe14d!important;color:#111!important}
+html.th-brutal .neon-btn.mag,html.th-brutal .top > .neon-btn{background:#ff5c8a!important;color:#111!important}
+html.th-brutal .built b{color:inherit}
+html.th-brutal .card.mini.sel .tg{background:#3d5afe!important;color:#111!important}
+/* sections */
+html.th-brutal .sec{margin:30px 0 12px}
+html.th-brutal .sec h2{color:#111;font-size:24px;font-weight:400}
+html.th-brutal .sec .idx{color:#ff5c8a}
+html.th-brutal .sec .ln{background:#111;height:1px}
+html.th-brutal .sec .q{border-color:#555;color:#555}
+/* cards */
+html.th-brutal .card{background:#fff;border:3px solid #111;border-radius:14px;box-shadow:6px 6px 0 #111;}
+html.th-brutal .card:before,html.th-brutal .card:after{display:none}
+html.th-brutal .card:hover{border-color:#3d5afe;box-shadow:6px 6px 0 #111;background:#fff}
+html.th-brutal .card.sel{border-color:#ff5c8a;box-shadow:none}
+html.th-brutal .rk{color:#ff5c8a;font-size:13px}
+html.th-brutal .apr{color:#111;font-size:36px;font-weight:400}
+html.th-brutal .apr small,html.th-brutal .mprof .lbl{color:#555;font-weight:600}
+html.th-brutal .mprof{color:#0a8a3a}
+html.th-brutal .mfoot,html.th-brutal .kv{border-color:#111}
+html.th-brutal .pool{color:#111;border-bottom-color:#111}
+html.th-brutal .pool:hover{color:#ff5c8a;border-bottom-color:#ff5c8a}
+/* tags */
+html.th-brutal .tag,html.th-brutal .chip{border-radius:999px;box-shadow:none;font-weight:700}
+html.th-brutal .t-easy,html.th-brutal .t-good{color:#111;background:#b8f5c8;border-color:#111}
+html.th-brutal .t-med,html.th-brutal .t-top{color:#111;background:#ffe14d;border-color:#111}
+html.th-brutal .t-hard,html.th-brutal .t-bad{color:#fff;background:#e0213a;border-color:#111}
+html.th-brutal .chip{color:#555;border-color:#111;background:transparent}
+html.th-brutal .pos,html.th-brutal .yn.y{color:#0a8a3a} html.th-brutal .neg{color:#e0213a} html.th-brutal .mut,html.th-brutal .yn.n,html.th-brutal .dd{color:#555} html.th-brutal .yn.p{color:#b26b00}
+html.th-brutal .rdot{color:#e0213a}
+/* wallet box */
+html.th-brutal .mine{background:#fff;border:3px solid #111;border-radius:14px;box-shadow:6px 6px 0 #111}
+html.th-brutal .mine-in input,html.th-brutal input[type=search],html.th-brutal .calc input{background:#fff;color:#111;border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111}
+html.th-brutal input::placeholder{color:#555}
+/* filters */
+html.th-brutal .seg{background:#fff;border:3px solid #111;border-radius:12px;overflow:hidden}
+html.th-brutal .seg div{color:#111}
+html.th-brutal .seg div.on{background:#111;color:#fff;box-shadow:none}
+html.th-brutal label.chk{color:#111} html.th-brutal label.chk input{accent-color:#3d5afe}
+html.th-brutal .srcline{color:#555}
+/* table */
+html.th-brutal #view table{background:#fff;border:3px solid #111;border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 #111}
+html.th-brutal th{color:#111;background:#c3f0ff;border-bottom:3px solid #111}
+html.th-brutal th[data-sort]:hover{color:#3d5afe}
+html.th-brutal td{color:#111}
+html.th-brutal tbody tr.row{border-top:1px solid #eee}
+html.th-brutal tbody tr.row:hover{background:#fff4c2}
+html.th-brutal tbody tr.row.sel{background:#ffe14d;outline:none}
+/* setup */
+html.th-brutal .setup,html.th-brutal .cardsetup{background:#f1ecff;border:3px solid #111;border-radius:14px;box-shadow:6px 6px 0 #111;color:#111}
+html.th-brutal .setup .ttl{color:#111}
+html.th-brutal .calc{background:#ffe14d;border:3px solid #111;border-radius:14px}
+html.th-brutal .calc label{color:#111} html.th-brutal .calc .hint{color:#555}
+html.th-brutal .st{background:#fff;border:2px solid #111;border-radius:14px;color:#111}
+html.th-brutal .st b{color:#111}
+html.th-brutal .st .n{background:#3d5afe;color:#fff;border-radius:10px}
+html.th-brutal .st.warn{border-color:#b26b00} html.th-brutal .st.warn .n{background:#b26b00}
+html.th-brutal .st.ok{border-color:#0a8a3a} html.th-brutal .st.ok .n{background:#0a8a3a}
+html.th-brutal .copyaddr{color:#111;border-color:#555}
+html.th-brutal table.mini{background:transparent;border:0}
+html.th-brutal table.mini th{background:transparent;border-bottom:1px solid #111}
+/* how / footer / misc */
+html.th-brutal .how{background:#fff;border:3px solid #111;border-radius:14px;color:#111;box-shadow:6px 6px 0 #111}
+html.th-brutal .how b{color:#111}
+html.th-brutal footer{color:#555}
+html.th-brutal [data-tip]:hover:after,html.th-brutal [data-tip].tipon:after,html.th-brutal #tipbox{background:#111!important;color:#fff!important;border:3px solid #111!important;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:"Space Grotesk",system-ui,sans-serif!important;text-transform:none}
+html.th-brutal .toast{background:#111;color:#fff;border:3px solid #111;border-radius:14px;box-shadow:none}
+html.th-brutal .cardframe{border:3px solid #111;border-radius:14px}
+html.th-brutal .scanning{color:#3d5afe}
+
+html.th-brutal .logo i{color:#ff5c8a}
+html.th-brutal .sec .ln{height:3px;background:#111}
+html.th-brutal .sec .idx{background:#111;color:#fff;padding:3px 9px;border-radius:999px;font-size:13px}
+html.th-brutal #cards .card:nth-child(1),html.th-brutal #lowCards .card:nth-child(1){background:#ffd6e7}
+html.th-brutal #cards .card:nth-child(2),html.th-brutal #lowCards .card:nth-child(2){background:#c3f0ff}
+html.th-brutal #cards .card:nth-child(3),html.th-brutal #lowCards .card:nth-child(3){background:#d9ffbe}
+html.th-brutal .card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #111;transition:.12s}
+html.th-brutal .neon-btn:active,html.th-brutal .pill:active,html.th-brutal .card.mini .tg:active{transform:translate(4px,4px);box-shadow:none!important}
+html.th-brutal .mine{background:#c3f0ff} html.th-brutal .how{background:#d9ffbe}
+html.th-brutal .tag{border-width:2px}
+html.th-brutal .apr small{font-family:"Space Grotesk",sans-serif!important}
+

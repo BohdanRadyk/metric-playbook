@@ -1,0 +1,102 @@
+/* metric.meta theme: Glass fintech */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+html.th-glass{--bg:#0a0b14;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--cyan:#7c5cff;--mag:#00c2ff;--yel:#ffc35c;--grn:#3ddc97;--red:#ff5c7a;--txt:#e9ebf5;--mut:#8b90a8;scroll-behavior:smooth}
+html.th-glass *,html.th-glass *:before,html.th-glass *:after{text-shadow:none!important;clip-path:none!important;letter-spacing:0!important}
+html.th-glass body{font:15px/1.55 Inter,system-ui,sans-serif;color:#e9ebf5;background:#0a0b14;text-transform:none}
+html.th-glass body:before{background:radial-gradient(600px 420px at 12% 8%,rgba(124,92,255,.45),transparent 70%),radial-gradient(520px 420px at 92% 18%,rgba(0,194,255,.30),transparent 70%),radial-gradient(700px 520px at 60% 95%,rgba(61,220,151,.22),transparent 70%),#0a0b14;}
+html.th-glass body:after{background:none}
+html.th-glass input{text-transform:none}
+html.th-glass a{color:#a99bff}
+html.th-glass .mono,html.th-glass .chip,html.th-glass .mprof,html.th-glass .scanning,html.th-glass .mine-in input,html.th-glass .calc input,html.th-glass td{font-family:Inter,system-ui,sans-serif!important}
+html.th-glass .logo,html.th-glass .sec h2,html.th-glass .rk,html.th-glass .apr,html.th-glass th,html.th-glass td.big,html.th-glass .setup .ttl,html.th-glass .tag,html.th-glass .neon-btn,html.th-glass .card.mini .tg,html.th-glass .calc label,html.th-glass .seg div,html.th-glass .pill,html.th-glass .built,html.th-glass .mprof .lbl,html.th-glass .chip.risk,html.th-glass .st .n,html.th-glass label.chk,html.th-glass .apr small,html.th-glass .sec .idx,html.th-glass .how b{font-family:Inter,system-ui,sans-serif!important}
+html.th-glass .tagline,html.th-glass .live,html.th-glass .srcline,html.th-glass .how,html.th-glass footer,html.th-glass .st,html.th-glass input[type=search],html.th-glass #tipbox,html.th-glass .toast,html.th-glass .excap,html.th-glass .hint{font-family:Inter,system-ui,sans-serif!important}
+/* top */
+html.th-glass .top{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.35);padding:12px 16px;color:#e9ebf5}
+html.th-glass .logo{color:#e9ebf5;font-size:22px;font-weight:700}
+html.th-glass .logo i{color:#00c2ff}
+html.th-glass .tagline{color:#8b90a8}
+html.th-glass .live,html.th-glass .live .mut{color:#8b90a8} html.th-glass .live b{color:#e9ebf5}
+html.th-glass .dot{background:#3ddc97;box-shadow:none;border-radius:50%}
+/* buttons */
+html.th-glass .neon-btn,html.th-glass .card.mini .tg,html.th-glass .pill,html.th-glass .iconbtn,html.th-glass .built{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;box-shadow:none!important;font-weight:600;text-decoration:none!important}
+html.th-glass .neon-btn:hover,html.th-glass .card.mini .tg:hover,html.th-glass .pill:hover,html.th-glass .iconbtn:hover,html.th-glass .built:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
+html.th-glass .neon-btn.mag,html.th-glass .top > .neon-btn{background:linear-gradient(135deg,#7c5cff,#00c2ff)!important;color:#fff!important}
+html.th-glass .built b{color:inherit}
+html.th-glass .card.mini.sel .tg{background:#3ddc97!important;color:#fff!important}
+/* sections */
+html.th-glass .sec{margin:30px 0 12px}
+html.th-glass .sec h2{color:#fff;font-size:18px;font-weight:600}
+html.th-glass .sec .idx{color:#00c2ff}
+html.th-glass .sec .ln{background:rgba(255,255,255,.12);height:1px}
+html.th-glass .sec .q{border-color:#8b90a8;color:#8b90a8}
+/* cards */
+html.th-glass .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);}
+html.th-glass .card:before,html.th-glass .card:after{display:none}
+html.th-glass .card:hover{border-color:#7c5cff;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);background:rgba(255,255,255,.06)}
+html.th-glass .card.sel{border-color:#00c2ff;box-shadow:none}
+html.th-glass .rk{color:#a99bff;font-size:13px}
+html.th-glass .apr{color:#fff;font-size:34px;font-weight:600}
+html.th-glass .apr small,html.th-glass .mprof .lbl{color:#8b90a8;font-weight:600}
+html.th-glass .mprof{color:#3ddc97}
+html.th-glass .mfoot,html.th-glass .kv{border-color:rgba(255,255,255,.12)}
+html.th-glass .pool{color:#a99bff;border-bottom-color:#a99bff}
+html.th-glass .pool:hover{color:#00c2ff;border-bottom-color:#00c2ff}
+/* tags */
+html.th-glass .tag,html.th-glass .chip{border-radius:999px;box-shadow:none;font-weight:700}
+html.th-glass .t-easy,html.th-glass .t-good{color:#3ddc97;background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.35)}
+html.th-glass .t-med,html.th-glass .t-top{color:#ffc35c;background:rgba(255,195,92,.12);border-color:rgba(255,195,92,.35)}
+html.th-glass .t-hard,html.th-glass .t-bad{color:#ff5c7a;background:rgba(255,92,122,.12);border-color:rgba(255,92,122,.35)}
+html.th-glass .chip{color:#8b90a8;border-color:rgba(255,255,255,.12);background:transparent}
+html.th-glass .pos,html.th-glass .yn.y{color:#3ddc97} html.th-glass .neg{color:#ff5c7a} html.th-glass .mut,html.th-glass .yn.n,html.th-glass .dd{color:#8b90a8} html.th-glass .yn.p{color:#ffc35c}
+html.th-glass .rdot{color:#ff5c7a}
+/* wallet box */
+html.th-glass .mine{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+html.th-glass .mine-in input,html.th-glass input[type=search],html.th-glass .calc input{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:none}
+html.th-glass input::placeholder{color:#8b90a8}
+/* filters */
+html.th-glass .seg{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+html.th-glass .seg div{color:#e9ebf5}
+html.th-glass .seg div.on{background:rgba(124,92,255,.9);color:#fff;box-shadow:none}
+html.th-glass label.chk{color:#e9ebf5} html.th-glass label.chk input{accent-color:#7c5cff}
+html.th-glass .srcline{color:#8b90a8}
+/* table */
+html.th-glass #view table{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;box-shadow:none}
+html.th-glass th{color:#8b90a8;background:transparent;border-bottom:1px solid rgba(255,255,255,.12)}
+html.th-glass th[data-sort]:hover{color:#7c5cff}
+html.th-glass td{color:#e9ebf5}
+html.th-glass tbody tr.row{border-top:1px solid rgba(255,255,255,.06)}
+html.th-glass tbody tr.row:hover{background:rgba(255,255,255,.05)}
+html.th-glass tbody tr.row.sel{background:rgba(124,92,255,.14);outline:none}
+/* setup */
+html.th-glass .setup,html.th-glass .cardsetup{background:rgba(20,22,40,.75);border:1px solid rgba(124,92,255,.45);border-radius:20px;box-shadow:none;color:#e9ebf5}
+html.th-glass .setup .ttl{color:#fff}
+html.th-glass .calc{background:rgba(124,92,255,.10);border:1px solid rgba(124,92,255,.35);border-radius:20px}
+html.th-glass .calc label{color:#fff} html.th-glass .calc .hint{color:#8b90a8}
+html.th-glass .st{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;color:#e9ebf5}
+html.th-glass .st b{color:#fff}
+html.th-glass .st .n{background:#7c5cff;color:#fff;border-radius:999px}
+html.th-glass .st.warn{border-color:#ffc35c} html.th-glass .st.warn .n{background:#ffc35c}
+html.th-glass .st.ok{border-color:#3ddc97} html.th-glass .st.ok .n{background:#3ddc97}
+html.th-glass .copyaddr{color:#fff;border-color:#8b90a8}
+html.th-glass table.mini{background:transparent;border:0}
+html.th-glass table.mini th{background:transparent;border-bottom:1px solid rgba(255,255,255,.12)}
+/* how / footer / misc */
+html.th-glass .how{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;color:#e9ebf5;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+html.th-glass .how b{color:#fff}
+html.th-glass footer{color:#8b90a8}
+html.th-glass [data-tip]:hover:after,html.th-glass [data-tip].tipon:after,html.th-glass #tipbox{background:rgba(20,22,40,.95)!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)!important;font-family:Inter,system-ui,sans-serif!important;text-transform:none}
+html.th-glass .toast{background:rgba(20,22,40,.95);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:none}
+html.th-glass .cardframe{border:1px solid rgba(255,255,255,.12);border-radius:20px}
+html.th-glass .scanning{color:#7c5cff}
+
+html.th-glass .top,html.th-glass .mine,html.th-glass .how,html.th-glass #view table,html.th-glass .setup{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+html.th-glass .logo i{color:#00c2ff}
+html.th-glass .sec .idx{color:#a99bff;font-weight:600}
+html.th-glass .sec .ln{background:linear-gradient(90deg,rgba(124,92,255,.6),transparent)}
+html.th-glass .apr{letter-spacing:-.02em!important}
+html.th-glass .mprof{font-weight:600}
+html.th-glass .card:hover{transform:translateY(-2px);transition:.2s}
+html.th-glass th{font-weight:500!important;font-size:12px}
+html.th-glass .tag{font-weight:600;text-transform:none}
+html.th-glass .st .n{background:linear-gradient(135deg,#7c5cff,#00c2ff)}
+
