@@ -425,7 +425,7 @@ function pick(a){
   a = (a || '').trim().toLowerCase();
   const w = W.find(x => x.a === a) || W.find(x => a.length >= 6 && x.a.startsWith(a));
   if (!w) { $('#who').textContent = 'Not in the latest scan. Showing an example farmer.'; return false; }
-  cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; opts(); $('#who').textContent = `${short(w.a)} · ${w.p.length} pools · ${money(w.v)}`; draw(); return true;
+  cur = w = safeWallet(w); hero = model(w).top <= 50 ? 'rank' : 'ret'; opts(); $('#who').textContent = `${short(w.a)} · ${w.p.length} pools · ${money(w.v)}`; draw(); return true;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tpl],[data-t]'); if (t) { tpl = t.dataset.tpl || t.dataset.t; opts(); draw(); return; }
@@ -457,7 +457,15 @@ let lookIdx = Math.floor(Math.random() * (APPROVED.length + 1));
 function applyLook(i){ const neg = cur && model(cur).ret < 0, list = FORCE_TPL ? (neg ? [DOS_BEAR, ...DOS_LOOKS.filter(l => l[0] !== 'bear')] : DOS_LOOKS) : (neg ? [BEAR, ...APPROVED] : [...APPROVED, BEAR]); lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = FORCE_TPL ? 'ega' : 'holo'; numStyle = 'split'; tpl = FORCE_TPL || 'hero'; loadPreset(pr); }
 const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.body.classList.add('embed');
-window.setWallet = w => { cur = w; const mw = model(w); hero = mw.top <= 50 && !mw.fresh ? 'rank' : 'ret'; if (model(w).ret < 0) applyLook(0); opts(); draw(); };
+// data from APIs (token symbols are picked by whoever made the token): strip anything that could become HTML
+const clean = x => String(x == null ? '' : x).replace(/[<>"'`&\\]/g, '').slice(0, 40);
+function safeWallet(w){
+  const p = (w.p || []).map(x => ({...x, pair: clean(x.pair)}));
+  let h = w.h;
+  if (h && h.tok) { const tok = {}; for (const [k, t] of Object.entries(h.tok)) tok[clean(k)] = {...t, venues: (t.venues || []).map(clean)}; h = {...h, tok}; }
+  return {...w, a: /^0x[0-9a-f]{40}$/i.test(w.a) ? w.a : '0x0000000000000000000000000000000000000000', p, h};
+}
+window.setWallet = w => { w = safeWallet(w); cur = w; const mw = model(w); hero = mw.top <= 50 && !mw.fresh ? 'rank' : 'ret'; if (model(w).ret < 0) applyLook(0); opts(); draw(); };
 window.reroll = () => applyLook(lookIdx + 1);
 window.shareText = () => { const m = model(cur); if (m.retBad) return `My @metricxyz farm 👾\n${m.pools} pool${m.pools > 1 ? 's' : ''}, ${money(m.v)} in\n\nCheck your wallet: ${SITE}`; return m.top <= 50 && !m.fresh ? `Top ${m.top}% of @metricxyz farmers this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% ${perTxt(m)}\n\nWhere are you? Check your wallet: ${SITE}` : `My @metricxyz farm this month 👾\n${(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1)}% ${perTxt(m)} across ${m.pools} pool${m.pools > 1 ? 's' : ''}\n\nCheck your wallet: ${SITE}`; };
 window.downloadCard = () => $('#dl').click();
