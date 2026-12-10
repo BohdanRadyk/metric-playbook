@@ -104,3 +104,10 @@ html.th-pocket .how{font-size:20px} html.th-pocket .st{font-size:20px}
 html.th-pocket .dot{border-radius:0;background:#0f380f}
 html.th-pocket .setup .ttl{font-size:11px}
 
+html.th-pocket{--tabtxt:#9bbc0f}
+
+html.th-pocket .tabs a,html.th-pocket .pin label,html.th-pocket .pout span,html.th-pocket .sstats span,html.th-pocket .shd{font-family:"Press Start 2P",monospace!important}
+html.th-pocket .pin input,html.th-pocket .pout b,html.th-pocket .sstats b{font-family:VT323,monospace!important}
+html.th-pocket .tabs a,html.th-pocket .pin label,html.th-pocket .pout span,html.th-pocket .sstats span{font-size:9px} html.th-pocket .pin input,html.th-pocket .pout b,html.th-pocket .sstats b{font-size:22px} html.th-pocket .about{font-size:20px}
+
+html.th-pocket .pin input{background:#9bbc0f;color:#0f380f;border:3px solid #0f380f}

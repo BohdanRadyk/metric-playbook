@@ -113,3 +113,12 @@ html.th-xp footer{color:#fff;background:transparent}
 html.th-xp footer a{color:#fff}
 @media (max-width:900px){html.th-xp .sec .ln:after,html.th-xp .top:after{display:none}}
 html.th-xp .how{list-style:square}
+html.th-xp{--tabtxt:#fff}
+
+html.th-xp .tabs a,html.th-xp .pin label,html.th-xp .pout span,html.th-xp .sstats span,html.th-xp .shd{font-family:Tahoma,Verdana,sans-serif!important}
+html.th-xp .pin input,html.th-xp .pout b,html.th-xp .sstats b{font-family:Tahoma,Verdana,sans-serif!important}
+
+html.th-xp .about,html.th-xp .pcalc,html.th-xp #poolView{background:#d4d0c8;border:0;margin:0;padding:10px;box-shadow:1px 1px #404040,-1px 0 #fff}
+html.th-xp #poolView{padding-top:0}
+
+html.th-xp .pin input{background:#fff;color:#000;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #e8e6e0}

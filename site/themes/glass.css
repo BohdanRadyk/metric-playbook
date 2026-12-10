@@ -100,3 +100,9 @@ html.th-glass th{font-weight:500!important;font-size:12px}
 html.th-glass .tag{font-weight:600;text-transform:none}
 html.th-glass .st .n{background:linear-gradient(135deg,#7c5cff,#00c2ff)}
 
+html.th-glass{--tabtxt:#fff}
+
+html.th-glass .tabs a,html.th-glass .pin label,html.th-glass .pout span,html.th-glass .sstats span,html.th-glass .shd{font-family:Inter,sans-serif!important}
+html.th-glass .pin input,html.th-glass .pout b,html.th-glass .sstats b{font-family:Inter,sans-serif!important}
+
+html.th-glass .pin input{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px}

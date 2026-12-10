@@ -136,3 +136,18 @@ html.th-dos .how{text-transform:none}
 @media (max-width:900px){html.th-dos .how{font-size:18px;padding-left:30px}html.th-dos .live,html.th-dos .live b,html.th-dos .live .mut{font-size:17px}}
 
 @media (max-width:900px){html.th-dos .sec .q{padding:2px 10px;font-size:22px;min-height:28px}}
+html.th-dos{--tabtxt:#000}
+
+html.th-dos .about,html.th-dos .pcalc{border:4px double #55ffff;background:#0000a8;padding:16px 14px 12px;margin-top:0}
+html.th-dos .about b{color:#ffff55}
+html.th-dos .tabs a{background:#0000a8;border:2px solid #55ffff;color:#55ffff;font-size:20px!important;padding:4px 6px}
+html.th-dos .tabs a.on{background:#55ffff;color:#000}
+html.th-dos .pin input{background:#000;border:0;color:#fff;font-size:22px}
+html.th-dos .pin label,html.th-dos .pout span,html.th-dos .sstats span{font-size:18px;color:#a8a8a8}
+html.th-dos .pout div,html.th-dos .sstats div{border:2px solid #55ffff}
+html.th-dos .pout b,html.th-dos .sstats b{font-size:28px;color:#fff}
+html.th-dos .pout .hl{border-color:#55ff55}html.th-dos .pout .hl b{color:#55ff55}
+html.th-dos #poolView{border:4px double #55ffff;border-top:0;padding:6px 10px 10px}
+html.th-dos .pnote{color:#a8a8a8;font-size:18px;text-transform:none}
+html.th-dos .about{text-transform:none;font-size:22px}
+html.th-dos .shd{font-size:22px;color:#ffff55}

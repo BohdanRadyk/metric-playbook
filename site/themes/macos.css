@@ -107,3 +107,12 @@ html.th-macos .top > .neon-btn{outline:2px solid #000;outline-offset:2px}
 html.th-macos tbody tr.row:hover td{color:#000}
 html.th-macos footer,html.th-macos footer a{color:#fff}
 
+html.th-macos{--tabtxt:#fff}
+
+html.th-macos .tabs a,html.th-macos .pin label,html.th-macos .pout span,html.th-macos .sstats span,html.th-macos .shd{font-family:Charcoal,"Chicago","Lucida Grande",Verdana,sans-serif!important}
+html.th-macos .pin input,html.th-macos .pout b,html.th-macos .sstats b{font-family:Monaco,"Courier New",monospace!important}
+
+html.th-macos .about,html.th-macos .pcalc,html.th-macos #poolView{background:#dddddd;border:1px solid #000;border-top:0;margin:0;box-shadow:2px 2px 0 rgba(0,0,0,.55);padding:14px}
+html.th-macos #poolView{padding-top:0}
+
+html.th-macos .pin input{background:#fff;color:#000;border:1px solid #000;box-shadow:inset 1px 1px 0 #888}

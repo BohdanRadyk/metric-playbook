@@ -102,3 +102,9 @@ html.th-matrix tbody tr.row:hover td{color:#00ff41}
 html.th-matrix body:before{background:repeating-linear-gradient(90deg,rgba(0,255,65,.22) 0 2px,transparent 2px 37px),linear-gradient(180deg,#000,#001a06);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%,transparent 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 40%,transparent 55%,transparent 100%);-webkit-mask-size:100% 400px;mask-size:100% 400px;animation:mtx-rain 6s linear infinite}
 html.th-matrix .wrap:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(0,255,65,.16) 17px 19px,transparent 19px 29px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,transparent 48%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,transparent 48%,transparent 100%);-webkit-mask-size:100% 300px;mask-size:100% 300px;animation:mtx-rain 4.2s linear infinite}
 html.th-matrix html,html.th-matrix{background:#000}
+html.th-matrix{--tabtxt:#000}
+
+html.th-matrix .tabs a,html.th-matrix .pin label,html.th-matrix .pout span,html.th-matrix .sstats span,html.th-matrix .shd{font-family:"Share Tech Mono",monospace!important}
+html.th-matrix .pin input,html.th-matrix .pout b,html.th-matrix .sstats b{font-family:"Share Tech Mono",monospace!important}
+
+html.th-matrix .pin input{background:#000;color:#00ff41;border:1px solid #0a8f2a}

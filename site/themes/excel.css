@@ -118,3 +118,13 @@ html.th-excel body:after{content:"  Farmers  |  Pools  |  Sheet3  ";white-space:
 html.th-excel .top{padding-left:290px!important}
 html.th-excel .top:after{width:190px}
 @media (max-width:900px){html.th-excel .top{padding-left:8px!important}}
+html.th-excel{--tabtxt:#fff}
+
+html.th-excel .tabs a,html.th-excel .pin label,html.th-excel .pout span,html.th-excel .sstats span,html.th-excel .shd{font-family:Arial,"Liberation Sans",sans-serif!important}
+html.th-excel .pin input,html.th-excel .pout b,html.th-excel .sstats b{font-family:Arial,"Liberation Sans",sans-serif!important}
+
+html.th-excel .about,html.th-excel .pcalc,html.th-excel #poolView{background:linear-gradient(#d9d9d9 1px,transparent 1px) 0 0/100% 21px,linear-gradient(90deg,#d9d9d9 1px,transparent 1px) 0 0/72px 100%,#fff;border:1px solid #808080;border-top:0;margin:0;padding:12px}
+html.th-excel #poolView{padding-top:0}
+
+html.th-excel .pin input{background:#fff;color:#000;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #404040,inset -2px -2px #dfdfdf}
+html.th-excel .how{padding:12px 12px 12px 34px}

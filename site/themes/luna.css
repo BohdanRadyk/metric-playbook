@@ -117,3 +117,12 @@ html.th-luna footer{color:#fff} html.th-luna footer a{color:#fff}
 
 html.th-luna tbody tr.row:hover td .tag,html.th-luna tbody tr.row:hover td .chip{color:revert!important}
 html.th-luna tbody tr.row:hover td .t-easy{color:#1f7a12!important}html.th-luna tbody tr.row:hover td .t-med{color:#7a5600!important}html.th-luna tbody tr.row:hover td .t-hard{color:#fff!important}html.th-luna tbody tr.row:hover td .chip{color:#fff!important;border-color:#fff!important}
+html.th-luna{--tabtxt:#fff}
+
+html.th-luna .tabs a,html.th-luna .pin label,html.th-luna .pout span,html.th-luna .sstats span,html.th-luna .shd{font-family:"Trebuchet MS",Tahoma,Verdana,sans-serif!important}
+html.th-luna .pin input,html.th-luna .pout b,html.th-luna .sstats b{font-family:Tahoma,Verdana,sans-serif!important}
+
+html.th-luna .about,html.th-luna .pcalc,html.th-luna #poolView{background:#ece9d8;border:3px solid #0052e5;border-top:0;margin:0;border-radius:0 0 3px 3px;padding:14px}
+html.th-luna #poolView{padding-top:0}
+
+html.th-luna .pin input{background:#fff;color:#000;border:1px solid #7f9db9}

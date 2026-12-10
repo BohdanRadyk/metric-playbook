@@ -104,3 +104,9 @@ html.th-cyber footer,html.th-cyber footer a{color:#0a0a0a}
 html.th-cyber .how b{color:#fcee0a}
 html.th-cyber .apr:hover{text-shadow:2px 0 #ff003c,-2px 0 #00f0ff!important}
 
+html.th-cyber{--tabtxt:#000}
+
+html.th-cyber .tabs a,html.th-cyber .pin label,html.th-cyber .pout span,html.th-cyber .sstats span,html.th-cyber .shd{font-family:Orbitron,Rajdhani,sans-serif!important}
+html.th-cyber .pin input,html.th-cyber .pout b,html.th-cyber .sstats b{font-family:Rajdhani,sans-serif!important}
+
+html.th-cyber .pin input{background:#151515;color:#fcee0a;border:1px solid #fcee0a}

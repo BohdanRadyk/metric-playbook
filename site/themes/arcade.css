@@ -111,3 +111,10 @@ html.th-arcade footer:after{content:"© 2026 METRIC.META · CREDIT 00";display:b
 html.th-arcade .mrow{flex-wrap:wrap;gap:4px}
 html.th-arcade .apr small{display:block;margin:6px 0 0 0;font-size:8px}
 html.th-arcade .mprof{margin-left:auto}
+html.th-arcade{--tabtxt:#000}
+
+html.th-arcade .tabs a,html.th-arcade .pin label,html.th-arcade .pout span,html.th-arcade .sstats span,html.th-arcade .shd{font-family:"Press Start 2P",monospace!important}
+html.th-arcade .pin input,html.th-arcade .pout b,html.th-arcade .sstats b{font-family:VT323,monospace!important}
+html.th-arcade .tabs a,html.th-arcade .pin label,html.th-arcade .pout span,html.th-arcade .sstats span{font-size:9px} html.th-arcade .pin input,html.th-arcade .pout b,html.th-arcade .sstats b{font-size:22px} html.th-arcade .about{font-size:20px}
+
+html.th-arcade .pin input{background:#000;color:#3dff6b;border:3px solid #3dff6b}
