@@ -217,7 +217,7 @@
 
   <div class="sec"><span class="idx">03</span><h2>YOUR FARMER CARD</h2><span class="q" data-tip="Paste your wallet. We scan it live on Metric, Hyperliquid and Lighter and make a card for X with your rank and return. New look gives you another style.">?</span><span class="ln"></span></div>
   <div class="mine">
-    <div class="mine-in"><input id="myAddr" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
+    <div class="mine-in"><input id="myAddr" autocomplete="off" placeholder="0x… YOUR WALLET" spellcheck="false"><button class="neon-btn" id="myGo">SCAN MY WALLET</button></div>
     <div id="myOut"></div>
   </div>
 
@@ -692,6 +692,7 @@ document.addEventListener('click', e => {
     const nr = document.querySelector(`tr.row[data-a="${a}"]`); if (nr) window.scrollBy({top: nr.getBoundingClientRect().top - y, behavior: 'instant'}); }
 });
 $('#myGo').addEventListener('click', runMine);
+$('#myAddr').addEventListener('input', e => { if (e.target.value.trim()) return; try { localStorage.removeItem('mp_addr'); } catch {} MY = null; renderExample(); });
 $('#myAddr').addEventListener('keydown', e => { if (e.key === 'Enter') runMine(); });
 try { const sv = localStorage.getItem('mp_addr'); if (sv) $('#myAddr').value = sv; } catch {}
 document.addEventListener('click', async e => {
