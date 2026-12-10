@@ -85,6 +85,16 @@
 
   .pos{color:var(--grn)} .neg{color:var(--red)} .mut{color:var(--mut)}
   .rdot{color:var(--red);margin-right:6px;font-size:11px;cursor:help}
+  .mfoot a.pool{white-space:nowrap}
+  .mfoot{gap:8px!important}
+  .brandbox{display:flex;flex-direction:column;gap:2px}
+  .tagline{font-size:13px;color:var(--mut);letter-spacing:.02em}
+  .srcline{font-size:12px;color:var(--mut);margin:-6px 0 10px;letter-spacing:.04em}
+  .card.mini .tg{white-space:nowrap;margin-left:auto;font-family:Orbitron;font-size:10px;letter-spacing:.08em;color:#04121a;background:var(--cyan);padding:5px 9px;box-shadow:0 0 12px rgba(0,240,255,.35)}
+  .card.mini.sel .tg{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:none}
+  .mycard.example{opacity:.92}
+  .exlabel{font-family:Orbitron;font-size:10px;letter-spacing:.2em;color:var(--mut);text-align:center}
+  .excap{text-align:center;color:var(--mut);font-size:14px}
   .copyaddr{color:var(--txt);letter-spacing:0;cursor:pointer;border-bottom:1px dashed var(--mut)}
   .copyaddr:hover{color:var(--cyan);border-color:var(--cyan)}
   .copyaddr i{font-style:normal;font-size:12px;color:var(--mut)}
@@ -183,14 +193,14 @@
   .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .badges span{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--cyan);padding:5px 9px;box-shadow:0 0 10px rgba(0,240,255,.25)}
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  @media (max-width:900px){th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
+  @media (max-width:900px){.top{gap:10px;padding:10px 12px}.top .built{display:none}.top .spacer{display:none}.top .neon-btn{padding:8px 12px;font-size:11px}.logo{font-size:17px}.tagline{font-size:12px}th,td{padding:9px 6px}#view td,#view th{font-size:13px}#view td.big{font-size:15px}table.mini .chip:not(.risk){display:none}table.mini td.l,#view td.l{white-space:normal}.mycard{grid-template-columns:1fr}.built b{display:none}.cards{grid-template-columns:1fr}.hide-m{display:none}.apr{font-size:28px}}
 </style>
 </head>
 <body><!-- v3 -->
 
 <div class="wrap">
   <div class="top">
-    <div class="logo">METRIC<i>.</i>META</div>
+    <div class="brandbox"><div class="logo">METRIC<i>.</i>META</div><div class="tagline">See how the top Metric LPs farm, and copy their setup</div></div>
     <div class="live"><span class="dot"></span><span id="live">syncing…</span></div>
     <div class="spacer"></div>
     <a class="built" href="https://x.com/0xSpivach" target="_blank" rel="noopener">BUILT BY <b>@0xSpivach</b> <span>𝕏</span></a>
@@ -212,6 +222,7 @@
   </div>
 
   <div class="sec"><span class="idx">04</span><h2 id="sec2">ALL FARMERS</h2><span class="ln"></span></div>
+  <div class="srcline">Data from Metric API, Hyperliquid and Lighter · updated daily</div>
   <div class="bar">
     <div class="seg" id="segTab"><div class="on" data-t="farmers">FARMERS</div><div data-t="pools" data-tip="Pools with 5+ tracked farmers that are not high-risk, ranked by what those farmers actually earned in 30 days">BEST POOLS</div></div>
     <div class="spacer"></div>
@@ -358,7 +369,7 @@ function renderFarmers(){
   let h = `<table><thead><tr><th class="l hide-m">#</th><th class="l">FARMER</th>${th('', 'SETUP', 'diff', 'l hide-m')}${th('apr','RETURN 30D','apr')}${th('n30','PROFIT 30D','profit','hide-m')}${th('v','IN POOLS','money')}${th('', 'MAIN POOL', 'pool', 'l hide-m')}${th('', 'HEDGED', 'hedge', 'hide-m')}</tr></thead><tbody>`;
   rows.slice(0,300).forEach((w,i) => {
     const [rt, rc] = rating(w.apr), [ht, hc] = hedgeTxt(w);
-    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono hide-m">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l hide-m"><span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span></td>
+    h += `<tr class="row ${openRow===w.a?'sel':''}" data-a="${w.a}"><td class="l mut mono hide-m">${String(i+1).padStart(2,'0')}</td><td class="l mono">${short(w.a)}</td><td class="l hide-m">${isRed(w.main) || isRed(w.earner) ? `<span class="tag t-hard" data-tip="Profit comes from high-risk pools (often meme tokens with no curator). Hard to repeat, so this farmer is not in TOP FARMERS.">RISKY</span>` : `<span class="tag ${difficulty(w)[1]}">${difficulty(w)[0]}</span>`}</td>
       <td class="big ${w.apr>0?'pos':w.apr<0?'neg':''}">${w.fresh ? `<span class="tag t-ok" data-tip="${esc(TIP.fresh)}">NEW</span>` : pctTxt(w.apr) + (w.est?'<sup class="est">EST</sup>':'')}</td><td class="hide-m">${pnl(w.n30)}</td><td class="mono">${money(w.v)}</td>
       <td class="l hide-m mpc"><span class="mp">${isRed(w.main) ? `<span class="rdot" data-tip="${riskOf(w.main).unlisted ? 'Pool is not in Metric\'s public list, treat as high risk' : 'High-risk pool: Metric\'s red tier, no curator'}">●</span>` : ''}${poolA(w.main, esc(w.mainPair))} <span class="mono mut">${rangeTxt(w.main)}</span></span>${w.p.length>1?`<span class="chip">+${w.p.length-1}</span>`:''}</td>
       <td class="hide-m"><span class="yn ${hc}">${ht}</span></td></tr>`;
@@ -446,7 +457,7 @@ function cardHtml(w, i, where){
   return `<div class="card mini ${on?'sel':''}" data-card="${w.a}" data-where="${where}">
       <div class="hd"><span class="rk">#${String(i+1).padStart(2,'0')}</span><span class="mono mut" style="font-size:11px">${short(w.a)}</span></div>
       <div class="mrow"><div class="apr">${pctTxt(w.apr)}${w.est?`<sup class="est" data-tip="${esc(TIP.est)}">EST</sup>`:''}<small>/ 30D</small></div><div class="mprof">${where === 'low' && w.apr != null ? `<span class="pos">+$${Math.round(w.apr * 10)}</span><i class="lbl">ON $1K / 30D</i>` : `${pnl(w.n30)}<i class="lbl">PROFIT 30D</i>`}</div></div>
-      <div class="mfoot"><span data-tip="The pool that made most of the profit">${poolA(w.earner || w.main, esc((w.earner || w.main).pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? '▴' : '▾'}</span></div>
+      <div class="mfoot"><span data-tip="The pool that made most of the profit">${poolA(w.earner || w.main, esc((w.earner || w.main).pair))}</span><span class="mono">${money(w.v)}</span><span class="tag ${d[1]}">${d[0]}</span><span class="yn ${hc}" title="Hedged">${ht === '–' ? '' : (ht === 'YES' ? 'HEDGED' : '')}</span><span class="tg">${on ? 'HIDE ▴' : 'COPY SETUP →'}</span></div>
     </div>`;
 }
 function cardSetup(list, where){
@@ -593,16 +604,21 @@ async function runMine(){
   } catch (e) { $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(e.message)}</div>`; }
   $('#myGo').disabled = false;
 }
-function renderMine(){
-  const m = MY;
-  const ch = new Set(m.p.map(p=>p.c)).size;
-  $('#myOut').innerHTML = `<div class="mycard">
-    <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1" title="Your farmer card" scrolling="no"></iframe></div>
-    <div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD</button><button class="iconbtn" id="myLook" data-tip="Another look">↻</button></div>
+function renderMine(example){
+  const m = example || MY;
+  $('#myOut').innerHTML = `<div class="mycard ${example ? 'example' : ''}">
+    ${example ? '<div class="exlabel">EXAMPLE · top farmer</div>' : ''}
+    <div class="cardframe"><iframe id="cardFrame" src="card.html?embed=1" title="Farmer card" scrolling="no"></iframe></div>
+    ${example ? '<div class="excap">Paste your wallet above to get your own card for 𝕏</div>' : `<div class="myact"><button class="neon-btn mag" id="myShare">SHARE ON 𝕏</button><button class="pill" id="myDl">DOWNLOAD</button><button class="iconbtn" id="myLook" data-tip="Another look">↻</button></div>`}
   </div>`;
   const fr = $('#cardFrame');
   const send = () => { try { fr.contentWindow.setWallet(m); } catch {} };
   window.addEventListener('message', function on(e){ if (e.data && e.data.type === 'mm-card-ready' && e.source === fr.contentWindow) { send(); window.removeEventListener('message', on); } });
+}
+function renderExample(){
+  if (MY) return;
+  const ex = W.filter(w => w.v >= 10000 && !w.stableOnly && w.apr != null && w.n30 > 0 && w.p.length <= 5 && !isRed(w.main) && !isRed(w.earner)).sort((a,b) => b.apr - a.apr)[0];
+  if (ex) renderMine(ex);
 }
 const TIERS = {
   LEGEND: {foil: ['#ffe08a','#ff9a6b','#ff4fd8','#84e0f7','#ffe08a'], ink: '#ffe9a8', tint: 'rgba(255,170,90,.16)'},
@@ -691,9 +707,9 @@ document.addEventListener('keydown', e => { if (e.target.id === 'capIn' && e.key
 fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   DATA = d; prep();
   const hrs = Math.max(0, Math.round((Date.now() - d.generatedAt) / 3600000));
-  $('#live').innerHTML = `<b>${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')}</b> farmers <span class="mut">· ${hrs ? hrs + 'h ago' : 'just now'}</span>`;
+  $('#live').innerHTML = `<b>${W.filter(w => !w.stableOnly).length.toLocaleString('en-US')}</b> farmers <span class="mut">· updated daily</span>`;
   $('#updated').textContent = `Last scan ${new Date(d.generatedAt).toUTCString().replace(/:\d\d GMT/,' UTC')} · ${d.totals.scanned.toLocaleString()} scanned`;
-  render();
+  render(); renderExample();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">NO DATA YET — FIRST SCAN RUNS DAILY</div>'; });
 
 </script>
