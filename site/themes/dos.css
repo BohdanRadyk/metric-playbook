@@ -1,0 +1,114 @@
+/* metric.meta — MS-DOS / Norton Commander theme */
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+html.th-dos{
+  --bg:#0000a8; --panel:#0000a8; --panel2:#0000a8; --line:#55ffff;
+  --cyan:#55ffff; --mag:#ff55ff; --yel:#ffff55; --grn:#55ff55; --red:#ff5555; --txt:#55ffff; --mut:#a8a8a8;
+  scroll-behavior:auto;
+}
+html.th-dos *,html.th-dos *:before,html.th-dos *:after{text-shadow:none!important;clip-path:none!important;border-radius:0!important;box-shadow:none!important;transition:none!important;animation:none!important;letter-spacing:0!important}
+html.th-dos body,html.th-dos body *:not(.cardframe):not(iframe){font-family:VT323,"Lucida Console","Courier New",monospace!important;font-weight:normal!important}
+html.th-dos body{font-size:20px;line-height:1.15;background:#0000a8;color:#55ffff;text-transform:uppercase;padding-bottom:34px}
+html.th-dos input{text-transform:none}
+html.th-dos body:before{background:#0000a8}
+html.th-dos body:after{content:"1Help  2Menu  3View  4Edit  5Copy  6Move  7Mkdir  8Delete  9PullDn  10Quit";white-space:pre;top:auto;bottom:0;height:28px;z-index:200;padding:0 10px;font:20px/28px VT323,monospace;color:#000;background:#00a8a8;border-top:2px solid #000}
+html.th-dos a{color:#ffff55}
+html.th-dos a:hover{background:#00a8a8;color:#000;text-decoration:none}
+html.th-dos .wrap{max-width:1240px;padding-top:12px}
+html.th-dos .mono,html.th-dos .chip,html.th-dos .mprof{font-family:VT323,monospace!important}
+
+/* menu bar */
+html.th-dos .top{background:#00a8a8;border:0;padding:2px 10px;gap:16px;color:#000}
+html.th-dos .logo{font-size:24px;color:#000}
+html.th-dos .logo i{color:#a80000}
+html.th-dos .tagline,html.th-dos .live,html.th-dos .live b,html.th-dos .live .mut{color:#000;font-size:20px}
+html.th-dos .dot{background:#000;width:10px;height:10px;border-radius:0!important}
+html.th-dos .neon-btn,html.th-dos .built,html.th-dos .pill,html.th-dos .iconbtn,html.th-dos .card.mini .tg{background:#a8a8a8!important;color:#000!important;border:0!important;padding:2px 10px;font-size:20px!important;box-shadow:4px 4px 0 #000!important}
+html.th-dos .neon-btn:hover,html.th-dos .pill:hover,html.th-dos .card.mini .tg:hover,html.th-dos .built:hover{background:#55ff55!important;color:#000!important}
+html.th-dos .neon-btn:active,html.th-dos .pill:active,html.th-dos .card.mini .tg:active{box-shadow:none!important;transform:translate(4px,4px)}
+html.th-dos .built b{color:#a80000}
+html.th-dos .card.mini .tg{padding:0 8px;box-shadow:3px 3px 0 #000!important}
+html.th-dos .card.mini.sel .tg{background:#ffff55!important}
+
+/* panel titles sit in the frame line */
+html.th-dos .sec{margin:22px 0 0;justify-content:center;gap:8px;position:relative;z-index:2;height:0}
+html.th-dos .sec .idx{display:none}
+html.th-dos .sec h2{font-size:22px;color:#000;background:#55ffff;padding:0 8px;line-height:1.1}
+html.th-dos .sec .ln{display:none}
+html.th-dos .sec .q{border:0;width:auto;height:auto;color:#ffff55;background:#0000a8;padding:0 4px;font-size:20px}
+html.th-dos .cards,html.th-dos .mine{border:4px double #55ffff;background:#0000a8;padding:16px 10px 10px;margin-top:0}
+html.th-dos .cards{gap:0}
+html.th-dos #cardsSetup,html.th-dos #lowSetup{margin-top:-4px}
+html.th-dos .srcline,html.th-dos .bar,html.th-dos #view{border:4px double #55ffff;border-top:0;border-bottom:0;margin:0;padding:6px 10px}
+html.th-dos .srcline{border-top:4px double #55ffff;padding-top:16px;color:#a8a8a8}
+html.th-dos #view{border-bottom:4px double #55ffff;padding-bottom:10px}
+
+/* cards = file panes */
+html.th-dos .card{background:#0000a8;border:0;border-right:2px solid #55ffff;padding:6px 12px}
+html.th-dos .card:last-child{border-right:0}
+html.th-dos .card:before,html.th-dos .card:after{display:none}
+html.th-dos .card:hover{background:#0000c8}
+html.th-dos .card.sel{background:#00a8a8}
+html.th-dos .card.sel,html.th-dos .card.sel *{color:#000!important}
+html.th-dos .rk{color:#ffff55;font-size:20px}
+html.th-dos .apr{color:#fff;font-size:44px;line-height:1}
+html.th-dos .card.mini .apr{font-size:42px}
+html.th-dos .apr small,html.th-dos .mprof .lbl{color:#a8a8a8;font-size:18px}
+html.th-dos .mprof{color:#55ff55;font-size:24px}
+html.th-dos .mfoot,html.th-dos .kv{border-color:#55ffff;border-top-style:dashed;font-size:20px}
+html.th-dos .pool{color:#ffff55;border-bottom:0}
+
+html.th-dos .tag,html.th-dos .chip{font-size:18px;padding:0 5px;border:0;line-height:1.2}
+html.th-dos .t-easy,html.th-dos .t-good{color:#000;background:#55ff55}
+html.th-dos .t-med,html.th-dos .t-top{color:#000;background:#ffff55}
+html.th-dos .t-hard,html.th-dos .t-bad{color:#fff;background:#a80000}
+html.th-dos .chip{color:#000;background:#a8a8a8}
+html.th-dos .pos,html.th-dos .yn.y{color:#55ff55} html.th-dos .neg{color:#ff5555} html.th-dos .mut,html.th-dos .yn.n{color:#a8a8a8}
+
+html.th-dos .mine-in input,html.th-dos input[type=search],html.th-dos .calc input{background:#000;color:#fff;border:0;font-size:20px;padding:4px 8px;caret-color:#fff}
+html.th-dos input::placeholder{color:#a8a8a8}
+html.th-dos .seg{border:0;background:transparent;gap:6px}
+html.th-dos .seg div{color:#55ffff;padding:0 8px;font-size:20px}
+html.th-dos .seg div.on{background:#55ffff;color:#000}
+html.th-dos label.chk{color:#55ffff;font-size:20px}
+html.th-dos label.chk input{accent-color:#55ffff}
+
+/* table = file list */
+html.th-dos table{background:#0000a8;border:0}
+html.th-dos th{color:#ffff55;background:#0000a8;font-size:20px;border-bottom:2px solid #55ffff;padding:2px 8px}
+html.th-dos th[data-sort]:hover{color:#fff}
+html.th-dos td{padding:1px 8px;font-size:20px;color:#55ffff}
+html.th-dos td.big{font-size:20px;color:#fff}
+html.th-dos tbody tr.row{border-top:0}
+html.th-dos tbody tr.row:hover,html.th-dos tbody tr.row.sel{background:#00a8a8;outline:0}
+html.th-dos tbody tr.row:hover td,html.th-dos tbody tr.row:hover td *,html.th-dos tbody tr.row.sel td,html.th-dos tbody tr.row.sel td *{color:#000!important}
+
+/* setup = dialog box */
+html.th-dos .setup,html.th-dos .cardsetup{background:#a8a8a8;color:#000;border:4px double #000;padding:12px;box-shadow:8px 8px 0 #000!important}
+html.th-dos .setup *,html.th-dos .cardsetup *{color:#000}
+html.th-dos .setup .ttl{font-size:22px}
+html.th-dos .st{background:#a8a8a8;border:0;border-bottom:1px dashed #000;font-size:20px;padding:4px 6px}
+html.th-dos .st .n{background:#0000a8;color:#fff!important;font-size:20px;min-width:26px;height:26px}
+html.th-dos .st.warn .n{background:#a80000} html.th-dos .st.ok .n{background:#00a800}
+html.th-dos .setup a,html.th-dos .cardsetup a{color:#0000a8}
+html.th-dos .setup .tag,html.th-dos .setup .chip{background:#000;color:#fff}
+html.th-dos .calc{background:#0000a8;border:0}
+html.th-dos .calc label,html.th-dos .calc .hint{color:#fff!important}
+html.th-dos .copyaddr{border-color:#000}
+
+html.th-dos [data-tip]:hover:after,html.th-dos [data-tip].tipon:after,html.th-dos #tipbox{background:#a80000!important;color:#fff!important;border:3px double #fff!important;font:20px/1.15 VT323,monospace!important;text-transform:none}
+html.th-dos .toast{background:#a80000;color:#fff;border:3px double #fff}
+html.th-dos .scanning{color:#fff}
+html.th-dos .cardframe{border:4px double #55ffff}
+html.th-dos footer{color:#a8a8a8;font-size:18px}
+@media (max-width:900px){html.th-dos .card{border-right:0;border-bottom:2px solid #55ffff}html.th-dos body:after{font-size:15px;content:"1Help 2Menu 5Copy 10Quit"}}
+/* fit + dialog table fixes */
+html.th-dos .cards>.card{min-width:0;overflow:hidden}
+html.th-dos .card .mfoot{font-size:18px;gap:6px!important;flex-wrap:nowrap}
+html.th-dos .card .mfoot .tag{font-size:16px}
+html.th-dos .card.mini .tg{font-size:17px!important;padding:0 6px}
+html.th-dos .card .hd .mono,html.th-dos .card .hd span{font-size:17px}
+html.th-dos .tagline{font-size:18px}
+html.th-dos .srcline{font-size:18px}
+html.th-dos .setup table,html.th-dos .cardsetup table{background:#a8a8a8;border-top:2px solid #000}
+html.th-dos .setup th,html.th-dos .cardsetup th{background:#a8a8a8;color:#000;border-bottom:2px solid #000}
+html.th-dos .setup tbody tr:hover,html.th-dos .cardsetup tbody tr:hover{background:#00a8a8}
