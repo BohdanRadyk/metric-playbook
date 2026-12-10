@@ -170,3 +170,8 @@ html.th-lunaplus .desk i{position:relative;display:grid;place-items:center;width
 html.th-lunaplus .desk i:after{content:"";position:absolute;left:-3px;bottom:-3px;width:15px;height:15px;border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4 11c0-4 2-6 6-6' stroke='%23215cd8' stroke-width='2' fill='none'/%3E%3Cpath d='M8 2l4 3-4 3z' fill='%23215cd8'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 1px #8a8a8a}
 html.th-lunaplus .desk.r{left:auto;right:max(14px,calc(50% - 590px - 110px))}
 }
+
+html.th-lunaplus .desk i img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;object-fit:cover}
+html.th-lunaplus .desk i:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);z-index:1;pointer-events:none}
+html.th-lunaplus .desk i:after{z-index:2}
+html.th-lunaplus .desk .badge{position:absolute;right:-6px;top:-6px;z-index:2;font:bold 9px/1 Tahoma,sans-serif;color:#fff;background:#16a34a;border:1px solid #fff;border-radius:7px;padding:2px 3px}
