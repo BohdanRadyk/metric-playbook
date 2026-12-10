@@ -379,7 +379,7 @@ function pick(a){
   a = (a || '').trim().toLowerCase();
   const w = W.find(x => x.a === a) || W.find(x => a.length >= 6 && x.a.startsWith(a));
   if (!w) { $('#who').textContent = 'Not in the latest scan. Showing an example farmer.'; return false; }
-  cur = w; $('#who').textContent = `${short(w.a)} · ${w.p.length} pools · ${money(w.v)}`; draw(); return true;
+  cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; opts(); $('#who').textContent = `${short(w.a)} · ${w.p.length} pools · ${money(w.v)}`; draw(); return true;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tpl],[data-t]'); if (t) { tpl = t.dataset.tpl || t.dataset.t; opts(); draw(); return; }
