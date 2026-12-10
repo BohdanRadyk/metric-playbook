@@ -232,3 +232,6 @@ html.th-lunaplus .desk i.bin{background-image:url("data:image/svg+xml,%3Csvg%20x
 html.th-lunaplus .desk{top:64px;gap:14px}
 html.th-lunaplus .desk.bin{top:auto;bottom:46px}
 }
+
+html.th-lunaplus .desk .d{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font:12px/1.2 Tahoma,Verdana,sans-serif;text-align:center;text-shadow:1px 1px 2px #000!important;padding:4px 2px;cursor:default;user-select:none}
+html.th-lunaplus .desk .d i{position:relative;display:block;width:44px;height:44px}
