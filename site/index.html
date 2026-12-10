@@ -210,6 +210,7 @@
   .badges span{font-family:Orbitron;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--cyan);padding:5px 9px;box-shadow:0 0 10px rgba(0,240,255,.25)}
   .myact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .cards>.card{min-width:0}
+  #myGo.busy{opacity:.6}
 
   /* tabs + pages */
   .tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
@@ -740,21 +741,25 @@ function profileCard(m){
 }
 
 let MY = null;
+let MINE_BUSY = false, MINE_AGAIN = false, DATA_READY = false, AUTO_DONE = false;
+function maybeAutoScan(){ if (AUTO_DONE || !DATA_READY || PAGE !== 'scan' || MY || !/^0x[0-9a-f]{40}$/.test($('#myAddr').value.trim().toLowerCase())) return; AUTO_DONE = true; runMine(); }
 async function runMine(){
+  if (MINE_BUSY) { MINE_AGAIN = true; toast('Will scan this wallet right after the current scan'); return; }
   let addr = $('#myAddr').value.trim().toLowerCase();
   if (/^[0-9a-f]{40}$/.test(addr)) { addr = '0x' + addr; $('#myAddr').value = addr; }
   if (!/^0x[0-9a-f]{40}$/.test(addr)) { toast('Paste a valid 0x wallet address'); return; }
   try { localStorage.setItem('mp_addr', addr); } catch {}
-  $('#myGo').disabled = true;
+  MINE_BUSY = true; AUTO_DONE = true; $('#myGo').classList.add('busy');
   try {
     const m = await scanMine(addr);
     m.apr = yearly(m.n30, m.c30, m.v); m.days = daysIn(m.c30, m.v);
     const pool = W.filter(w => w.apr != null).map(w => w.apr);
     if (m.first && isFinite(m.first)) m.since = new Date(m.first * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
     renderScan(m);
-    if (m.p.length) { m.card = profileCard(m); MY = m; renderMine(); }
+    if (m.p.length) { m.card = profileCard(m); MY = m; renderMine(); } else MY = null;
   } catch (e) { const msg = e.message === 'RATE' ? `Metric limits how often wallets can be checked from one internet connection. Try again in ${e.wait ? Math.max(1, Math.ceil(e.wait / 60)) + ' min' : 'a few minutes'}` : /fetch|network|load failed/i.test(e.message) ? "Couldn't reach Metric right now. An ad blocker or VPN can block it, or Metric is busy. Try again in a minute" : e.message; $('#myOut').innerHTML = `<div class="scanning" style="color:var(--red)">▸ ${esc(msg)}</div>`; }
-  $('#myGo').disabled = false;
+  MINE_BUSY = false; $('#myGo').classList.remove('busy');
+  if (MINE_AGAIN) { MINE_AGAIN = false; setTimeout(runMine, 50); }
 }
 
 const dshort = t => t ? new Date(t * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '–';
@@ -856,6 +861,7 @@ function showPage(){
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + PAGE));
   document.querySelectorAll('#tabs a').forEach(x => x.classList.toggle('on', x.dataset.page === PAGE));
   window.scrollTo({top: 0, behavior: 'instant'});
+  if (typeof maybeAutoScan === 'function') maybeAutoScan();
 }
 addEventListener('hashchange', showPage);
 
@@ -926,7 +932,7 @@ fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   $('#asof').textContent = asOf; document.querySelectorAll('.asof2').forEach(x => x.textContent = asOf);
   render();
   let sv = ''; try { sv = localStorage.getItem('mp_addr') || ''; } catch {}
-  if (/^0x[0-9a-f]{40}$/.test(sv)) { $('#myAddr').value = sv; runMine(); } else renderExample();
+  if (/^0x[0-9a-f]{40}$/.test(sv)) $('#myAddr').value = sv; renderExample(); DATA_READY = true; maybeAutoScan();
 }).catch(() => { $('#view').innerHTML = '<div class="empty">NO DATA YET — FIRST SCAN RUNS DAILY</div>'; });
 
 </script>
