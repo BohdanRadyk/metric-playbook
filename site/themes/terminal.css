@@ -1,0 +1,99 @@
+/* metric.meta — trading-terminal theme: black, amber, monospace, dense */
+html.th-terminal{
+  --bg:#000; --panel:#000; --panel2:#0a0a0a; --line:#3a2a00;
+  --cyan:#ffb000; --mag:#ff7a00; --yel:#ffe600; --grn:#00e05a; --red:#ff3b3b; --txt:#ffb000; --mut:#9a7a3a;
+  scroll-behavior:auto;
+}
+html.th-terminal *,html.th-terminal *:before,html.th-terminal *:after{text-shadow:none!important;clip-path:none!important;border-radius:0!important;box-shadow:none!important;transition:none!important}
+html.th-terminal body,html.th-terminal body *:not(.cardframe):not(iframe){font-family:"JetBrains Mono","Consolas",ui-monospace,monospace!important;letter-spacing:0!important}
+html.th-terminal body{font-size:13px;background:#000;color:#ffb000;text-transform:uppercase}
+html.th-terminal input{text-transform:none}
+html.th-terminal body:before{background:#000}
+html.th-terminal body:after{background:none}
+html.th-terminal a{color:#ffb000}
+html.th-terminal a:hover{background:#ffb000;color:#000;text-decoration:none}
+html.th-terminal .wrap{max-width:1280px;padding-top:8px}
+
+/* command bar */
+html.th-terminal .top{background:#000;border:0;border-bottom:1px solid #ffb000;padding:6px 0 8px;gap:14px}
+html.th-terminal .logo{font-size:16px;font-weight:600;color:#000;background:#ffb000;padding:1px 8px}
+html.th-terminal .logo i{color:#000}
+html.th-terminal .logo:after{content:" <GO>";color:#000}
+html.th-terminal .tagline{color:#9a7a3a;font-size:11px}
+html.th-terminal .live{color:#fff;font-size:12px}
+html.th-terminal .dot{background:#00e05a;border-radius:0!important;width:7px;height:7px}
+html.th-terminal .neon-btn,html.th-terminal .built,html.th-terminal .pill,html.th-terminal .iconbtn,html.th-terminal .card.mini .tg{background:#000!important;color:#ffb000!important;border:1px solid #ffb000!important;font-size:11px!important;padding:5px 10px;font-weight:600}
+html.th-terminal .neon-btn:hover,html.th-terminal .pill:hover,html.th-terminal .card.mini .tg:hover,html.th-terminal .built:hover{background:#ffb000!important;color:#000!important}
+html.th-terminal .neon-btn{background:#ffb000!important;color:#000!important}
+html.th-terminal .neon-btn.mag{background:#ff7a00!important;border-color:#ff7a00!important}
+html.th-terminal .built b{color:inherit}
+html.th-terminal .card.mini.sel .tg{background:#ffb000!important;color:#000!important}
+
+/* function-key section headers */
+html.th-terminal .sec{margin:16px 0 0;padding:2px 6px;gap:10px;background:#1a1a1a;border-top:1px solid #ffb000}
+html.th-terminal .sec .idx{color:#000;background:#ffe600;padding:0 5px;font-weight:600}
+html.th-terminal .sec .idx:after{content:")"}
+html.th-terminal .sec h2{font-size:13px;color:#fff;font-weight:600}
+html.th-terminal .sec .ln{background:none}
+html.th-terminal .sec .q{border-color:#9a7a3a;color:#9a7a3a}
+html.th-terminal .cards{gap:0;border:1px solid #3a2a00;border-top:0}
+html.th-terminal .srcline{margin:4px 0 6px;color:#9a7a3a;font-size:11px}
+
+/* cards = quote tiles */
+html.th-terminal .card{background:#000;border:0;border-right:1px solid #3a2a00;padding:10px 12px}
+html.th-terminal .card:last-child{border-right:0}
+html.th-terminal .card:before,html.th-terminal .card:after{display:none}
+html.th-terminal .card:hover{background:#110c00}
+html.th-terminal .card.sel{background:#1f1500;outline:1px solid #ffb000;outline-offset:-1px}
+html.th-terminal .rk{color:#000;background:#ffb000;padding:0 4px;font-size:11px}
+html.th-terminal .apr{color:#00e05a;font-size:30px;font-weight:600}
+html.th-terminal .apr small,html.th-terminal .mprof .lbl{color:#9a7a3a;font-size:10px}
+html.th-terminal .mprof{color:#00e05a;font-size:15px}
+html.th-terminal .mfoot,html.th-terminal .kv{border-color:#3a2a00;font-size:12px}
+html.th-terminal .pool{color:#fff;border-bottom:1px dotted #9a7a3a}
+html.th-terminal .pool:hover{background:#fff;color:#000}
+
+html.th-terminal .tag,html.th-terminal .chip{font-size:10px;padding:0 5px;border:1px solid;background:#000;font-weight:600}
+html.th-terminal .t-easy,html.th-terminal .t-good{color:#000;background:#00e05a;border-color:#00e05a}
+html.th-terminal .t-med,html.th-terminal .t-top{color:#000;background:#ffe600;border-color:#ffe600}
+html.th-terminal .t-hard,html.th-terminal .t-bad{color:#fff;background:#c40000;border-color:#c40000}
+html.th-terminal .chip{color:#9a7a3a;border-color:#3a2a00}
+html.th-terminal .pos,html.th-terminal .yn.y{color:#00e05a} html.th-terminal .neg{color:#ff3b3b} html.th-terminal .mut,html.th-terminal .yn.n{color:#9a7a3a}
+
+html.th-terminal .mine{background:#000;border:1px solid #3a2a00;border-top:0;padding:10px}
+html.th-terminal .mine-in input,html.th-terminal input[type=search],html.th-terminal .calc input{background:#000;color:#fff;border:1px solid #ffb000;font-size:13px;padding:6px 8px}
+html.th-terminal .mine-in input:before{content:">"}
+html.th-terminal input::placeholder{color:#6a5428}
+html.th-terminal .seg{border:1px solid #ffb000;background:#000}
+html.th-terminal .seg div{color:#ffb000;padding:5px 10px;font-size:11px}
+html.th-terminal .seg div.on{background:#ffb000;color:#000}
+html.th-terminal label.chk{color:#ffb000;font-size:11px}
+html.th-terminal label.chk input{accent-color:#ffb000}
+html.th-terminal .bar{margin:0;padding:6px 0;border-bottom:1px solid #3a2a00}
+
+/* dense quote table */
+html.th-terminal table{background:#000;border:0}
+html.th-terminal th{color:#000;background:#ffb000;font-size:10px;font-weight:600;border:0;padding:3px 8px}
+html.th-terminal th[data-sort]:hover{background:#fff;color:#000}
+html.th-terminal td{padding:4px 8px;font-size:12px;color:#fff}
+html.th-terminal td.big{font-size:12px;font-weight:600}
+html.th-terminal tbody tr.row{border-top:0}
+html.th-terminal tbody tr.row:nth-child(4n+1),html.th-terminal tbody tr.row:nth-child(4n+3){background:#000}
+html.th-terminal tbody tr.row:hover{background:#2a1d00}
+html.th-terminal tbody tr.row.sel{background:#2a1d00;outline:1px solid #ffb000}
+
+html.th-terminal .setup,html.th-terminal .cardsetup{background:#050505;border:1px solid #ffb000;padding:12px}
+html.th-terminal .setup .ttl{color:#ffe600;font-size:12px}
+html.th-terminal .st{background:#000;border:1px solid #3a2a00;font-size:12px;color:#ffb000;padding:8px 10px}
+html.th-terminal .st b{color:#fff}
+html.th-terminal .st .n{background:#ffb000;color:#000;font-size:11px;min-width:22px;height:22px}
+html.th-terminal .st.warn .n{background:#ffe600} html.th-terminal .st.ok .n{background:#00e05a}
+html.th-terminal .calc{background:#000;border:1px dashed #ffb000}
+html.th-terminal .calc label{color:#ffe600}
+html.th-terminal .copyaddr{color:#fff;border-color:#9a7a3a}
+
+html.th-terminal [data-tip]:hover:after,html.th-terminal [data-tip].tipon:after,html.th-terminal #tipbox{background:#000!important;color:#ffb000!important;border:1px solid #ffb000!important;font-size:12px!important;text-transform:none}
+html.th-terminal .toast{background:#ffb000;color:#000;border:0}
+html.th-terminal .cardframe{border:1px solid #ffb000}
+html.th-terminal footer{color:#9a7a3a;font-size:11px;border-top:1px solid #3a2a00;padding-top:8px}
+@media (max-width:900px){html.th-terminal .card{border-right:0;border-bottom:1px solid #3a2a00}}

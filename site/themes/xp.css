@@ -1,0 +1,114 @@
+/* metric.meta — Windows XP "Adjust for best performance" (Classic) theme */
+html.th-xp{
+  --bg:#3a6ea5; --panel:#d4d0c8; --panel2:#d4d0c8; --line:#808080;
+  --cyan:#0000ee; --mag:#800080; --yel:#806000; --grn:#007a00; --red:#c00000; --txt:#000; --mut:#444;
+  --raised: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #e8e6e0;
+  --sunken: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #404040, inset -2px -2px #e8e6e0;
+  scroll-behavior:auto;
+}
+html.th-xp *,html.th-xp *:before,html.th-xp *:after{transition:none!important;animation:none!important;text-shadow:none!important;clip-path:none!important;border-radius:0!important;letter-spacing:0!important}
+html.th-xp body{font:13px/1.4 Tahoma,Verdana,"Segoe UI",sans-serif;color:#000;background:#3a6ea5;padding-bottom:34px}
+html.th-xp body:before{background:#3a6ea5}
+html.th-xp body:after{content:"\229E Start";top:auto;bottom:0;height:30px;z-index:200;padding:0 10px;font:bold 13px/30px Tahoma,sans-serif;color:#000;background:#d4d0c8;box-shadow:inset 0 1px #fff,inset 0 2px #e8e6e0}
+html.th-xp .mono,html.th-xp .mprof,html.th-xp .chip,html.th-xp .scanning,html.th-xp .mine-in input,html.th-xp .calc input{font-family:"Courier New",monospace!important}
+html.th-xp .rk,html.th-xp .apr,html.th-xp .apr small,html.th-xp .logo,html.th-xp .sec h2,html.th-xp .neon-btn,html.th-xp .tag,html.th-xp th,html.th-xp td.big,html.th-xp .mprof .lbl,html.th-xp .card.mini .tg,html.th-xp .calc label,html.th-xp .setup .ttl,html.th-xp .st .n,html.th-xp .chip.risk,html.th-xp .seg div,html.th-xp .pill,html.th-xp .built,html.th-xp label.chk,html.th-xp input[type=search],html.th-xp #tipbox,html.th-xp [data-tip]:hover:after,html.th-xp sup.est{font-family:Tahoma,Verdana,sans-serif!important}
+html.th-xp a{color:#0000ee;text-decoration:underline}
+html.th-xp a:hover{color:#c00000}
+
+/* app window = the top bar */
+html.th-xp .wrap{padding-top:18px}
+html.th-xp .top{position:relative;background:#d4d0c8;border:0;box-shadow:var(--raised);padding:30px 10px 10px}
+html.th-xp .top:before{content:"metric.meta - how the top Metric farmers farm";position:absolute;left:3px;right:3px;top:3px;height:20px;padding:2px 6px;font:bold 12px Tahoma,sans-serif;color:#fff;background:linear-gradient(90deg,#0a246a,#a6caf0)}
+html.th-xp .top:after{content:"_   \25A1   \00D7";position:absolute;right:6px;top:5px;height:16px;padding:0 5px;font:bold 11px/16px Tahoma;color:#000;background:#d4d0c8;box-shadow:var(--raised);white-space:pre}
+html.th-xp .logo{font:bold 20px Tahoma,sans-serif;color:#000}
+html.th-xp .logo i{color:#0a246a}
+html.th-xp .tagline,html.th-xp .live{color:#333;font-size:12px}
+html.th-xp .dot{background:#00b000;box-shadow:none;border:1px solid #005000;width:9px;height:9px}
+html.th-xp .live b{color:#000}
+
+/* buttons */
+html.th-xp .neon-btn,html.th-xp .built,html.th-xp .pill,html.th-xp .iconbtn,html.th-xp .card.mini .tg,html.th-xp .seg div{font:12px Tahoma,sans-serif!important;color:#000!important;background:#d4d0c8!important;border:0!important;box-shadow:var(--raised)!important;padding:6px 14px;text-decoration:none!important;text-transform:none}
+html.th-xp .neon-btn:active,html.th-xp .pill:active,html.th-xp .card.mini .tg:active{box-shadow:var(--sunken)!important}
+html.th-xp .neon-btn{font-weight:bold!important;outline:1px solid #000;outline-offset:-1px}
+html.th-xp .built b{color:#0000ee}
+html.th-xp .card.mini .tg{padding:3px 8px}
+html.th-xp .card.mini.sel .tg{box-shadow:var(--sunken)!important}
+html.th-xp .seg{border:0;background:transparent;gap:2px}
+html.th-xp .seg div.on{box-shadow:var(--sunken)!important;background:#e8e6e0!important;font-weight:bold!important}
+
+/* each section = a window title bar */
+html.th-xp .sec{margin:22px 0 0;padding:5px 6px;gap:6px;background:linear-gradient(90deg,#0a246a,#a6caf0);border:3px solid #d4d0c8;border-bottom:0;box-shadow:inset 0 0 0 0 #000,-1px -1px #fff,1px 0 #404040}
+html.th-xp .sec h2{font:bold 12px Tahoma,sans-serif;color:#fff}
+html.th-xp .sec .idx{display:none}
+html.th-xp .sec .ln{background:none;height:auto;display:flex;justify-content:flex-end}
+html.th-xp .sec .ln:after{content:"_   \25A1   \00D7";padding:0 5px;font:bold 11px/16px Tahoma;color:#000;background:#d4d0c8;box-shadow:var(--raised);white-space:pre}
+html.th-xp .sec .q{border:0;width:auto;height:16px;padding:0 5px;color:#000;background:#d4d0c8;box-shadow:var(--raised);font:bold 11px Tahoma}
+html.th-xp .cards,html.th-xp .mine,html.th-xp .srcline,html.th-xp .bar,html.th-xp #view{background:#d4d0c8;border:0;margin:0;padding:10px;box-shadow:1px 0 #404040,-1px 0 #fff}
+html.th-xp #view{padding:0 10px 10px;box-shadow:1px 1px #404040,-1px 0 #fff}
+html.th-xp #cardsSetup,html.th-xp #lowSetup{background:#d4d0c8;padding:0 10px}
+html.th-xp #cardsSetup:empty,html.th-xp #lowSetup:empty{padding:0}
+html.th-xp .cards{padding-bottom:12px}
+html.th-xp .mine{box-shadow:1px 1px #404040,-1px 0 #fff}
+html.th-xp .srcline{color:#333;padding-bottom:0}
+
+/* cards = group boxes */
+html.th-xp .card{background:#d4d0c8;border:1px solid #808080;box-shadow:1px 1px #fff,inset 1px 1px #fff}
+html.th-xp .card:before,html.th-xp .card:after{display:none}
+html.th-xp .card:hover{background:#dcd9d2;border-color:#808080;box-shadow:1px 1px #fff,inset 1px 1px #fff}
+html.th-xp .card.sel{border:1px dotted #000;background:#e8e6e0;box-shadow:none}
+html.th-xp .rk{color:#0a246a;font-weight:bold;font-size:12px}
+html.th-xp .apr{color:#007a00;font-weight:bold;font-size:28px}
+html.th-xp .card.mini .apr{font-size:26px}
+html.th-xp .apr small,html.th-xp .mprof .lbl{color:#444;font-weight:normal}
+html.th-xp .mprof{color:#007a00}
+html.th-xp .mfoot,html.th-xp .kv{border-color:#a0a0a0}
+html.th-xp .pool{color:#0000ee;border-bottom:0;text-decoration:underline}
+
+/* tags, chips */
+html.th-xp .tag,html.th-xp .chip{font-size:11px;font-weight:bold;padding:1px 6px;border:1px solid;box-shadow:none;background:#fff}
+html.th-xp .t-easy,html.th-xp .t-good{color:#007a00;border-color:#007a00}
+html.th-xp .t-med,html.th-xp .t-top{color:#806000;border-color:#806000}
+html.th-xp .t-hard,html.th-xp .t-bad{color:#c00000;border-color:#c00000}
+html.th-xp .chip{color:#000;border-color:#808080}
+html.th-xp .pos,html.th-xp .yn.y{color:#007a00} html.th-xp .neg{color:#c00000} html.th-xp .mut,html.th-xp .yn.n{color:#555}
+
+/* inputs */
+html.th-xp .mine-in input,html.th-xp input[type=search],html.th-xp .calc input{background:#fff;color:#000;border:0;box-shadow:var(--sunken)!important;padding:7px 9px;font-size:13px}
+html.th-xp input::placeholder{color:#808080}
+html.th-xp label.chk{color:#000;font-weight:normal}
+html.th-xp label.chk input{accent-color:#0a246a}
+
+/* table = ListView */
+html.th-xp table{background:#fff;border:0;box-shadow:var(--sunken);font-size:12px}
+html.th-xp th{background:#d4d0c8;color:#000;font-size:11px;font-weight:normal;border-bottom:0;box-shadow:var(--raised);padding:5px 8px}
+html.th-xp th[data-sort]:hover{color:#000;background:#e0ddd6}
+html.th-xp td{padding:5px 8px;font-size:12px}
+html.th-xp td.big{font-size:12px;font-weight:bold}
+html.th-xp tbody tr.row{border-top:1px solid #eee}
+html.th-xp tbody tr.row:hover{background:#0a246a}
+html.th-xp tbody tr.row:hover td,html.th-xp tbody tr.row:hover td *{color:#fff!important;border-color:#fff!important;background:transparent}
+html.th-xp tbody tr.row.sel{background:#e8e6e0;outline:1px dotted #000}
+
+/* setup = dialog */
+html.th-xp .setup,html.th-xp .cardsetup{background:#d4d0c8;border:0;box-shadow:var(--raised);padding:12px}
+html.th-xp .setup .ttl{color:#000;font-weight:bold;font-size:12px}
+html.th-xp .st{background:#fff;border:0;box-shadow:var(--sunken);color:#000;font-size:13px}
+html.th-xp .st b{color:#000}
+html.th-xp .st .n{background:#0a246a;color:#fff;font-size:12px;min-width:24px;height:24px}
+html.th-xp .st.warn .n{background:#806000} html.th-xp .st.ok .n{background:#007a00}
+html.th-xp .calc{background:#ffffe1;border:1px solid #000}
+html.th-xp .calc label{color:#000;font-weight:bold}
+html.th-xp .calc .hint{color:#333}
+html.th-xp .copyaddr{color:#000;border-color:#000}
+html.th-xp .open-hint{color:#0a246a;font-family:Tahoma}
+
+/* tooltips = classic yellow */
+html.th-xp [data-tip]:hover:after,html.th-xp [data-tip].tipon:after,html.th-xp #tipbox{background:#ffffe1!important;color:#000!important;border:1px solid #000!important;box-shadow:2px 2px 0 rgba(0,0,0,.35)!important;font-size:12px!important}
+html.th-xp .toast{background:#ffffe1;color:#000;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.35);font:12px Tahoma}
+
+/* farmer card window */
+html.th-xp .cardframe{border:0;box-shadow:var(--sunken);padding:2px;background:#808080}
+html.th-xp .scanning{color:#000}
+html.th-xp footer{color:#fff;background:transparent}
+html.th-xp footer a{color:#fff}
+@media (max-width:900px){html.th-xp .sec .ln:after,html.th-xp .top:after{display:none}}
