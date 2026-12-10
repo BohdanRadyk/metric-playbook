@@ -408,7 +408,7 @@ $('#dl').onclick = async () => {
 };
 addEventListener('resize', draw);
 const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b'],['bull','#39ff9a']];
-const BEAR = ['bear','#ff5a36'];
+const BEAR = ['bear','#ff2d4b'];
 let lookIdx = Math.floor(Math.random() * APPROVED.length);
 function applyLook(i){ const list = cur && model(cur).ret < 0 ? [BEAR, ...APPROVED] : APPROVED; lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = 'holo'; numStyle = 'split'; tpl = 'hero'; loadPreset(pr); }
 const EMBED = new URLSearchParams(location.search).has('embed');
