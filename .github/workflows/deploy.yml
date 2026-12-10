@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "site/index.html"
+      - "site/card.html"
       - ".github/workflows/deploy.yml"
   workflow_dispatch: {}
 

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card lab · Metric farmer card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{--bg:#0b0d12;--panel:#141821;--line:#262c38;--txt:#e8edf3;--mut:#8a94a6;--acc:#39ff9a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif}
+  .app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+  .side{background:var(--panel);border-right:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px}
+  .side h1{font:800 16px Orbitron;letter-spacing:.12em;margin:0}
+  .side h1 span{color:#ff2bd6}
+  .grp label.t{display:block;font:600 11px Inter;letter-spacing:.14em;color:var(--mut);margin-bottom:8px;text-transform:uppercase}
+  input[type=text]{width:100%;background:#0b0d12;border:1px solid var(--line);color:var(--txt);padding:10px 12px;font:13px "JetBrains Mono";border-radius:8px}
+  .row{display:flex;gap:8px}
+  button{cursor:pointer;border:0;border-radius:8px;font:700 13px Inter;padding:10px 14px}
+  .load{background:#2a3242;color:var(--txt)}
+  .dl{background:var(--acc);color:#071108;width:100%;padding:14px;font-size:14px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opt{background:#0b0d12;border:1px solid var(--line);color:var(--txt);padding:9px 10px;border-radius:8px;font:600 12px Inter;text-align:left}
+  .opt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .sw{display:flex;gap:8px;flex-wrap:wrap}
+  .sw b{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+  .sw b.on{border-color:#fff}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);margin:4px 0;cursor:pointer}
+  .main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:22px;overflow:auto}
+  .stage{width:100%;max-width:1200px}
+  .scale{transform-origin:top left}
+  .hint{color:var(--mut);font-size:13px}
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;max-width:1200px}
+  .thumb{cursor:pointer;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#000}
+  .thumb.on{border-color:var(--acc)}
+  .thumb .cap{font:600 11px Inter;color:var(--mut);padding:6px 8px;background:var(--panel)}
+  @media (max-width:900px){.app{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- card base: 1200 x 675 ---------- */
+  .card{width:1200px;height:675px;position:relative;overflow:hidden;color:#fff}
+
+  /* T1 HUD (cyberpunk) */
+  .t-hud{background:#05060c;font-family:Inter}
+  .t-hud:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% -10%,color-mix(in srgb,var(--a) 30%,transparent),transparent 60%),linear-gradient(color-mix(in srgb,var(--a) 9%,transparent) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,color-mix(in srgb,var(--a) 9%,transparent) 1px,transparent 1px) 0 0/40px 40px}
+  .t-hud .frame{position:absolute;inset:28px;border:2px solid var(--a);box-shadow:0 0 30px color-mix(in srgb,var(--a) 50%,transparent),inset 0 0 30px color-mix(in srgb,var(--a) 15%,transparent);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+  .t-hud .in{position:absolute;inset:70px 76px;display:flex;flex-direction:column}
+  .t-hud .top{display:flex;justify-content:space-between;font:800 22px Orbitron;letter-spacing:.14em}
+  .t-hud .top i{font-style:normal;color:var(--a)}
+  .t-hud .addr{font:600 22px "JetBrains Mono";color:#9fb0c8;letter-spacing:0}
+  .t-hud .lbl{font:600 18px Orbitron;letter-spacing:.2em;color:#9fb0c8;margin-top:46px}
+  .t-hud .hero{font:900 150px/1 Orbitron;color:var(--a);text-shadow:0 0 40px color-mix(in srgb,var(--a) 70%,transparent);margin-top:10px}
+  .t-hud .sub{font:600 26px Inter;color:#cfe3ff;margin-top:14px}
+  .t-hud .stats{margin-top:auto;display:flex;gap:18px}
+  .t-hud .st{border:1px solid color-mix(in srgb,var(--a) 50%,transparent);padding:14px 20px;min-width:180px;background:rgba(0,0,0,.35)}
+  .t-hud .st b{display:block;font:800 30px Orbitron;color:#fff}
+  .t-hud .st span{font:600 13px Orbitron;letter-spacing:.16em;color:#9fb0c8}
+
+  /* T2 WRAPPED */
+  .t-wrap{background:linear-gradient(135deg,var(--a) 0%,color-mix(in srgb,var(--a) 40%,#1a0533) 55%,#12002a 100%);font-family:"Space Grotesk",Inter}
+  .t-wrap .blob{position:absolute;border-radius:50%;filter:blur(2px)}
+  .t-wrap .b1{width:520px;height:520px;right:-120px;top:-160px;background:rgba(255,255,255,.14)}
+  .t-wrap .b2{width:340px;height:340px;right:160px;bottom:-170px;background:rgba(0,0,0,.25)}
+  .t-wrap .in{position:absolute;inset:64px 80px;display:flex;flex-direction:column}
+  .t-wrap .k{font:700 26px "Space Grotesk";color:rgba(255,255,255,.85)}
+  .t-wrap .hero{font:700 190px/0.95 "Space Grotesk";letter-spacing:-.04em;margin-top:26px}
+  .t-wrap .sub{font:700 34px "Space Grotesk";margin-top:6px}
+  .t-wrap .list{margin-top:auto;display:grid;grid-template-columns:repeat(3,auto);gap:10px 60px;justify-content:start}
+  .t-wrap .list div{font:500 20px "Space Grotesk";color:rgba(255,255,255,.75)}
+  .t-wrap .list b{display:block;font:700 34px "Space Grotesk";color:#fff}
+  .t-wrap .addr{position:absolute;right:80px;bottom:64px;font:600 20px "JetBrains Mono";color:rgba(255,255,255,.8)}
+
+  /* T3 PNL TICKET (exchange style) */
+  .t-pnl{background:#0e1116;font-family:Inter}
+  .t-pnl .art{position:absolute;right:0;top:0;width:520px;height:100%;background:radial-gradient(circle at 60% 45%,color-mix(in srgb,var(--a) 55%,transparent) 0,transparent 55%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+  .t-pnl .bars{position:absolute;right:70px;bottom:90px;display:flex;align-items:flex-end;gap:10px;height:330px}
+  .t-pnl .bars i{width:26px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 20%,transparent));border-radius:4px 4px 0 0;opacity:.9}
+  .t-pnl .in{position:absolute;inset:60px 76px;width:640px;display:flex;flex-direction:column}
+  .t-pnl .brand{font:800 26px Inter;letter-spacing:-.01em}
+  .t-pnl .brand span{color:var(--a)}
+  .t-pnl .pair{margin-top:40px;font:700 30px Inter;display:flex;gap:14px;align-items:center}
+  .t-pnl .pair em{font:700 16px Inter;font-style:normal;padding:4px 10px;border-radius:6px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a)}
+  .t-pnl .lbl{margin-top:30px;font:500 20px Inter;color:#8b95a7}
+  .t-pnl .hero{font:800 128px/1 Inter;color:var(--a);letter-spacing:-.03em}
+  .t-pnl .grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .t-pnl .grid div{font:500 17px Inter;color:#8b95a7}
+  .t-pnl .grid b{display:block;font:700 26px Inter;color:#fff;margin-top:2px}
+  .t-pnl .addr{margin-top:26px;font:500 16px "JetBrains Mono";color:#6b7486}
+
+  /* T4 RECEIPT */
+  .t-rcpt{background:color-mix(in srgb,var(--a) 18%,#16181d);font-family:"JetBrains Mono"}
+  .t-rcpt .paper{position:absolute;left:50%;top:36px;transform:translateX(-50%) rotate(-1.5deg);width:520px;background:#f4f1e8;color:#16181d;padding:36px 40px;box-shadow:0 30px 60px rgba(0,0,0,.5);-webkit-mask:radial-gradient(10px at 50% 100%,#0000 97%,#000) 50% 100%/22px 100% repeat-x}
+  .t-rcpt h2{text-align:center;font:800 26px "JetBrains Mono";margin:0;letter-spacing:.1em}
+  .t-rcpt .c{text-align:center;font-size:15px;color:#555;margin-top:4px}
+  .t-rcpt hr{border:0;border-top:2px dashed #999;margin:18px 0}
+  .t-rcpt .ln{display:flex;justify-content:space-between;font:600 19px "JetBrains Mono";margin:7px 0}
+  .t-rcpt .tot{display:flex;justify-content:space-between;font:800 34px "JetBrains Mono";margin-top:6px}
+  .t-rcpt .tot b{color:color-mix(in srgb,var(--a) 70%,#000)}
+  .t-rcpt .bc{margin-top:22px;height:56px;background:repeating-linear-gradient(90deg,#16181d 0 3px,transparent 3px 5px,#16181d 5px 6px,transparent 6px 10px,#16181d 10px 14px,transparent 14px 16px)}
+  .t-rcpt .paper{padding-bottom:46px}
+  .t-rcpt .ty{text-align:center;font:700 16px "JetBrains Mono";margin-top:12px;letter-spacing:.2em}
+
+  /* T5 MINIMAL */
+  .t-min{background:#f6f7f9;color:#0d1117;font-family:Inter}
+  .t-min .in{position:absolute;inset:70px 90px;display:flex;flex-direction:column}
+  .t-min .top{display:flex;justify-content:space-between;align-items:center}
+  .t-min .dot{width:18px;height:18px;border-radius:50%;background:var(--a);display:inline-block;margin-right:12px;vertical-align:middle}
+  .t-min .brand{font:700 24px Inter}
+  .t-min .addr{font:500 20px "JetBrains Mono";color:#5b6472}
+  .t-min .lbl{margin-top:70px;font:500 24px Inter;color:#5b6472}
+  .t-min .hero{font:800 170px/1 Inter;letter-spacing:-.05em}
+  .t-min .hero span{color:color-mix(in srgb,var(--a) 75%,#000)}
+  .t-min .row2{margin-top:auto;display:flex;gap:70px;border-top:2px solid #e3e6eb;padding-top:26px}
+  .t-min .row2 div{font:500 18px Inter;color:#5b6472}
+  .t-min .row2 b{display:block;font:700 30px Inter;color:#0d1117}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>CARD<span>//</span>LAB</h1>
+    <div class="grp"><label class="t">Wallet</label>
+      <div class="row"><input type="text" id="addr" spellcheck="false" placeholder="0x…"><button class="load" id="load">LOAD</button></div>
+      <div class="hint" id="who" style="margin-top:6px"></div>
+    </div>
+    <div class="grp"><label class="t">Template</label><div class="opts" id="tpls"></div></div>
+    <div class="grp"><label class="t">Main number</label><div class="opts" id="heroes"></div></div>
+    <div class="grp"><label class="t">Accent</label><div class="sw" id="sws"></div></div>
+    <div class="grp"><label class="t">Show</label>
+      <label class="chk"><input type="checkbox" id="oUsd" checked> Dollar amounts</label>
+      <label class="chk"><input type="checkbox" id="oPool" checked> Best pool</label>
+      <label class="chk"><input type="checkbox" id="oHedge" checked> Hedge</label>
+      <label class="chk"><input type="checkbox" id="oAddr" checked> Wallet address</label>
+    </div>
+    <button class="dl" id="dl">DOWNLOAD PNG</button>
+    <div class="hint">1200×675, sized for X. Numbers come from the latest daily scan.</div>
+  </aside>
+  <main class="main">
+    <div class="stage" id="stage"><div class="scale" id="scale"></div></div>
+    <div class="hint">All templates with this wallet — click one to edit it</div>
+    <div class="gallery" id="gallery"></div>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const STABLE = new Set(['USDC','USDT','USDE','SUSDE','USDG','DAI','USD1','FDUSD','PYUSD','RLUSD','USDS','LUSD']);
+const CH = {1:'Ethereum',56:'BNB Chain',4663:'Robinhood'};
+const VEN = {lighter:'Lighter','lighter-rh':'Lighter',hyperliquid:'Hyperliquid',io:'Entropy',xyz:'trade.xyz'};
+const short = a => a.slice(0,6) + '…' + a.slice(-4);
+const money = x => { const a = Math.abs(x), s = x < 0 ? '−' : ''; return s + '$' + (a >= 1e6 ? (a/1e6).toFixed(2)+'M' : a >= 1e3 ? (a/1e3).toFixed(1)+'K' : Math.round(a)); };
+const sgn = x => (x >= 0 ? '+' : '') ;
+let DATA, W = [], cur = null, tpl = 'hud', hero = 'ret', acc = '#39ff9a';
+const TPL = [['hud','Cyberpunk HUD'],['wrap','Wrapped'],['pnl','Exchange PnL'],['rcpt','Receipt'],['min','Minimal']];
+const HERO = [['ret','Return 30D'],['pnl','Profit 30D'],['rank','Top % rank'],['size','In pools']];
+const ACC = ['#39ff9a','#00f0ff','#ff2bd6','#f5ff3b','#84e0f7','#ff7a1a','#a78bfa'];
+
+function pct(arr, x){ return Math.round(arr.filter(v => v < x).length / arr.length * 100); }
+function model(w){
+  const ret = w.c30 ? w.n30 / w.c30 * 30 * 86400 * 100 : w.n30 / (w.v || 1) * 100;
+  const vol = W.filter(x => x.c30 && x.v >= 1000);
+  const rets = vol.map(x => x.n30 / x.c30 * 30 * 86400 * 100);
+  const beat = pct(rets, ret);
+  const top1 = [...w.p].sort((a,b) => (b.n30||0) - (a.n30||0))[0];
+  const earner = top1 && top1.n30 > 0 ? top1 : null;
+  const main = [...w.p].sort((a,b) => b.v - a.v)[0];
+  const chains = [...new Set(w.p.map(p => CH[p.c]))];
+  const hedged = w.h && w.h.s >= 0.8, venues = new Set();
+  if (w.h && w.h.tok) Object.values(w.h.tok).forEach(t => t.ratio >= .3 && (t.venues||[]).forEach(v => venues.add(VEN[v] || v)));
+  return {a: w.a, v: w.v, n30: w.n30, ret, top: Math.max(1, 100 - beat), pools: w.p.length, chains, earner, main, hedged, venues: [...venues]};
+}
+function heroOf(m){
+  if (hero === 'pnl') return [$('#oUsd').checked ? (m.n30 >= 0 ? '+' : '') + money(m.n30) : (m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'profit in 30 days'];
+  if (hero === 'rank') return ['TOP ' + m.top + '%', 'of Metric farmers this month'];
+  if (hero === 'size') return [$('#oUsd').checked ? money(m.v) : m.pools + ' pools', $('#oUsd').checked ? 'in Metric pools' : 'farming on Metric'];
+  return [(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'return in 30 days'];
+}
+function stats(m){
+  const s = [];
+  if (hero !== 'ret') s.push([(m.ret >= 0 ? '+' : '') + m.ret.toFixed(1) + '%', 'RETURN 30D']);
+  if (hero !== 'rank' && m.top <= 50) s.push(['TOP ' + m.top + '%', 'RANK']);
+  if (hero !== 'size' && $('#oUsd').checked) s.push([money(m.v), 'IN POOLS']);
+  if ($('#oPool').checked) s.push(m.earner ? [m.earner.pair, 'BEST POOL'] : [m.main.pair, 'MAIN POOL']);
+  if ($('#oHedge').checked) s.push([m.hedged ? (m.venues[0] || 'YES') : 'NO', 'HEDGED']);
+  s.push([String(m.pools), m.pools === 1 ? 'POOL' : 'POOLS']);
+  return s.slice(0, 4);
+}
+function card(t, m){
+  let [h, sub] = heroOf(m); const st = stats(m), ad = $('#oAddr').checked ? short(m.a) : '';
+  if (/^[-−]/.test(h)) h = `<span style="color:#ff4d6d;text-shadow:none">${h}</span>`;
+  const style = `--a:${acc}`;
+  if (t === 'hud') return `<div class="card t-hud" style="${style}"><div class="frame"></div><div class="in">
+    <div class="top"><span>METRIC <i>//</i> FARMER</span><span class="addr">${ad}</span></div>
+    <div class="lbl">${sub.toUpperCase()}</div><div class="hero">${h}</div>
+    <div class="sub">${m.chains.join(' · ')}</div>
+    <div class="stats">${st.map(([v,l]) => `<div class="st"><b>${v}</b><span>${l}</span></div>`).join('')}</div></div></div>`;
+  if (t === 'wrap') return `<div class="card t-wrap" style="${style}"><div class="blob b1"></div><div class="blob b2"></div><div class="in">
+    <div class="k">My Metric month</div><div class="hero">${h}</div><div class="sub">${sub}</div>
+    <div class="list">${st.slice(0,3).map(([v,l]) => `<div><b>${v}</b>${l.toLowerCase()}</div>`).join('')}</div></div><div class="addr">${ad}</div></div>`;
+  if (t === 'pnl') { const hs = [40,62,48,80,70,96,88,120,104,150].map((x,i) => `<i style="height:${x*2}px"></i>`).join('');
+    return `<div class="card t-pnl" style="${style}"><div class="art"></div><div class="bars">${hs}</div><div class="in">
+    <div class="brand">Metric <span>LP</span></div>
+    <div class="pair">${(m.earner || m.main).pair} <em>${m.hedged ? 'HEDGED' : 'LIQUIDITY'}</em></div>
+    <div class="lbl">${sub[0].toUpperCase() + sub.slice(1)}</div><div class="hero">${h}</div>
+    <div class="grid">${st.slice(0,3).map(([v,l]) => `<div>${l[0] + l.slice(1).toLowerCase()}<b>${v}</b></div>`).join('')}</div>
+    <div class="addr">${ad}</div></div></div>`; }
+  if (t === 'rcpt') return `<div class="card t-rcpt" style="${style}"><div class="paper">
+    <h2>METRIC FARM</h2><div class="c">30-day statement${ad ? ' · ' + ad : ''}</div><hr>
+    ${st.map(([v,l]) => `<div class="ln"><span>${l}</span><span>${v}</span></div>`).join('')}
+    <div class="ln"><span>CHAINS</span><span>${m.chains.length}</span></div><hr>
+    <div class="tot"><span>TOTAL</span><b>${h}</b></div>
+    <div class="bc"></div><div class="ty">THANK YOU FOR FARMING</div></div></div>`;
+  return `<div class="card t-min" style="${style}"><div class="in">
+    <div class="top"><div class="brand"><span class="dot"></span>Metric farmer</div><div class="addr">${ad}</div></div>
+    <div class="lbl">${sub[0].toUpperCase() + sub.slice(1)}</div><div class="hero"><span>${h}</span></div>
+    <div class="row2">${st.slice(0,4).map(([v,l]) => `<div>${l[0] + l.slice(1).toLowerCase()}<b>${v}</b></div>`).join('')}</div></div></div>`;
+}
+function fit(){ const s = $('#stage').clientWidth / 1200; $('#scale').style.transform = `scale(${s})`; $('#stage').style.height = 675 * s + 'px'; }
+function draw(){
+  if (!cur) return;
+  const m = model(cur);
+  $('#scale').innerHTML = card(tpl, m); fit();
+  $('#gallery').innerHTML = TPL.map(([k, n]) => `<div class="thumb ${k===tpl?'on':''}" data-t="${k}"><div style="width:100%;aspect-ratio:16/9;overflow:hidden;position:relative"><div style="transform:scale(.19);transform-origin:top left;position:absolute">${card(k, m)}</div></div><div class="cap">${n}</div></div>`).join('');
+  document.querySelectorAll('#gallery .thumb > div:first-child > div').forEach(el => { const w = el.parentElement.clientWidth; el.style.transform = `scale(${w/1200})`; });
+}
+function opts(){
+  $('#tpls').innerHTML = TPL.map(([k,n]) => `<button class="opt ${k===tpl?'on':''}" data-tpl="${k}">${n}</button>`).join('');
+  $('#heroes').innerHTML = HERO.map(([k,n]) => `<button class="opt ${k===hero?'on':''}" data-hero="${k}">${n}</button>`).join('');
+  $('#sws').innerHTML = ACC.map(c => `<b class="${c===acc?'on':''}" data-acc="${c}" style="background:${c}"></b>`).join('');
+}
+function pick(a){
+  a = (a || '').trim().toLowerCase();
+  const w = W.find(x => x.a === a) || W.find(x => a.length >= 6 && x.a.startsWith(a));
+  if (!w) { $('#who').textContent = 'Not in the latest scan. Showing an example farmer.'; return false; }
+  cur = w; $('#who').textContent = `${short(w.a)} · ${w.p.length} pools · ${money(w.v)}`; draw(); return true;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tpl],[data-t]'); if (t) { tpl = t.dataset.tpl || t.dataset.t; opts(); draw(); return; }
+  const h = e.target.closest('[data-hero]'); if (h) { hero = h.dataset.hero; opts(); draw(); return; }
+  const c = e.target.closest('[data-acc]'); if (c) { acc = c.dataset.acc; document.documentElement.style.setProperty('--acc', acc); opts(); draw(); return; }
+});
+['oUsd','oPool','oHedge','oAddr'].forEach(id => $('#'+id).addEventListener('change', draw));
+$('#load').onclick = () => pick($('#addr').value);
+$('#addr').addEventListener('keydown', e => e.key === 'Enter' && pick($('#addr').value));
+$('#dl').onclick = async () => {
+  await document.fonts.ready;
+  const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-99999px;top:0'; holder.innerHTML = card(tpl, model(cur)); document.body.appendChild(holder);
+  const cv = await html2canvas(holder.firstElementChild, {width:1200, height:675, scale:2, backgroundColor:null});
+  holder.remove();
+  const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `metric-card-${tpl}.png`; a.click();
+};
+addEventListener('resize', draw);
+fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  DATA = d; W = d.wallets.filter(w => w.p && w.p.length && !w.p.every(p => p.pair.split('/').every(s => STABLE.has(s.toUpperCase()))));
+  opts();
+  const q = new URLSearchParams(location.search).get('w');
+  let saved = q; try { saved = saved || localStorage.getItem('mp_addr'); } catch {}
+  $('#addr').value = saved || '';
+  if (!saved || !pick(saved)) { cur = [...W].filter(w => w.v >= 5000 && w.c30).sort((a,b) => b.n30 - a.n30)[3]; $('#addr').value = cur.a; pick(cur.a); }
+});
+</script>
+</body>
+</html>
