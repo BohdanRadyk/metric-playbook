@@ -213,7 +213,7 @@
   #myGo.busy{opacity:.6}
   .bar2{gap:8px;margin-top:-4px}
   .flbl{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--mut);margin-left:6px}
-  .bar2 .pill{cursor:pointer;margin-left:auto}
+  #fReset{cursor:pointer}
   @media (max-width:900px){.bar2 .seg div{padding:7px 8px;font-size:12px}.flbl{width:100%;margin:4px 0 -4px}}
 
   /* tabs + pages */
@@ -329,6 +329,7 @@
   <div class="bar">
     <div class="spacer"></div>
     <span id="fBox" style="display:contents">
+    <span class="pill" id="fReset" data-tip="Clear all filters">RESET</span>
       <div class="seg" id="segMin" data-tip="Only show farmers with at least this much money in pools."><div data-m="50">ALL</div><div class="on" data-m="10000">$10K+</div><div data-m="100000">$100K+</div></div>
       <label class="chk" data-tip="Only farmers who short the same tokens on Hyperliquid or Lighter, so price moves don't hurt them."><input type="checkbox" id="fHedged"> HEDGED</label>
       <input type="search" id="fSearch" placeholder="SEARCH WALLET / POOL">
@@ -339,7 +340,6 @@
     <span class="flbl">CHAIN</span><div class="seg" data-f="chain" data-tip="Farmers with at least one pool on this chain."><div class="on" data-v="all">ALL</div><div data-v="1">ETH</div><div data-v="56">BNB</div><div data-v="4663">ROBINHOOD</div></div>
     <span class="flbl">SETUP</span><div class="seg" data-f="diff" data-tip="EASY = 1-2 pools · MEDIUM = 3-5 · HARD = 6+ pools."><div class="on" data-v="all">ALL</div><div data-v="EASY">EASY</div><div data-v="MEDIUM">MEDIUM</div><div data-v="HARD">HARD</div></div>
     <label class="chk" data-tip="Only farmers who have been in pools for 21+ days, so the result is not luck of a few days."><input type="checkbox" id="fProven"> 21+ DAYS</label>
-    <span class="pill" id="fReset" data-tip="Clear all filters">RESET</span>
   </div>
   <div id="view"></div>
 
