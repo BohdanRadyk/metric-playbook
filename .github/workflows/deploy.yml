@@ -3,8 +3,7 @@ name: Deploy site
 on:
   push:
     paths:
-      - "site/index.html"
-      - "site/card.html"
+      - "site/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch: {}
 
