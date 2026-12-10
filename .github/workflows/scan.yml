@@ -14,6 +14,10 @@ on:
         description: "Max scan minutes (use 45 for a quick test)"
         required: false
         default: "320"
+      quick:
+        description: "1 = quick refresh of wallets with money in pools (no new wallets)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -37,8 +41,8 @@ jobs:
 
       - name: Run scanner
         env:
-          QUICK: ${{ github.event_name == 'schedule' && github.event.schedule != '17 2 * * *' && '1' || '' }}
-          BUDGET_MINUTES: ${{ github.event.inputs.budget || (github.event_name == 'schedule' && github.event.schedule != '17 2 * * *' && '100') || '320' }}
+          QUICK: ${{ (github.event.inputs.quick == '1' || (github.event_name == 'schedule' && github.event.schedule != '17 2 * * *')) && '1' || '' }}
+          BUDGET_MINUTES: ${{ (github.event.inputs.quick == '1' && '100') || github.event.inputs.budget || (github.event_name == 'schedule' && github.event.schedule != '17 2 * * *' && '100') || '320' }}
         run: node scanner/scan.mjs
 
       - name: Save results to the repo
