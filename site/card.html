@@ -451,9 +451,9 @@ addEventListener('resize', draw);
 const APPROVED = [['girl6','#ff2bd6'],['girl7','#f5ff3b'],['girl4','#ff2d4b'],['bull','#39ff9a']];
 const BEAR = ['bear','#ff2d4b'];
 const FORCE_TPL = new URLSearchParams(location.search).get('tpl') === 'dos' ? 'dos' : null;
-const DOS_LOOKS = [['girl6','#55ffff'],['girl7','#ffff55'],['girl4','#ff55ff'],['bull','#55ff55']], DOS_BEAR = ['bear','#ff5555'];
-let lookIdx = Math.floor(Math.random() * APPROVED.length);
-function applyLook(i){ const neg = cur && model(cur).ret < 0, list = FORCE_TPL ? (neg ? [DOS_BEAR, ...DOS_LOOKS] : DOS_LOOKS) : (neg ? [BEAR, ...APPROVED] : APPROVED); lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = FORCE_TPL ? 'ega' : 'holo'; numStyle = 'split'; tpl = FORCE_TPL || 'hero'; loadPreset(pr); }
+const DOS_LOOKS = [['girl6','#55ffff'],['girl7','#ffff55'],['girl4','#ff55ff'],['bull','#55ff55'],['bear','#ff5555']], DOS_BEAR = ['bear','#ff5555'];
+let lookIdx = Math.floor(Math.random() * (APPROVED.length + 1));
+function applyLook(i){ const neg = cur && model(cur).ret < 0, list = FORCE_TPL ? (neg ? [DOS_BEAR, ...DOS_LOOKS.filter(l => l[0] !== 'bear')] : DOS_LOOKS) : (neg ? [BEAR, ...APPROVED] : [...APPROVED, BEAR]); lookIdx = (i + list.length) % list.length; const [pr, c] = list[lookIdx]; acc = c; ART.fx = FORCE_TPL ? 'ega' : 'holo'; numStyle = 'split'; tpl = FORCE_TPL || 'hero'; loadPreset(pr); }
 const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.body.classList.add('embed');
 window.setWallet = w => { cur = w; hero = model(w).top <= 50 ? 'rank' : 'ret'; if (model(w).ret < 0) applyLook(0); opts(); draw(); };
