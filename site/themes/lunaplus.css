@@ -92,7 +92,7 @@ html.th-lunaplus .scanning{color:#316ac5}
 html.th-lunaplus body{padding-bottom:40px}
 html.th-lunaplus body:before{background-attachment:fixed}
 html.th-lunaplus .top{position:relative;padding:38px 14px 12px;border:3px solid #0052e5;border-top:0;border-radius:8px 8px 3px 3px;background:#ece9d8}
-html.th-lunaplus .top:before{content:"metric.meta — farmer explorer";position:absolute;left:-3px;right:-3px;top:0;height:28px;padding:5px 12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%);color:#fff;font:bold 13px/18px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 0 #0a1e6e!important}
+html.th-lunaplus .top:before{content:"METRIC META — farmer explorer";position:absolute;left:-3px;right:-3px;top:0;height:28px;padding:5px 12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%);color:#fff;font:bold 13px/18px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 0 #0a1e6e!important}
 html.th-lunaplus .top:after{content:"";position:absolute;right:6px;top:4px;width:66px;height:21px;background:linear-gradient(90deg,transparent 0 0),radial-gradient(circle at 55px 10px,#e45a3c 0 9px,transparent 10px),radial-gradient(circle at 33px 10px,#2b6ff0 0 9px,transparent 10px),radial-gradient(circle at 11px 10px,#2b6ff0 0 9px,transparent 10px)}
 html.th-lunaplus .sec{margin:26px 0 0;padding:6px 12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a5de8 0%,#3b8cf5 6%,#0a5de8 14%,#0052e5 55%,#0058ee 88%,#003dd7 100%);border:0;gap:8px}
 html.th-lunaplus .sec h2{color:#fff;font:bold 14px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 0 #0a1e6e!important}
